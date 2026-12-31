@@ -209,8 +209,7 @@ h1 { font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.5rem); } .hero h1 { font-size:
 .model-pic { background: #fff; object-fit: contain !important; } .card .photo:has(.model-pic) { border: 1px solid var(--line); }
 .contact img.wide { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; } .both .lines, .both h2 + p { margin-top: 1rem; }
 .compare tbody th a { display: inline-block; padding-block: 0.75rem; } .compare td a { display: inline-block; padding-block: 0.75rem; }
-.slide { display: none; } .early { display: none; }
-@media (max-width: 48rem) { .slide { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; font-size: 0.9375rem; color: var(--muted); } .slide svg { width: 1.375rem; fill: none; stroke: currentColor; stroke-width: 1.75; } .slide + .compare { margin-top: 0.5rem; } }
+.early { display: none; }
 @media (max-width: 56rem) {
   .item { display: flex; flex-direction: column; align-items: stretch; gap: 0; } .item .buy { display: contents; } .item .shots { order: 3; margin-top: 1rem; } .buy > * { order: 4; } .buy > h1 { order: 1; } .buy > .cost { order: 2; margin-top: 0.25rem; } .buy > .early { display: block; }
   .item .shots > ul { display: flex; gap: 0.5rem; overflow-x: auto; padding: 4px; margin-inline: -4px; } .item .shots > ul li { flex: 0 0 5.25rem; }
@@ -221,7 +220,7 @@ h1 { font-size: clamp(1.875rem, 1.5rem + 1.4vw, 2.5rem); } .hero h1 { font-size:
 :root { --h1: clamp(1.875rem, 1.5rem + 1.4vw, 2.5rem); --h2: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); --h3: 1.25rem; --lead: 1.125rem; --label: 0.875rem; --gap: clamp(2.75rem, 5vw, 4rem); --rule: #c3cbd3; --edge: #7c8794; }
 main h1, .buy h1 { font-size: var(--h1); } .hero h1 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); } main h2, .call h2 { font-size: var(--h2); } main h3, .tiles h3, .answers :is(h2, h3), .jobs dt, .who .name { font-size: var(--h3); }
 .hero .words > p, .page-head p, .faq-top h2 + p, .types .faq-top p, .head p, .call p, .model p { font-size: var(--lead); } .head p.note { font-size: 1rem; }
-.hint, .tiles p:not(.from), .foot, .sheet h2 + p, .slide, .compare :is(th, td), .kinds span, .sub span:not(.face) { font-size: 1rem; } .kinds span, .sub span:not(.face), .foot { font-size: 0.9375rem; } .compare thead th, .compare td span:not(.vh), .ways h3, .card dt, .card dd, .small { font-size: var(--label); } .card dd { font-size: 0.9375rem; } .quick dd { font-size: 1rem; } @media (min-width: 40.01rem) { .card dl { grid-template-columns: 1.6fr 1fr 1fr; } }
+.hint, .tiles p:not(.from), .foot, .sheet h2 + p, .compare :is(th, td), .kinds span, .sub span:not(.face) { font-size: 1rem; } .kinds span, .sub span:not(.face), .foot { font-size: 0.9375rem; } .compare thead th, .compare td span:not(.vh), .ways h3, .card dt, .card dd, .small { font-size: var(--label); } .card dd { font-size: 0.9375rem; } .quick dd { font-size: 1rem; } @media (min-width: 40.01rem) { .card dl { grid-template-columns: 1.6fr 1fr 1fr; } }
 .cost strong, .tiles .from { font-size: var(--lead); } .ways h3 { font-weight: 400; } .ways p { font-size: var(--lead); }
 /* Heading band */
 .crumbs { padding-top: 1.125rem; } .page-head { padding-block: 1.5rem 2rem; border-bottom: 1px solid var(--line); } .page-head p { margin-top: 0.625rem; max-width: 42rem; color: var(--muted); } .page-head + .jump { border-top: 0; } .contact { border-top: 0; }
@@ -244,7 +243,7 @@ main h1, .buy h1 { font-size: var(--h1); } .hero h1 { font-size: clamp(2rem, 1.5
 @media (max-width: 40rem) { :root .card { padding: 0.875rem; margin-bottom: 0.75rem; } }
 /* ==== Engraved yard behind every page heading ==== */
 :root .page-head { position: relative; margin-top: 0; padding-block: 3rem; background: var(--navy); color: #fff; border: 0; overflow: hidden; } :root .page-head::after { content: ""; position: absolute; inset: 0 0 0 auto; width: min(100%, 75rem); background: var(--scene) 100% 100% / auto 100% no-repeat; -webkit-mask: var(--fade); mask: var(--fade); } :root .page-head .wrap { position: relative; z-index: 1; } :root .page-head .wrap > * { max-width: 32rem; } :root .page-head p { color: #dbe2ea; } :root .crumbs { padding-block: 0.75rem; }
-@media (max-width: 56rem) { :root .page-head { padding-block: 1.75rem 7.5rem; } :root .page-head::after { inset: auto 0 0; width: auto; height: 7rem; background-position: calc(100% + 3rem) 100%; background-size: auto 100%; -webkit-mask: none; mask: none; } }
+@media (max-width: 56rem) { :root .page-head { padding-block: 1.125rem; } :root .page-head::after { display: none; } }  /* a slim banner on phones, so the page starts on the first screen */
 /* ==== The blue of your yard fence for the dark areas ==== */
 :root :is(.foot, .yard, .bar-facts), :root:root .page-head { background: #0b4a8f; } :root .foot, :root .yard p { color: #e6eef7; } :root .bar-facts svg { stroke: #ffc933; }
 @media (max-width: 22rem) { :root .card { padding: 0.625rem; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 0.75rem; } :root .cards, :root .card { min-width: 0; } }
@@ -252,11 +251,8 @@ main h1, .buy h1 { font-size: var(--h1); } .hero h1 { font-size: clamp(2rem, 1.5
 /* The heading band is one height on every page, whether the intro takes one line or two */
 @media (min-width: 56.01rem) { :root .page-head { box-sizing: border-box; height: 11.25rem; padding-block: 2.5rem 0; } }
 @media (max-width: 62rem) { :root .page-head h1 { font-size: 2rem; } :root .page-head p { font-size: 1rem; line-height: 1.5; } }
-@media (max-width: 56rem) { :root .page-head { box-sizing: border-box; min-height: 14.25rem; } :root .page-head .wrap > * { max-width: none; } }
-@media (min-width: 30rem) and (max-width: 56rem) { :root .page-head { min-height: calc(7.5rem + 23.75vw); } :root .page-head::after { height: 23.75vw; background-position: 100% 100%; background-size: auto 100%; } }
-@media (min-width: 30rem) and (max-width: 46rem) { :root .page-head { min-height: calc(9.375rem + 23.75vw); } }
-@media (max-width: 29.99rem) { :root .page-head { min-height: 17.5rem; } }
-@media (max-width: 22rem) { :root .page-head { min-height: 17.5rem; } :root .page-head h1 { font-size: 1.625rem; } }
+@media (max-width: 56rem) { :root .page-head .wrap > * { max-width: none; } }
+@media (max-width: 22rem) { :root .page-head h1 { font-size: 1.625rem; } }
 /* Each heading's drawing, how it fades out behind the wording, and the blue glow that keeps the wording clear of it */
 .page-head { --scene: url("../img/head-yard.webp"); --fade: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.07) 20%, rgb(0 0 0 / 0.2) 36%, rgb(0 0 0 / 0.6) 46%, #000 56%); } .about-head { --scene: url("../img/head-about.webp"); } .contact-head { --scene: url("../img/head-contact.webp"); }
 :root .page-head :is(h1, p) { text-shadow: 0 0 2px #0b4a8f, 0 0 6px #0b4a8f, 0 0 12px #0b4a8f, 0 0 20px #0b4a8f, 0 0 28px #0b4a8f; }
@@ -333,3 +329,37 @@ main h1, .buy h1 { font-size: var(--h1); } .hero h1 { font-size: clamp(2rem, 1.5
 .folding { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col); align-items: start; } .folds { grid-column: span 2; border-top: 1px solid var(--rule); } .folds details { border-bottom: 1px solid var(--rule); } .folds summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.75rem; padding-block: 0.75rem; cursor: pointer; list-style: none; } .folds summary::-webkit-details-marker { display: none; } :root .folds h2, :root .ask-card h2 { font-size: var(--h3); } .folds summary:hover h2 { text-decoration: underline; text-underline-offset: 0.25em; }
 .folds summary::after { content: ""; flex: none; width: 0.625rem; height: 0.625rem; margin-right: 0.375rem; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -25%; } .folds [open] > summary::after { rotate: 225deg; translate: 0 25%; } .folds details p { padding-bottom: 1.25rem; max-width: 40rem; }
 .ask-card { padding: 1.5rem 1.25rem; background: #fff; border: 1px solid var(--line); border-radius: 3px; } .ask-card p { margin-block: 0.5rem 0.75rem; } .ask-card .btn { margin-top: 1rem; } @media (max-width: 56rem) { .folding { grid-template-columns: minmax(0, 1fr); } .folds { grid-column: auto; } }
+
+/* ---- Compare page on phones: each machine is a card, so nothing slides sideways ---- */
+.compare .plus { display: none; }
+@media (max-width: 48rem) {
+  .compare { overflow: visible; margin-top: 1rem; background: none; border: 0; } .compare thead { display: none; } .compare :is(table, tbody) { display: block; width: 100%; }
+  .compare tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1rem; padding: 1rem; background: #fff; border: 1px solid var(--line); border-radius: 3px; } .compare tbody tr + tr { margin-top: 0.75rem; }
+  .compare tbody :is(th, td) { display: block; position: static; min-width: 0; padding: 0; border: 0; background: none; white-space: normal; } .compare tbody th { font-size: 1.0625rem; } .compare tbody th a { padding-block: 0; }
+  .compare .price { text-align: right; font-weight: 600; } .compare .price span { font-weight: 400; } .compare .plus { display: inline; font-weight: inherit; }
+  .compare td[data-label]::before { content: attr(data-label); display: block; font-size: var(--label); color: var(--muted); }
+}
+
+/* ---- Home page: which machine suits the job ---- */
+.jobpick ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; } .jobpick a { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 3px; text-decoration: none; } .jobpick a:hover h3 { text-decoration: underline; }
+.jobpick img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; padding: 0.75rem; } .jobpick h3 { padding-inline: 1.125rem; } .jobpick p { padding: 0.375rem 1.125rem 1rem; color: var(--muted); } .jobpick .from { margin-top: auto; padding-block: 0.75rem; border-top: 1px solid var(--line); color: var(--navy); font-weight: 600; } .jobpick .from span { display: block; font-weight: 400; }
+@media (max-width: 64rem) { .jobpick ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .jobpick ul { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; } .jobpick a { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); padding-block: 0.875rem; } .jobpick img { grid-row: 1 / 4; align-self: center; padding: 0 0 0 0.75rem; } .jobpick p { padding-bottom: 0.375rem; } .jobpick .from { padding-block: 0; border: 0; } }
+@media (max-width: 22rem) { .jobpick a { grid-template-columns: 5.5rem minmax(0, 1fr); } .jobpick h3, .jobpick p { padding-inline: 0.875rem; } }
+
+/* ---- Forms on phones: the chosen machine, then the form, then other ways to get in touch ---- */
+@media (max-width: 56rem) {
+  .contact > .wrap:has(> .sheet) { gap: 1.25rem; padding-top: 1.25rem; } .contact > .wrap > div:has(> .ways) { display: contents; }
+  .contact .chosen { order: 1; margin-top: 0; max-width: none; } .contact .sheet { order: 2; } .contact > .wrap > div:has(> .ways) > h2 { order: 3; margin-top: 1rem; } .contact .ways { order: 4; margin-top: 0; }
+}
+
+/* ---- Blue strip on the home page: every point stays on one line ---- */
+.bar-facts li { flex: none; max-width: none; white-space: nowrap; }
+@media (min-width: 75.01rem) { .bar-facts ul { display: flex; justify-content: space-between; gap: 1rem; } }
+@media (max-width: 75rem) { .bar-facts ul { display: grid; grid-template-columns: repeat(2, max-content); justify-content: space-between; } }
+@media (max-width: 40rem) { .bar-facts ul { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 22rem) { .bar-facts li { gap: 0.5rem; font-size: 0.875rem; } }
+
+/* ---- Pause and play button on the home page scene: a small round icon ---- */
+.dig .pause { right: 0.5rem; bottom: 0.5rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.88); box-shadow: 0 1px 4px rgb(15 27 45 / 0.25); } .dig .pause:hover { background: #fff; }
+.pause svg { width: 1.25rem; height: 1.25rem; fill: var(--navy); } .pause .arrow, .pause.paused .bars { display: none; } .pause.paused .arrow { display: inline; }

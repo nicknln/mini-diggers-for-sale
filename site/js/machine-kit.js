@@ -1,10 +1,16 @@
 // Shared by every 3D machine: lights, paint, modelling helpers, hydraulic rams and soil.
 import * as THREE from 'three';
 
-// Light studio the paint and metal reflect: pale sky, dark floor, and three large lamps
+// Reflections shift with where you are on the machine, as they do outdoors, so a skyline runs across flat panels instead of one even sheen
+{ const at = 'reflectVec = inverseTransformDirection( reflectVec, viewMatrix );', chunk = THREE.ShaderChunk.envmap_physical_pars_fragment;
+  if (chunk.includes(at)) THREE.ShaderChunk.envmap_physical_pars_fragment = chunk.replace(at, `${at}
+      vec3 away = ( vec4( - vViewPosition, 0.0 ) * viewMatrix ).xyz + cameraPosition - vec3( 0.0, 0.75, 0.0 );
+      reflectVec = normalize( reflectVec + 0.28 * away / max( 1.0, 0.9 * length( away ) ) );`); }
+// What the paint, glass and metal reflect: a pale sky, a dark uneven tree line, darker ground, and three large lamps
 const studio = () => {
-  const env = new THREE.Scene(), dome = new THREE.SphereGeometry(30, 48, 48), p = dome.attributes.position, col = new Float32Array(p.count * 3);
-  for (let i = 0; i < p.count; i++) { const h = p.getY(i) / 30, up = Math.min(1, Math.max(0, (h + 0.06) / 0.12)), l = 0.24 + up * (0.4 + 0.14 * Math.max(0, h)); col[3 * i] = l * 0.98; col[3 * i + 1] = l; col[3 * i + 2] = l * (1 + 0.05 * up); }
+  const env = new THREE.Scene(), dome = new THREE.SphereGeometry(30, 128, 160), p = dome.attributes.position, col = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) { const h = p.getY(i) / 30, a = Math.atan2(p.getZ(i), p.getX(i)), trees = 0.1 + 0.035 * Math.sin(a * 5 + 1) + 0.025 * Math.sin(a * 11) + 0.015 * Math.sin(a * 23 + 2), step = (e, w) => Math.min(1, Math.max(0, (h - e) / w + 0.5));
+    const land = step(-0.01, 0.03), up = step(trees, 0.035), l = (0.27 - 0.1 * land) * (1 - up) + up * (0.84 - 0.2 * Math.max(0, h)); col[3 * i] = l * (1 - 0.04 * up); col[3 * i + 1] = l; col[3 * i + 2] = l * (0.98 + 0.09 * up); }
   dome.setAttribute('color', new THREE.BufferAttribute(col, 3));
   env.add(new THREE.Mesh(dome, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
   const lamp = (x, y, z, w, h, power) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(power, power, power * 0.98), side: THREE.DoubleSide })); o.position.set(x, y, z); o.lookAt(0, 0, 0); env.add(o); };
@@ -55,15 +61,41 @@ const marks = (lo, hi, seed) => { const n = 128, c = document.createElement('can
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const u = i / 16, v = j / 16, g = 0.5 * at(u, v) + 0.25 * at(u * 2, v * 2) + 0.15 * at(u * 4, v * 4) + 0.1 * Math.random(), l = 255 * (lo + (hi - lo) * g); d.data.set([l, l, l, 255], 4 * (j * n + i)); }
   x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.3, 1.3); t.anisotropy = 8; return t; };
 const SCUFF = marks(0.72, 1.12, 3), DUST = marks(0.62, 1.3, 11); DUST.colorSpace = THREE.SRGBColorSpace;
+// Polished paint gets a clear, glossy top coat, so the sky and lamps show in it
 const mat = (color, roughness = 0.4, o = {}) => { const plain = !o.map && !o.transparent && !o.flatShading && !o.clean; delete o.clean;
+  if (o.clearcoat && plain) { if (!o.metalness) roughness *= 0.5; o = { ior: 1.65, ...o, clearcoat: 1, clearcoatRoughness: (o.clearcoatRoughness ?? 0.1) * 0.25 }; }
   return new THREE.MeshPhysicalMaterial({ color, roughness: plain ? Math.min(1, roughness * 1.15) : roughness, ...(plain ? { roughnessMap: SCUFF } : {}), ...(plain && roughness >= 0.7 ? { map: DUST } : {}), ...o }); };
 const Y = mat('#f7ab00', 0.34, { clearcoat: 0.6, clearcoatRoughness: 0.2 }), K = mat('#24292f', 0.5), T = mat('#24272a', 0.88),
-  S = mat('#dfe3e6', 0.2, { metalness: 1 }), G = mat('#59636c', 0.42, { metalness: 0.55 }), SEAT = mat('#15181c', 0.7),
+  S = mat('#dfe3e6', 0.13, { metalness: 1 }), G = mat('#59636c', 0.34, { metalness: 0.65 }), SEAT = mat('#15181c', 0.7),
   DIRT = mat('#6f4a2d', 1, { clean: true }), LAMP = mat('#fffaf0', 0.08, { clean: true, clearcoat: 1, clearcoatRoughness: 0.02, emissive: '#fff3d6', emissiveIntensity: 0.25 }), AMBER = mat('#ff6a00', 0.12, { clean: true, clearcoat: 1, emissive: '#ff5a00', emissiveIntensity: 0.05 }),
-  GLASS = mat('#5f7f8c', 0.03, { transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false });
+  GLASS = mat('#5f7f8c', 0.02, { ior: 1.9, transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false });
 // Glass: see-through face on, but reflections stay bright
 GLASS.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'diffuseColor.a = min(0.92, diffuseColor.a + 0.75 * max(totalSpecular.r, max(totalSpecular.g, totalSpecular.b)));\n#include <opaque_fragment>'); };
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+// Dried mud on tyres and tracks. It is fixed to the rubber, so it goes round with the wheel. amount runs from 0 (clean) to 1 (caked)
+const muddy = (group, base, amount = 0.5, colour = '#8b6c4b') => {
+  const m = base.clone(), tint = { value: new THREE.Color(colour) }, much = { value: amount }, q = new THREE.Vector3(), rel = new THREE.Matrix4(); let count = 0;
+  m.customProgramCacheKey = () => 'muddy';
+  m.onBeforeCompile = (s) => { s.uniforms.mudTint = tint; s.uniforms.mudMuch = much;
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aMud; varying vec3 vMud;').replace('#include <begin_vertex>', `#include <begin_vertex>
+      vMud = aMud;
+      #ifdef USE_INSTANCING
+        vMud = (instanceMatrix * vec4(aMud, 1.0)).xyz;
+      #endif`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+      uniform vec3 mudTint; uniform float mudMuch; varying vec3 vMud;
+      float mudHash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+      float mudNoise(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mix(mudHash(i), mudHash(i + vec3(1, 0, 0)), f.x), mix(mudHash(i + vec3(0, 1, 0)), mudHash(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(mudHash(i + vec3(0, 0, 1)), mudHash(i + vec3(1, 0, 1)), f.x), mix(mudHash(i + vec3(0, 1, 1)), mudHash(i + vec3(1, 1, 1)), f.x), f.y), f.z); }`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+      vec3 mp = vMud + 20.0; float grit = mudNoise(mp * 95.0), clods = 0.34 * mudNoise(mp * 9.0) + 0.36 * mudNoise(mp * 26.0) + 0.3 * mudNoise(mp * 64.0);
+      float mud = max(smoothstep(0.74 - 0.42 * mudMuch, 1.0 - 0.42 * mudMuch, clods) * 0.8, 0.45 * mudMuch * (0.5 + 0.5 * grit));
+      diffuseColor.rgb = mix(diffuseColor.rgb, mudTint * (0.6 + 0.45 * grit + 0.3 * clods), mud);`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 1.0, mud);'); };
+  group.updateWorldMatrix(true, true); const home = group.matrixWorld.clone().invert();
+  group.traverse((o) => { if (o.material !== base) return; o.material = m; const p = o.geometry.attributes.position, out = new Float32Array(p.count * 3), k = count++ * 0.37; rel.multiplyMatrices(home, o.matrixWorld);
+    for (let i = 0; i < p.count; i++) { q.fromBufferAttribute(p, i).applyMatrix4(rel); out[3 * i] = q.x + k; out[3 * i + 1] = q.y; out[3 * i + 2] = q.z; } o.geometry.setAttribute('aMud', new THREE.BufferAttribute(out, 3)); });
+};
 const add = (g, m, p, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = m !== GLASS; o.receiveShadow = true; p.add(o); return o; };
 const poly = (pts) => { const s = new THREE.Shape(); pts.forEach((p, i) => i ? (p.length === 4 ? s.quadraticCurveTo(...p) : s.lineTo(...p)) : s.moveTo(...p)); s.closePath(); return s; };
 // Extrude a side profile across z, centred, with a crisp chamfer
@@ -172,5 +204,5 @@ const render = (cam) => {
   renderer.render(scene, cam);
 };
 
-return { scene, sun, render, mat, Y, K, T, S, G, SEAT, DIRT, LAMP, AMBER, GLASS, V, add, poly, ext, plan, box, cyl, tube, hash, noise, fbm, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, beacon, prints, jolt };
+return { scene, sun, render, mat, Y, K, T, S, G, SEAT, DIRT, LAMP, AMBER, GLASS, muddy, V, add, poly, ext, plan, box, cyl, tube, hash, noise, fbm, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, beacon, prints, jolt };
 }

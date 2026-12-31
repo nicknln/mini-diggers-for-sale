@@ -57,6 +57,9 @@ FACES = {"diggers": "huawai-he-10b", "loaders": "dozer-r420", "tractors": "titan
 PRICE, DETAIL, SLUG, NAME, SPECS, SNOTE = "price", "detail", "slug", "name", "specs", "specs_note"  # Python 3.9 can't have quotes inside these f-strings
 
 
+UNIT, NBSP = re.compile(r"(?<=\d) (?=(?:kW|kg|mm|m|ton)\b)"), "&nbsp;"  # keeps a number and its unit on one line
+
+
 def pounds(n):
     return f"£{n:,.0f}" if float(n).is_integer() else f"£{n:,.2f}"
 
@@ -178,7 +181,7 @@ class Site:
     def model(self, section, first=False):
         kind, still, paint, words = MODELS[section]
         colour = f' data-paint="{paint}"' if paint else ""
-        return f'<div class="dig" data-machine="{kind}"><img src="img/{still}.webp" alt="" width="1200" height="900"{"" if first else LAZY}><canvas{colour} role="img" aria-label="3D model. {words}"></canvas><button type="button" hidden>Pause animation</button></div>'
+        return f'<div class="dig" data-machine="{kind}"><img src="img/{still}.webp" alt="" width="1200" height="900"{"" if first else LAZY}><canvas{colour} role="img" aria-label="3D model. {words}"></canvas><button type="button" class="pause" aria-label="Pause animation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="arrow" d="M8 5l11 7-11 7z"/></svg></button></div>'
 
     def scene(self, section, first=False):
         """The home page version of a 3D machine, with a soft-edged background behind it."""
@@ -347,6 +350,17 @@ class Site:
             rows, arrow = self.rows(b), '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>'
             more = f'<a class="more-link" href="questions.html">Read all questions{arrow}</a>' if len(self.questions()) > min(len(rows), 4) else ""
             return f'<section class="wrap block faq"><div class="faq-top"><div>{title}{self.prose(b["text"])}</div>{more}</div>{self.answers(rows[:4], "h3" if title else "h2")}</section>' if rows else ""
+        if kind == "jobs":
+            # a picture, the machine that suits the job and its price, leaving out machines that aren't for sale
+            ready, cards = {m["name"]: m for m in self.all if m["status"] == "live"}, ""
+            for x in b["rows"]:
+                m = ready.get(x["machine"])
+                if not m:
+                    continue
+                pic = f'img/{SPINS[m["slug"]][0]}-3d.webp' if m["slug"] in SPINS else e(m["photos"][0]["src"]) if m["photos"] else ""
+                cost = f'{FROM if len(prices(m)) > 1 else ""}{pounds(min(prices(m)))} + VAT' if prices(m) else "Ask for the price"
+                cards += f'<li><a href="{m["slug"]}.html"><img src="{pic}" alt="" width="1200" height="900"{LAZY}><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p><p class="from">{e(m["name"])}<span>{cost}</span></p></a></li>'
+            return f'<section class="wrap block jobpick">{title}<ul>{cards}</ul></section>' if cards else ""
         if kind == "list":
             rows = self.rows(b)
             if not rows:
@@ -382,10 +396,10 @@ class Site:
         labels = [k for k, _ in ms[0]["specs"] if all(k in dict(m["specs"]) for m in ms)] if len(ms) > 1 else []
         if len(labels) < 3:
             return ""
-        price = lambda m: f'{pounds(min(prices(m)))}<br><span>{pounds(round(min(prices(m)) * 1.2, 2))} inc. VAT</span>' if prices(m) else f'<a href="{self.about(m)}">Ask us<span class="vh"> for the price of the {e(m["name"])}</span></a>'
+        price = lambda m: f'{pounds(min(prices(m)))}<b class="plus"> + VAT</b><br><span>{pounds(round(min(prices(m)) * 1.2, 2))} inc. VAT</span>' if prices(m) else f'<a href="{self.about(m)}">Ask us<span class="vh"> for the price of the {e(m["name"])}</span></a>'
         head = "".join(f'<th scope="col">{e(SHORT.get(k, k))}</th>' for k in labels)
-        rows = "".join(f'<tr><th scope="row"><a href="{m["slug"]}.html">{e(m["name"])}</a></th><td>{price(m)}</td>{"".join(f"<td>{self.ask(dict(m[SPECS])[k], m)}</td>" for k in labels)}</tr>' for m in ms)
-        return f'<p class="slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M15 7l5 5-5 5M9 7l-5 5 5 5"/></svg>Slide the table to see more</p><div class="compare" role="region" aria-labelledby="{section}-c" tabindex="0"><table><caption class="vh" id="{section}-c">Compare {self.name[section]}</caption><thead><tr><th scope="col">Machine</th><th scope="col">Price + VAT</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+        rows = "".join(f'<tr role="row"><th scope="row" role="rowheader"><a href="{m["slug"]}.html">{e(m["name"])}</a></th><td role="cell" class="price">{price(m)}</td>{"".join(f"<td role={chr(34)}cell{chr(34)} data-label={chr(34)}{e(SHORT.get(k, k))}{chr(34)}>{UNIT.sub(NBSP, self.ask(dict(m[SPECS])[k], m))}</td>" for k in labels)}</tr>' for m in ms)  # on phones each row becomes a card, and the roles keep it a table for screen readers
+        return f'<div class="compare" role="region" aria-labelledby="{section}-c" tabindex="0"><table role="table"><caption class="vh" id="{section}-c">Compare {self.name[section]}</caption><thead><tr><th scope="col">Machine</th><th scope="col">Price + VAT</th>{head}</tr></thead><tbody role="rowgroup">{rows}</tbody></table></div>'
 
     def machines(self):
         body = self.head(self.c["machines_page"]["title"], self.c["machines_page"]["text"])
@@ -416,7 +430,7 @@ class Site:
         types = self.compared()
         body = self.head("Compare machines", "Prices, sizes and weights, side by side.")
         body += "".join(f'<section class="wrap block" id="{s}" aria-labelledby="{s}-h"><h2 id="{s}-h">{self.name[s]}</h2>{self.compare(s)}</section>' for s in types)
-        return self.shell("compare.html", f"Compare machines | {self.site}", "Compare prices, sizes, weights and engines for our mini excavators and skip loaders.", body, trail=(("Machines", "machines.html"), ("Compare", "")))
+        return self.shell("compare.html", f"Compare machines | {self.site}", "Compare prices, sizes, weights and engines for our mini excavators and skid steer loaders.", body, trail=(("Machines", "machines.html"), ("Compare", "")))
 
     def spin(self, m):
         """A 3D model of this exact machine that can be turned right round, if one has been made."""

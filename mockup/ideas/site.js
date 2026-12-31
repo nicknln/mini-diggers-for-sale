@@ -23,7 +23,7 @@ document.querySelectorAll('[data-machine]').forEach((box) => {
     try {
       await document.fonts.load('800 20px Archivo');
       const machine = await import(file);
-      seconds = machine.SECONDS; clock = start * seconds; rig = machine[make](canvas); rig.draw(start);
+      seconds = machine.SECONDS; clock = start * seconds; rig = machine[make](canvas, true); rig.draw(start);
       box.classList.add('live'); toggle.hidden = false; label(); run();
       addEventListener('resize', () => rig.draw(clock / seconds));
     } catch (err) { console.warn('3D view not available, showing the picture instead.', err); }

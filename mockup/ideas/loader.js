@@ -6,8 +6,8 @@ import { createStage } from './machine-kit.js';
 // Seconds for one load
 export const SECONDS = 11;
 
-export function createLoader(canvas) {
-const { scene, sun, render, mat, T, S, G, DIRT, LAMP, V, add, poly, ext, box, cyl, tube, hash, noise, fbm, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, prints, jolt } = createStage(canvas);
+export function createLoader(canvas, worked = false) {
+const { scene, sun, render, mat, muddy, T, S, G, DIRT, LAMP, V, add, poly, ext, box, cyl, tube, hash, noise, fbm, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, prints, jolt } = createStage(canvas);
 Object.assign(sun.shadow.camera, { left: -2.6, right: 3, top: 2.6, bottom: -2.6 }); sun.shadow.normalBias = 0.006; sun.shadow.camera.updateProjectionMatrix();
 const P = mat('#24282d', 0.32, { clearcoat: 0.8, clearcoatRoughness: 0.18 }), K = mat('#1c2024', 0.6), PANEL = mat('#6d757d', 0.4, { metalness: 0.55 }), HOSE = mat('#17191c', 0.75),
   RED = mat('#cf2027', 0.35), LED = mat('#d8f07a', 0.25), STICKER = mat('#f6c200', 0.5), RUB = mat('#202225', 0.95);
@@ -35,6 +35,7 @@ const LUGS = 34, sides = [-1, 1].map((s) => {
   cyl(0.122, TW - 0.07, K, sprocket, 0, 0); cyl(0.05, TW - 0.03, G, sprocket, 0, 0); cyl(0.022, TW - 0.01, S, sprocket, 0, 0, 0, 6);
   for (let i = 0; i < 6; i++) cyl(0.019, TW - 0.065, G, sprocket, 0.085 * Math.cos(i * Math.PI / 3), 0.085 * Math.sin(i * Math.PI / 3), 0, 16);
   for (const x of [-0.58, -0.3, 0.02, 0.32]) { cyl(0.05, TW - 0.06, K, t, x, 0.095); cyl(0.013, TW - 0.03, S, t, x, 0.115, 0, 6); }
+  if (worked) muddy(t, RUB, 0.52);
   return { lugs, sprocket, s };
 });
 box(0.9, 0.12, 0.72, K, root, -0.02, 0.24);

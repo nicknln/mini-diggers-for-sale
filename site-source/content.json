@@ -33,7 +33,7 @@
     "show": true
    },
    {
-    "label": "Skip Loaders",
+    "label": "Skid Steer Loaders",
     "to": "loaders",
     "show": true
    },
@@ -79,8 +79,8 @@
     "note": ""
    },
    "loaders": {
-    "name": "Skip Loaders",
-    "line": "Tracked loaders, also called skid steers.",
+    "name": "Skid Steer Loaders",
+    "line": "Compact tracked loaders for soil and rubble.",
     "note": "Forks, an auger, a sweeper and a mower are made for the R480. Buy all four with the machine for £2,000 + VAT. Bought separately, they’re £850 each."
    },
    "tractors": {
@@ -126,23 +126,50 @@
     "items": [
      {
       "icon": "check",
-      "text": "Checked by us at the factory"
+      "text": "Factory-checked by us"
      },
      {
       "icon": "flag",
-      "text": "Regular stock kept in the UK"
+      "text": "Regular UK stock"
      },
      {
       "icon": "badge",
-      "text": "Authorised UK supplier for Rippa"
+      "text": "Authorised Rippa supplier"
      },
      {
       "icon": "pound",
-      "text": "Finance on selected machines"
+      "text": "Finance on some machines"
      },
      {
       "icon": "shield",
-      "text": "12 month warranty on selected machines"
+      "text": "12 month warranty on some machines"
+     }
+    ]
+   },
+   {
+    "kind": "jobs",
+    "show": true,
+    "title": "Which one suits the job?",
+    "rows": [
+     {
+      "title": "Getting through a garden gate",
+      "machine": "Rippa R06 Pro",
+      "text": "Our narrowest, at 747 mm wide. The cheaper Huawai HE-10B is 750 mm."
+     },
+     {
+      "title": "Digging deeper",
+      "machine": "Huawai HB-18E",
+      "text": "Digs to 2 m and reaches 3.3 m."
+     },
+     {
+      "title": "Shifting soil and rubble",
+      "machine": "Huawai Dozer R480",
+      "text": "Carries 450 kg in its bucket and unloads at 1.8 m."
+     },
+     {
+      "title": "Fields and paddocks",
+      "machine": "Titan 504 Tractor",
+      "text": "50hp, and you can add a flail or a topper."
      }
     ]
    },
@@ -160,29 +187,6 @@
      "rippa-r10-kubota",
      "huawai-he-10b",
      "dozer-r480"
-    ]
-   },
-   {
-    "kind": "list",
-    "show": true,
-    "title": "Which one suits the job?",
-    "rows": [
-     {
-      "title": "Getting through a garden gate",
-      "text": "[Rippa R06 Pro] is 747 mm wide and [Huawai HE-10B] is 750 mm wide."
-     },
-     {
-      "title": "Digging deeper",
-      "text": "[Huawai HB-18E] digs to 2 m and reaches 3.3 m."
-     },
-     {
-      "title": "Shifting soil and rubble",
-      "text": "[Huawai Dozer R480] carries 450 kg in its bucket and unloads at 1.8 m."
-     },
-     {
-      "title": "Fields and paddocks",
-      "text": "[Titan 504 Tractor] has 50hp. You can add a flail or a topper."
-     }
     ]
    },
    {

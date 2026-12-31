@@ -30,12 +30,27 @@ mores.forEach((b) => {
 });
 document.addEventListener('keydown', (e) => { const b = e.key === 'Escape' && mores.find((x) => x.getAttribute('aria-expanded') === 'true'); if (b) { const inside = b.parentElement.contains(document.activeElement); shutAll(); if (inside) b.focus(); } });
 document.addEventListener('click', (e) => { if (!e.target.closest('.top')) shutAll(); });
-// 3D machine chooser on the home page
-const tabs = [...document.querySelectorAll('.tabs button')];
-tabs.forEach((b) => b.addEventListener('click', () => {
+// 3D machine chooser on the home page. It moves on by itself every few seconds until someone picks a machine,
+// and waits while it is paused, pointed at, used from the keyboard, off screen or in a background tab.
+const tabs = [...document.querySelectorAll('.tabs button')], stage = document.querySelector('.hero .stage'), TURN = 6000;
+const show = (b) => {
   tabs.forEach((x) => x.setAttribute('aria-pressed', x === b));
   document.querySelectorAll('[data-slot]').forEach((s) => { s.hidden = s.dataset.slot !== b.dataset.show; });
-}));
+  const row = b.parentElement, left = b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2;
+  if (row.scrollWidth > row.clientWidth) row.scrollTo({ left, behavior: lessMotion.matches ? 'auto' : 'smooth' }); // phones: keep the chosen button in view
+};
+if (stage && tabs.length > 1) {
+  let shown = 0, onScreen = false, pointed = false, last = performance.now();
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }, { threshold: 0.4 }).observe(stage);
+  stage.addEventListener('pointerenter', () => { pointed = true; }); stage.addEventListener('pointerleave', () => { pointed = false; });
+  const timer = setInterval(() => {
+    const now = performance.now(), gap = Math.min(500, now - last); last = now;
+    const wait = lessMotion.matches || document.hidden || !onScreen || pointed || stage.querySelector(':focus-visible, .slot:not([hidden]) .pause.paused');
+    shown = wait ? 0 : shown + gap;
+    if (shown >= TURN) { shown = 0; show(tabs[(tabs.findIndex((b) => b.getAttribute('aria-pressed') === 'true') + 1) % tabs.length]); }
+  }, 250);
+  tabs.forEach((b) => b.addEventListener('click', () => { clearInterval(timer); show(b); }));
+}
 // If the menu has more links than fit across the screen, use the Machines button instead
 const strip = document.querySelector('.bar > .wrap'), fit = () => { strip.classList.remove('tight'); strip.classList.toggle('tight', strip.scrollWidth > strip.clientWidth + 1); };
 fit(); addEventListener('resize', fit); document.fonts.ready.then(fit);

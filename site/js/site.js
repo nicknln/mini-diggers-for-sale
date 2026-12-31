@@ -12,7 +12,7 @@ const MACHINES = { digger: { file: './digging-digger.js', make: 'createDigger', 
 document.querySelectorAll('[data-machine]').forEach((box) => {
   const { file, make, start } = MACHINES[box.dataset.machine], canvas = box.querySelector('canvas'), toggle = box.querySelector('button');
   let rig, seconds = 1, playing = !still, visible = false, clock = 0, last = 0, raf = 0;
-  const label = () => { toggle.textContent = playing ? 'Pause animation' : 'Play animation'; };
+  const label = () => { const name = playing ? 'Pause animation' : 'Play animation'; toggle.setAttribute('aria-label', name); toggle.title = name; toggle.classList.toggle('paused', !playing); };
   const tick = (now) => { clock += Math.max(0, Math.min(50, now - last)) / 1000; last = now; rig.draw(clock / seconds); raf = requestAnimationFrame(tick); };
   const run = () => { cancelAnimationFrame(raf); raf = 0; if (rig && playing && visible) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   toggle.addEventListener('click', () => { playing = !playing; label(); run(); });
@@ -23,7 +23,7 @@ document.querySelectorAll('[data-machine]').forEach((box) => {
     try {
       await document.fonts.load('800 20px Archivo');
       const machine = await import(file);
-      seconds = machine.SECONDS; clock = start * seconds; rig = machine[make](canvas); rig.draw(start);
+      seconds = machine.SECONDS; clock = start * seconds; rig = machine[make](canvas, true); rig.draw(start);
       box.classList.add('live'); toggle.hidden = false; label(); run();
       addEventListener('resize', () => rig.draw(clock / seconds));
     } catch (err) { console.warn('3D view not available, showing the picture instead.', err); }

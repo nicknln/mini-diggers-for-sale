@@ -7,8 +7,8 @@ import { createStage } from './machine-kit.js';
 // Seconds for one lift
 export const SECONDS = 26;
 
-export function createForklift(canvas) {
-const { scene, sun, render, mat, S, G, SEAT, LAMP, AMBER, V, add, poly, ext, box, cyl, tube, hash, fbm, ram, aim, at, rad, ease, patch, exhaust, beacon, prints, jolt } = createStage(canvas);
+export function createForklift(canvas, worked = false) {
+const { scene, sun, render, mat, muddy, S, G, SEAT, LAMP, AMBER, V, add, poly, ext, box, cyl, tube, hash, fbm, ram, aim, at, rad, ease, patch, exhaust, beacon, prints, jolt } = createStage(canvas);
 sun.position.set(3, 7.5, 5.5); sun.shadow.normalBias = 0.008; sun.shadow.camera.updateProjectionMatrix();
 const P = mat('#d8050f', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.15 }), K = mat('#1a1d21', 0.45), GLOSS = mat('#15181c', 0.28, { clearcoat: 0.6 }), SILVER = mat('#a9afb4', 0.32, { metalness: 0.6, clearcoat: 0.4 }),
   RUB = mat('#24272b', 0.93), IRON = mat('#59616a', 0.5, { metalness: 0.4 }), DARK = mat('#0c0e10', 0.9), WOOD = mat('#c39a63', 0.85), WOOD2 = mat('#ad8450', 0.88), OR = mat('#f39200', 0.36, { clearcoat: 0.5, clearcoatRoughness: 0.25 }), ORD = mat('#c97600', 0.5), YEL = mat('#f5b800', 0.7), STICK = mat('#f6c200', 0.5);
@@ -28,6 +28,7 @@ const wheel = (x, R, W, z, s) => {
   return { g, R }; };
 const FX = 0.55, RX = -1.05, FR = 0.36, RR = 0.285;
 const wheels = [-1, 1].flatMap((s) => [wheel(FX, FR, 0.24, s * 0.48, s), wheel(RX, RR, 0.18, s * 0.44, s)]);
+if (worked) wheels.forEach(({ g }) => muddy(g, RUB, 0.36, '#8c8272'));
 for (const z of [-1, 1]) { patch(root, FX, 0.004, z * 0.48, 0.85, 0.5, 0.6, 0.2); patch(root, RX, 0.004, z * 0.44, 0.7, 0.42, 0.6, 0.2); } patch(root, -0.2, 0.003, 0, 2.7, 1.5, 0.4, 0.4);
 cyl(0.09, 0.8, K, root, FX, FR); cyl(0.06, 0.75, K, root, RX, RR);
 

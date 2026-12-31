@@ -5,9 +5,9 @@ import { createStage } from './machine-kit.js';
 // Seconds for one scoop
 export const SECONDS = 9;
 
-export function createDigger(canvas) {
+export function createDigger(canvas, worked = false) {
 
-const { scene, render, mat, Y, K, T, S, G, SEAT, DIRT, LAMP, AMBER, GLASS, V, add, poly, ext, plan, box, cyl, tube, hash, noise, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, prints, jolt } = createStage(canvas);
+const { scene, render, mat, muddy, Y, K, T, S, G, SEAT, DIRT, LAMP, AMBER, GLASS, V, add, poly, ext, plan, box, cyl, tube, hash, noise, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, prints, jolt } = createStage(canvas);
 
 if (canvas.dataset.paint) Y.color.set(canvas.dataset.paint);
 const digger = new THREE.Group(); scene.add(digger);
@@ -41,6 +41,7 @@ for (const s of [-1, 1]) {
   for (let i = 0; i < 14; i++) { const a = i * Math.PI / 7, o = box(0.05, 0.05, 0.1, G, wheels.at(-2), 0.255 * Math.cos(a), 0.255 * Math.sin(a), 0, 0.01); o.rotation.z = a; }
   box(0.26, 0.11, 0.012, G, t, 0.28, 0.0, s * (TW / 2 - 0.036), 0.004); for (const x of [0.18, 0.38]) cyl(0.012, 0.012, S, t, x, 0.0, s * (TW / 2 - 0.026), 6);
   box(0.42, 0.05, 0.012, T, t, -0.32, 0.03, s * (TW / 2 - 0.037), 0.004);
+  if (worked) muddy(t, T, 0.54);
 }
 box(1.0, 0.2, 0.95, K, digger, 0, 0.46); cyl(0.42, 0.14, G, digger, 0, 0.63).rotation.x = 0;
 // Dozer blade

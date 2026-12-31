@@ -1,4 +1,4 @@
-// All machines: show one type at a time, and sort by price or width. The address keeps the type, so machines.html#loaders opens on Skip Loaders.
+// All machines: show one type at a time, and sort by price or width. The address keeps the type, so machines.html#loaders opens on Skid Steer Loaders.
 {
 const root = document.querySelector('.finder'), pills = [...root.querySelectorAll('.pills button')], sort = root.querySelector('#sort'), list = root.querySelector('.cards'), cards = [...list.children], found = root.querySelector('.found'), link = root.querySelector('#to-compare');
 let type = 'all';
