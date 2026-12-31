@@ -40,7 +40,7 @@ PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 
 LAZY, HEAD = ' loading="lazy"', '<th scope="col">Pin</th>'
 SPINS = {  # each machine's own 3D model: file name, and what it shows
     "huawai-he-10b": ("he10b", "Orange Huawai HE-10B with an open frame, small seat, black roof, front blade and rubber tracks."),
-    "rippa-r06-pro": ("r06", "Blue Rippa R06 Pro with an open seat, control levers, raised arm and bucket, front blade and rubber tracks."),
+    "rippa-r06-eco": ("r06", "Blue Rippa R06 Eco with an open seat, control levers, raised arm and bucket, front blade and rubber tracks."),
     "rippa-r10-eco": ("r10eco", "Blue and grey Rippa R10 Eco with a four-post roof, seat, bucket, gripping thumb and front blade."),
     "huawai-hb-18e": ("hb18e", "Turquoise and black Huawai HB-18E with a four-post roof, seat with side controls, black bucket and front blade."),
     "rippa-r10-kubota": ("r10", "Blue and grey Rippa R10 Kubota with a four-post roof, work lights, seat with headrest, bucket, thumb and front blade."),
@@ -146,9 +146,9 @@ class Site:
         return "".join(f'<li><a href="{SECTIONS[s]}">{self.face(FACES[s]) if s in FACES else f"<img src={chr(34)}img/used.webp{chr(34)} alt={chr(34)}{chr(34)} width={chr(34)}480{chr(34)} height={chr(34)}360{chr(34)}{LAZY}>"}<b>{self.name[s]}</b><span>{price(s)}</span></a></li>' for s in self.open)
 
     def face(self, slug):
-        """A machine's 3D picture for a menu. It turns round once when the menu opens or someone points at it."""
+        """A machine's 3D picture for a menu."""
         key = SPINS[slug][0]
-        return f'<span class="face" data-turn="img/{key}-turn.webp"><img src="img/{key}-3d-s.webp" alt="" width="480" height="360"{LAZY}></span>'
+        return f'<span class="face"><img src="img/{key}-3d-s.webp" alt="" width="480" height="360"{LAZY}></span>'
 
     def panel(self, label, section):
         """The wide menu: one row of machine types."""
@@ -173,10 +173,11 @@ class Site:
     def cost(self, m):
         if m["status"] == "sold":
             return '<p class="cost"><span class="sold">Sold</span></p>'
+        stock = '<span class="stock">In stock</span>' if m.get("in_stock") else ""
         if not prices(m):
-            return f'<p class="cost">{self.tip(m)}</p>'
+            return f'<p class="cost">{stock}{self.tip(m)}</p>'
         p = min(prices(m))
-        return f'<p class="cost"><strong>{"From " if len(prices(m)) > 1 else ""}{pounds(p)} + VAT</strong> <span>{pounds(round(p * 1.2, 2))} inc. VAT</span></p>'
+        return f'<p class="cost">{stock}<strong>{"From " if len(prices(m)) > 1 else ""}{pounds(p)} + VAT</strong> <span>{pounds(round(p * 1.2, 2))} inc. VAT</span></p>'
 
     def model(self, section, first=False):
         kind, still, paint, words = MODELS[section]
@@ -460,6 +461,9 @@ class Site:
         text = " ".join(x for x in (e(m["description"]), "Finance is available." if m["finance"] and not sold else "") if x)
         extra = f'<p class="note">{self.extra(s)}</p>' if self.extra(s) and not sold else ""
         comes = f'<section><h2>{e(self.c["item_page"]["comes"])}</h2><ul class="ticks">{"".join(f"<li>{e(c)}</li>" for c in m["comes"])}</ul></section>' if m["comes"] else ""
+        jobs = f'<div class="good"><h2>Good for</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in m["good_for"])}</ul></div>' if m.get("good_for") and not sold else ""
+        if m.get("runs") and comes and not sold:
+            comes = comes.replace("</section>", f'<div class="runs"><h3>It can also run</h3><p>{e(m["runs"])}</p><p class="hint">Sold separately. <a href="{self.about(m)}">Ask us</a> for prices.</p></div></section>')
         rows = "".join(f'<tr><th scope="row">{e(a)}</th><td>{self.ask(b, m)}</td></tr>' for a, b in m["specs"])
         specs = f'<section><h2 id="spec-h">{e(self.c["item_page"]["specs"])}</h2><table class="spec" aria-labelledby="spec-h"><tbody>{rows}</tbody></table>{f"<p class={chr(34)}hint{chr(34)}>{e(m[SNOTE])}</p>" if m.get(SNOTE) else ""}</section>' if rows else ""
         both = f'<div class="tint block"><div class="wrap{" both" if comes and specs else ""}">{comes}{specs}</div></div>' if comes or specs else ""
@@ -485,9 +489,9 @@ class Site:
         kin = bool(others)
         others = others or [self.by[t][0] for t in self.open if t not in (s, "used")][:3]
         more = f'<section class="block more-machines"><div class="wrap"><h2>{"More machines" if not kin or s == "other" else "More " + self.name[s]}</h2>{self.cards(others)}</div></section>' if others else ""
-        return self.shell(m["slug"] + ".html", f'{m["name"]} | {self.site}', f'{m["name"]}. {m["description"]}'.strip(), f'''
+        return self.shell(m["slug"] + ".html", f'{m["name"]} | {self.site}', f'{m["name"]}. {m["description"].split(chr(10))[0]}'.strip(), f'''
 <section class="wrap item" aria-labelledby="item-h">{shots}
-  <div class="buy"><h1 id="item-h">{name}</h1>{self.cost(m).replace('class="cost"', 'class="cost early"') if m["options"] and not sold else ""}{cost}{quick}<p class="lines">{text}</p>{extra}
+  <div class="buy"><h1 id="item-h">{name}</h1>{self.cost(m).replace('class="cost"', 'class="cost early"') if m["options"] and not sold else ""}{cost}{quick}<p class="lines">{text}</p>{jobs}{extra}
     <div class="acts"><a class="btn yellow" href="enquire.html{"" if sold else "?about=" + quote(m["name"])}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a></div><p class="how"><a href="delivery.html">Delivery and how to order</a></p></div></section>
 {both}{move}{more}{dock}{follow}''', s, ('<script src="js/lightbox.js"></script><script src="js/gallery.js"></script>' if photos else "") + ('<script src="js/spin.js"></script>' if spin else ""), photos[0]["src"] if photos else "", (("Machines", "machines.html"), *([(self.name[s], f"machines.html#{s}")] if len(self.by[s]) > 1 else []), (name, "")))
 

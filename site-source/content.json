@@ -153,7 +153,7 @@
     "rows": [
      {
       "title": "Getting through a garden gate",
-      "machine": "Rippa R06 Pro",
+      "machine": "Rippa R06 Eco",
       "text": "Our narrowest, at 747 mm wide. The cheaper Huawai HE-10B is 750 mm."
      },
      {
@@ -407,6 +407,7 @@
    "slug": "huawai-he-10b",
    "section": "diggers",
    "status": "live",
+   "in_stock": true,
    "name": "Huawai HE-10B",
    "short": "HE-10B",
    "price": 2500,
@@ -474,17 +475,18 @@
   },
   {
    "id": 2,
-   "slug": "rippa-r06-pro",
+   "slug": "rippa-r06-eco",
    "section": "diggers",
    "status": "live",
-   "name": "Rippa R06 Pro",
-   "short": "R06 Pro",
+   "in_stock": true,
+   "name": "Rippa R06 Eco",
+   "short": "R06 Eco",
    "price": 5250,
-   "description": "Our narrowest excavator, for back gardens, patios, drains and pipe repairs where a gate is the only way in. The boom swings 70° to each side, so it can dig right beside a wall. The engine is a water-cooled Kubota.",
+   "description": "Our narrowest excavator, for back gardens, patios, drains and pipe repairs where a gate is the only way in. It’s 747 mm wide, runs on rubber tracks and digs down to 1,258 mm.\n\nThe boom swings 70° to each side, so it can dig right beside a wall without you having to keep moving the machine. LED work lights help when it gets dark.\n\nThe engine is a water-cooled Kubota that uses about 0.8 to 1.2 litres of diesel an hour.",
    "photos": [
     {
      "src": "img/d-r06-1.webp",
-     "text": "Blue Rippa R06 Pro with its arm out",
+     "text": "Blue Rippa R06 Eco with its arm out",
      "thumb": "img/r06-side.webp"
     },
     {
@@ -501,11 +503,11 @@
     },
     {
      "src": "img/d-r06-5.webp",
-     "text": "R06 Pro from behind"
+     "text": "R06 Eco from behind"
     },
     {
      "src": "img/d-r06-6.webp",
-     "text": "R06 Pro with its arm raised and blade down"
+     "text": "R06 Eco with its arm raised and blade down"
     },
     {
      "src": "img/d-r06-7.webp",
@@ -538,6 +540,10 @@
      "2,565 mm"
     ],
     [
+     "Reaches up to",
+     "2,236 mm"
+    ],
+    [
      "Tips at",
      "1,569 mm high"
     ],
@@ -546,12 +552,20 @@
      "1,594 mm"
     ],
     [
+     "Machine weight",
+     "660 kg without a driver"
+    ],
+    [
      "Boom",
      "Swings 70° left and right"
     ],
     [
      "Digging force",
      "9.2 kN"
+    ],
+    [
+     "Standard bucket",
+     "300 mm wide"
     ],
     [
      "Engine",
@@ -570,6 +584,10 @@
      "1.5 km/h"
     ],
     [
+     "Slopes",
+     "Up to 30%"
+    ],
+    [
      "Lights",
      "LED work lights"
     ]
@@ -584,17 +602,24 @@
    "finance": false,
    "options": [],
    "options_title": "",
-   "specs_note": "Sizes, weight and performance are Rippa’s published figures for the R06. Ask us if you need one confirmed for the Pro."
+   "specs_note": "Sizes, weight and performance are Rippa’s published figures for the R06 Eco. Weight includes a 75 kg driver.",
+   "good_for": [
+    "Back gardens and patios",
+    "Drains and pipe repairs",
+    "Getting through narrow gates"
+   ],
+   "runs": "Trenching and grading buckets, a breaker or a rake."
   },
   {
    "id": 3,
    "slug": "rippa-r10-eco",
    "section": "diggers",
    "status": "live",
+   "in_stock": true,
    "name": "Rippa R10 Eco",
    "short": "R10 Eco",
    "price": 5500,
-   "description": "2025 model with extending tracks and blade, armrest controls and a hydraulic finger. 12 month warranty.",
+   "description": "A 1 ton digger for footings, fence posts, drainage and garden work. It digs down to 1,833 mm, over half a metre deeper than our R06 Eco.\n\nThe tracks and blade extend from 900 mm to 1.2 m, so you can go in narrow, then widen them to keep steady while you dig. The hydraulic finger grips rocks, timber and rubble against the bucket, and the quick hitch makes changing buckets faster.\n\nIt comes with three buckets and a breaker. 2025 model with armrest controls and a 12 month warranty.",
    "photos": [
     {
      "src": "img/d-r10eco-1.webp",
@@ -649,11 +674,39 @@
     ],
     [
      "Digs to",
-     "Ask us"
+     "1,833 mm"
+    ],
+    [
+     "Reach",
+     "3,233 mm"
+    ],
+    [
+     "Reaches up to",
+     "3,021 mm"
+    ],
+    [
+     "Tips at",
+     "2,247 mm high"
+    ],
+    [
+     "Transport height",
+     "2,169 mm"
+    ],
+    [
+     "Transport length",
+     "2,367 mm"
     ],
     [
      "Engine",
      "Koop K192FE"
+    ],
+    [
+     "Top speed",
+     "1.5 km/h"
+    ],
+    [
+     "Slopes",
+     "Up to 30%"
     ],
     [
      "Model year",
@@ -685,13 +738,21 @@
    "kit": "3 buckets, quick hitch, breaker",
    "finance": true,
    "options": [],
-   "options_title": ""
+   "options_title": "",
+   "good_for": [
+    "Footings and fence posts",
+    "Drainage trenches",
+    "Landscaping and garden work"
+   ],
+   "runs": "An auger, a rake, or extra trenching and grading buckets.",
+   "specs_note": "Sizes and performance are Rippa’s published figures for the R10. Ask us if you need one confirmed for this machine."
   },
   {
    "id": 4,
    "slug": "huawai-hb-18e",
    "section": "diggers",
    "status": "live",
+   "in_stock": true,
    "name": "Huawai HB-18E",
    "short": "HB-18E",
    "price": 7500,
@@ -784,10 +845,11 @@
    "slug": "rippa-r10-kubota",
    "section": "diggers",
    "status": "live",
+   "in_stock": true,
    "name": "Rippa R10 Kubota",
    "short": "R10 Kubota",
    "price": 7750,
-   "description": "2026 model. An R10 with a water-cooled Kubota engine, roof lights and a 50 kg rear weight. 12 month warranty.",
+   "description": "Our R10 with a Kubota engine, for footings, fence posts, drainage and garden work. It digs down to 1,833 mm.\n\nThe Kubota is water-cooled, with glow plugs to help it start on cold mornings. You also get roof lights, a front cage and a 50 kg rear weight for balance.\n\nThe tracks extend from 900 mm to 1.2 m, so you can go in narrow, then widen them to keep steady while you dig. The hydraulic finger grips rocks, timber and rubble against the bucket.\n\nIt comes with three buckets, a quick hitch and a breaker. 2026 model with a 12 month warranty.",
    "photos": [
     {
      "src": "img/d-r10k-2.webp",
@@ -826,11 +888,39 @@
     ],
     [
      "Digs to",
-     "Ask us"
+     "1,833 mm"
+    ],
+    [
+     "Reach",
+     "3,233 mm"
+    ],
+    [
+     "Reaches up to",
+     "3,021 mm"
+    ],
+    [
+     "Tips at",
+     "2,247 mm high"
+    ],
+    [
+     "Transport height",
+     "2,169 mm"
+    ],
+    [
+     "Transport length",
+     "2,367 mm"
+    ],
+    [
+     "Digging force",
+     "9.2 kN"
     ],
     [
      "Engine",
-     "Kubota Z482"
+     "Kubota Z482, 8.2 kW"
+    ],
+    [
+     "Fuel",
+     "Diesel"
     ],
     [
      "Model year",
@@ -839,6 +929,14 @@
     [
      "Cooling",
      "Water-cooled, with glow plugs"
+    ],
+    [
+     "Top speed",
+     "1.5 km/h"
+    ],
+    [
+     "Slopes",
+     "Up to 30%"
     ],
     [
      "Roof",
@@ -870,17 +968,25 @@
    "kit": "3 buckets, quick hitch, breaker",
    "finance": true,
    "options": [],
-   "options_title": ""
+   "options_title": "",
+   "good_for": [
+    "Footings and fence posts",
+    "Drainage trenches",
+    "Landscaping and garden work"
+   ],
+   "runs": "An auger, a rake, or extra trenching and grading buckets.",
+   "specs_note": "Sizes and performance are Rippa’s published figures for the R10. Ask us if you need one confirmed for this machine."
   },
   {
    "id": 6,
    "slug": "rippa-r13-pro",
    "section": "diggers",
    "status": "live",
+   "in_stock": true,
    "name": "Rippa R13 Pro",
    "short": "R13 Pro",
    "price": 9850,
-   "description": "Steel tracks, twin speed and hidden track motors. Ask us for the full specification.",
+   "description": "Our biggest and deepest-digging Rippa, for driveways, drainage and light groundworks. It digs down to 1,970 mm and reaches 3,500 mm, so you move the machine less often.\n\nThe three-cylinder Kubota engine gives 10.2 kW, our most powerful Rippa. Two speeds let you work slowly, then cross the site faster.\n\nSteel tracks stand up to rough ground. Put boards down first to protect paving or grass. The track motors are hidden, which helps protect them from knocks.",
    "photos": [
     {
      "src": "img/d-r13-1.webp",
@@ -915,7 +1021,7 @@
    "specs": [
     [
      "Width",
-     "Ask us"
+     "849 mm"
     ],
     [
      "Weight",
@@ -923,19 +1029,63 @@
     ],
     [
      "Digs to",
-     "Ask us"
+     "1,970 mm"
+    ],
+    [
+     "Reach",
+     "3,500 mm"
+    ],
+    [
+     "Reaches up to",
+     "3,065 mm"
+    ],
+    [
+     "Tips at",
+     "1,955 mm high"
+    ],
+    [
+     "Transport height",
+     "2,376 mm"
+    ],
+    [
+     "Transport length",
+     "2,250 mm"
+    ],
+    [
+     "Digging force",
+     "9.8 kN"
     ],
     [
      "Engine",
-     "Kubota D722"
+     "Kubota D722, 10.2 kW"
+    ],
+    [
+     "Fuel",
+     "Diesel, about 1.1 to 1.5 litres an hour"
+    ],
+    [
+     "Cooling",
+     "Water-cooled"
     ],
     [
      "Tracks",
      "Steel"
     ],
     [
+     "Track width",
+     "Adjusts from 755 to 995 mm"
+    ],
+    [
      "Speeds",
-     "Two"
+     "Two, up to 1.8 and 2.8 km/h"
+    ],
+    [
+     "Slopes",
+     "Up to 30%"
+    ],
+    [
+     "Hydraulic flow",
+     "32.5 litres a minute"
     ]
    ],
    "comes": [
@@ -945,13 +1095,21 @@
    "kit": "",
    "finance": false,
    "options": [],
-   "options_title": ""
+   "options_title": "",
+   "good_for": [
+    "Driveways and block paving",
+    "Drainage repairs",
+    "Light groundworks"
+   ],
+   "runs": "Buckets, a breaker, an auger, a rake or a compaction plate.",
+   "specs_note": "Sizes and performance are Rippa’s published figures for the R13. Ask us if you need one confirmed for this machine."
   },
   {
    "id": 7,
    "slug": "dozer-r480",
    "section": "loaders",
    "status": "live",
+   "in_stock": true,
    "name": "Huawai Dozer R480",
    "short": "R480",
    "price": 3500,
@@ -1014,6 +1172,7 @@
    "slug": "dozer-r420",
    "section": "loaders",
    "status": "live",
+   "in_stock": true,
    "name": "Huawai Dozer R420",
    "short": "R420",
    "price": 3250,
@@ -1061,6 +1220,7 @@
    "slug": "titan-504",
    "section": "tractors",
    "status": "live",
+   "in_stock": true,
    "name": "Titan 504 Tractor",
    "short": "tractor",
    "price": null,
@@ -1142,6 +1302,7 @@
    "slug": "hardox-rock-bucket",
    "section": "buckets",
    "status": "live",
+   "in_stock": true,
    "name": "Hardox Rock Bucket",
    "short": "bucket",
    "price": null,
@@ -1195,6 +1356,7 @@
    "slug": "forklift",
    "section": "other",
    "status": "live",
+   "in_stock": true,
    "name": "Titan 2.5 Ton Forklift",
    "short": "forklift",
    "price": 7500,
@@ -1228,6 +1390,7 @@
    "slug": "dumper",
    "section": "other",
    "status": "live",
+   "in_stock": true,
    "name": "Titan Tracked Dumper",
    "short": "tracked dumper",
    "price": 3000,
@@ -1277,6 +1440,7 @@
    "slug": "generator",
    "section": "other",
    "status": "live",
+   "in_stock": true,
    "name": "15 kW Silent Generator",
    "short": "generator",
    "price": 2750,

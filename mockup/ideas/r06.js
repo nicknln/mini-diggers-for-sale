@@ -1,4 +1,4 @@
-// Rippa R06 Pro, modelled from the yard photos so it can be turned right round. 1 unit is about 0.58 m.
+// Rippa R06 Eco, modelled from the yard photos so it can be turned right round. 1 unit is about 0.58 m.
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { working } from './turn.js';

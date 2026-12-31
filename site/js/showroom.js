@@ -1,25 +1,9 @@
 { // keeps these names separate from the other scripts
-// Menu pictures turn round once: every one when the menu opens, or one at a time when pointed at
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const whirl = (face, wait = 0) => {
-  if (!face || face.busy || lessMotion.matches) return; face.busy = true;
-  const sheet = new Image(), COUNT = 36; sheet.src = face.dataset.turn;
-  sheet.decode().then(() => setTimeout(() => {
-    let start = 0; face.style.backgroundImage = `url("${sheet.src}")`; face.classList.add('on');
-    const step = (t) => {
-      start ||= t; const k = Math.min(1, (t - start) / 2600), i = Math.round((k * k * (3 - 2 * k)) * COUNT) % COUNT;
-      face.style.backgroundPosition = `${(i % 6) * 20}% ${Math.floor(i / 6) * 20}%`;
-      if (k < 1 && face.offsetParent) return requestAnimationFrame(step);
-      face.classList.remove('on'); face.busy = false;
-    };
-    requestAnimationFrame(step);
-  }, wait)).catch(() => { face.busy = false; });
-};
-document.querySelectorAll('.face').forEach((f) => { const a = f.closest('a'); a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') whirl(f); }); a.addEventListener('focus', () => { if (a.matches(':focus-visible')) whirl(f); }); });
 
 // Menus open when a mouse rests on them, or with the arrow button by click, touch or keyboard
 const mores = [...document.querySelectorAll('.more, .panel-button')], listOf = (b) => document.getElementById(b.getAttribute('aria-controls'));
-const setMenu = (b, open) => { const list = listOf(b); if (list.hidden === !open) return; b.setAttribute('aria-expanded', open); list.hidden = !open; if (open) list.querySelectorAll('.face').forEach((f, i) => whirl(f, i * 90)); };
+const setMenu = (b, open) => { const list = listOf(b); if (list.hidden === !open) return; b.setAttribute('aria-expanded', open); list.hidden = !open; };
 const shutAll = (but) => mores.forEach((b) => { if (b !== but) setMenu(b, false); });
 mores.forEach((b) => {
   const item = b.parentElement; let timer = 0, byMouse = false;
