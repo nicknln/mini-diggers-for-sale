@@ -1,0 +1,1295 @@
+{
+ "details": {
+  "phone": "07901 863 646",
+  "email": "sales@sebmm.co.uk",
+  "address": "",
+  "hours": "Monday to Friday, 9am to 5pm.",
+  "company_no": "14769587",
+  "vat_no": "43786163"
+ },
+ "content": {
+  "brand": {
+   "one": "Mini Diggers",
+   "two": "For Sale"
+  },
+  "colours": {
+   "main": "#0f1b2d",
+   "link": "#0c4f95",
+   "button": "#f7b500"
+  },
+  "search": {
+   "title": "New mini excavators, loaders and tractors | Mini Diggers For Sale",
+   "text": "New mini excavators, tracked loaders, tractors and rock buckets, in the UK and ready to go."
+  },
+  "nav": [
+   {
+    "label": "Machines",
+    "to": "panel",
+    "show": true
+   },
+   {
+    "label": "Mini Excavators",
+    "to": "diggers",
+    "show": true
+   },
+   {
+    "label": "Skip Loaders",
+    "to": "loaders",
+    "show": true
+   },
+   {
+    "label": "Tractors",
+    "to": "tractors",
+    "show": true
+   },
+   {
+    "label": "Rock Buckets",
+    "to": "buckets",
+    "show": false
+   },
+   {
+    "label": "Used Excavators",
+    "to": "used",
+    "show": true
+   },
+   {
+    "label": "Delivery",
+    "to": "delivery",
+    "show": true
+   },
+   {
+    "label": "About",
+    "to": "about",
+    "show": true
+   },
+   {
+    "label": "Contact",
+    "to": "contact",
+    "show": true
+   }
+  ],
+  "button": {
+   "label": "Get a quote",
+   "to": "quote"
+  },
+  "types": {
+   "diggers": {
+    "name": "Mini Excavators",
+    "line": "Also called mini diggers. Up to 1.8 tons, and as narrow as 747 mm.",
+    "note": ""
+   },
+   "loaders": {
+    "name": "Skip Loaders",
+    "line": "Tracked loaders, also called skid steers.",
+    "note": "Forks, an auger, a sweeper and a mower are made for the R480. Buy all four with the machine for £2,000 + VAT. Bought separately, they’re £850 each."
+   },
+   "tractors": {
+    "name": "Tractors",
+    "line": "Titan 504, 50hp and four-wheel drive.",
+    "note": "Add a flail or a topper for £1,000 extra each when you buy a tractor."
+   },
+   "buckets": {
+    "name": "Rock Buckets",
+    "line": "Hardox, for 13 to 45 ton machines.",
+    "note": ""
+   },
+   "other": {
+    "name": "Other Machines",
+    "line": "Forklift, tracked dumper and generator.",
+    "note": ""
+   },
+   "used": {
+    "name": "Used Excavators",
+    "line": "Larger machines, up to 40 tons.",
+    "note": ""
+   }
+  },
+  "home": [
+   {
+    "kind": "hero",
+    "show": true,
+    "title": "Mini Excavators and machinery, in the UK and ready to go",
+    "text": "New machines from Rippa, Huawai and Titan. We check them at the factory, and you can see one before you buy.",
+    "button": {
+     "label": "See all machines",
+     "to": "machines"
+    },
+    "second": {
+     "label": "Get a quote",
+     "to": "quote"
+    }
+   },
+   {
+    "kind": "bar",
+    "show": true,
+    "title": "",
+    "items": [
+     {
+      "icon": "check",
+      "text": "Checked by us at the factory"
+     },
+     {
+      "icon": "flag",
+      "text": "Regular stock kept in the UK"
+     },
+     {
+      "icon": "badge",
+      "text": "Authorised UK supplier for Rippa"
+     },
+     {
+      "icon": "pound",
+      "text": "Finance on selected machines"
+     },
+     {
+      "icon": "shield",
+      "text": "12 month warranty on selected machines"
+     }
+    ]
+   },
+   {
+    "kind": "types",
+    "show": true,
+    "title": "What are you looking for?",
+    "text": "New machines and attachments, from narrow mini excavators to a 2.5 ton forklift."
+   },
+   {
+    "kind": "machines",
+    "show": true,
+    "title": "A few from the range",
+    "picks": [
+     "rippa-r10-kubota",
+     "huawai-he-10b",
+     "dozer-r480"
+    ]
+   },
+   {
+    "kind": "list",
+    "show": true,
+    "title": "Which one suits the job?",
+    "rows": [
+     {
+      "title": "Getting through a garden gate",
+      "text": "[Rippa R06 Pro] is 747 mm wide and [Huawai HE-10B] is 750 mm wide."
+     },
+     {
+      "title": "Digging deeper",
+      "text": "[Huawai HB-18E] digs to 2 m and reaches 3.3 m."
+     },
+     {
+      "title": "Shifting soil and rubble",
+      "text": "[Huawai Dozer R480] carries 450 kg in its bucket and unloads at 1.8 m."
+     },
+     {
+      "title": "Fields and paddocks",
+      "text": "[Titan 504 Tractor] has 50hp. You can add a flail or a topper."
+     }
+    ]
+   },
+   {
+    "kind": "photo",
+    "show": true,
+    "title": "Checked by us, kept in the UK",
+    "text": "We visit the factories in person to check every product meets our standard, and our regular stock is kept here in the UK.\n\nWe’re the authorised UK supplier for Rippa.",
+    "button": {
+     "label": "Arrange a viewing",
+     "to": "viewing"
+    },
+    "photo": {
+     "src": "img/hero.webp",
+     "text": "Blue Rippa R10 Eco in the yard with its buckets and breaker"
+    }
+   },
+   {
+    "kind": "questions",
+    "show": true,
+    "title": "Questions people ask",
+    "rows": [
+     {
+      "title": "Do your prices include VAT?",
+      "text": "Every price is shown both ways: plus VAT, then including VAT."
+     },
+     {
+      "title": "Can I see a machine before I buy?",
+      "text": "Yes. [Ask us] to arrange a viewing."
+     },
+     {
+      "title": "Is finance available?",
+      "text": "Yes, on the [finance]. [Ask us] about the others."
+     },
+     {
+      "title": "Is there a warranty?",
+      "text": "12 months on the [warranty]. [Ask us] about the others."
+     },
+     {
+      "title": "What comes with each machine?",
+      "text": "It varies, so each machine’s page lists what’s included, such as buckets, a quick hitch or a breaker."
+     },
+     {
+      "title": "Are the machines already in the UK?",
+      "text": "Our regular stock is kept here in the UK. [Ask us] to check a particular machine."
+     },
+     {
+      "title": "Do you sell used excavators?",
+      "text": "Yes, larger machines up to 40 tons. Stock changes, so [ask us] what’s in."
+     }
+    ],
+    "text": "VAT, viewings, finance and warranty."
+   }
+  ],
+  "pages": [],
+  "machines_page": {
+   "title": "All machines",
+   "text": "Prices shown with and without VAT."
+  },
+  "quote_page": {
+   "title": "Get a quote",
+   "text": "Tell us what you need and we’ll reply.\n\nQuicker by phone? Call [phone]."
+  },
+  "item_page": {
+   "comes": "What comes with it",
+   "specs": "Specification",
+   "move": "See it move",
+   "button": "Get a quote",
+   "note_3d": "3D model for guidance only. The real machine may look different, so please check the photos."
+  },
+  "footer": {
+   "title": "Come and see one before you buy",
+   "text": "Get in touch to arrange a viewing.",
+   "button": {
+    "label": "Arrange a viewing",
+    "to": "viewing"
+   },
+   "company": "SEBMM Limited",
+   "line": "The authorised UK supplier for Rippa.",
+   "small": "",
+   "social": [],
+   "columns": [
+    {
+     "title": "Machines",
+     "shows": "types",
+     "links": []
+    },
+    {
+     "title": "Buying from us",
+     "shows": "links",
+     "links": [
+      {
+       "label": "All machines",
+       "to": "machines"
+      },
+      {
+       "label": "Compare machines",
+       "to": "compare"
+      },
+      {
+       "label": "Get a quote",
+       "to": "quote"
+      },
+      {
+       "label": "Arrange a viewing",
+       "to": "viewing"
+      },
+      {
+       "label": "Delivery",
+       "to": "delivery"
+      },
+      {
+       "label": "Questions",
+       "to": "questions"
+      },
+      {
+       "label": "About",
+       "to": "about"
+      },
+      {
+       "label": "Contact",
+       "to": "contact"
+      }
+     ]
+    },
+    {
+     "title": "Mini Excavators",
+     "shows": "diggers",
+     "links": []
+    }
+   ],
+   "proof": [
+    "Authorised UK supplier for Rippa",
+    "Checked by us at the factory",
+    "Regular stock kept in the UK",
+    "Prices with and without VAT"
+   ]
+  },
+  "contact_page": {
+   "title": "Contact us",
+   "text": "Ask a question or arrange a viewing.",
+   "search": "Call, email or send a message to ask about a machine, get a price or arrange a viewing.",
+   "ways": "Get in touch",
+   "note": "",
+   "form": "Send us a message",
+   "topics": [
+    "Price or availability",
+    "Arranging a viewing",
+    "Finance or warranty",
+    "Delivery or collection",
+    "Something else"
+   ]
+  },
+  "about_page": {
+   "title": "About us",
+   "text": "New machines, checked by us at the factory.",
+   "heading": "Checked by us, kept in the UK",
+   "story": "We visit the factories in person to check every product meets our standard, and our regular stock is kept here in the UK.\n\nWe’re the authorised UK supplier for Rippa.",
+   "visit": "Come and see one",
+   "visit_text": "Tell us which machine you’d like to look at and we’ll arrange a time.",
+   "find": "When we’re open"
+  },
+  "delivery_page": {
+   "title": "Delivery",
+   "text": "Have it delivered, or collect it yourself.",
+   "search": "How delivery and collection work, what we need to give you a price, and how to order your machine.",
+   "ways": "Getting your machine",
+   "deliver": [
+    "Delivered to you",
+    "Send us your postcode and we’ll price delivery along with your machine, so you know the full cost before you decide.",
+    "Get a delivery price"
+   ],
+   "collect": [
+    "Collect it yourself",
+    "Arrange a time with us first. Check the machine’s weight below, so you bring a trailer that can carry it.",
+    "Arrange a collection"
+   ],
+   "need": [
+    "What helps us give you a price",
+    [
+     "The machine and any attachments",
+     "Your delivery postcode",
+     "The width of your gate or entrance",
+     "Room for a lorry to stop and unload",
+     "The days that suit you"
+    ]
+   ],
+   "order": "How to order",
+   "order_text": "Five steps, from choosing a machine to getting it on site.",
+   "steps": [
+    [
+     "Choose your machine",
+     "Compare prices and sizes, then tell us the model and any attachments you’d like."
+    ],
+    [
+     "Get your price",
+     "We’ll reply with the price of the machine and delivery, with and without VAT."
+    ],
+    [
+     "See it first",
+     "Arrange a viewing if you’d like to look it over before you buy."
+    ],
+    [
+     "Confirm your order",
+     "When you’re happy with everything, we’ll agree payment and a date with you."
+    ],
+    [
+     "Get your machine",
+     "We’ll bring it to you, or have it ready for you to collect."
+    ]
+   ],
+   "weights": "Machine weights",
+   "weights_text": "Allow extra for fuel and any attachments."
+  }
+ },
+ "machines": [
+  {
+   "id": 1,
+   "slug": "huawai-he-10b",
+   "section": "diggers",
+   "status": "live",
+   "name": "Huawai HE-10B",
+   "short": "HE-10B",
+   "price": 2500,
+   "description": "The lowest priced. At 750 mm wide it fits through most doorways and garden gates.",
+   "photos": [
+    {
+     "src": "img/d-he10b-1.webp",
+     "text": "Yellow Huawai HE-10B excavators in a row",
+     "thumb": "img/he10b.webp"
+    },
+    {
+     "src": "img/d-he10b-2.webp",
+     "text": "Orange Huawai HE-10B with its arm folded"
+    },
+    {
+     "src": "img/d-he10b-3.webp",
+     "text": "HE-10B from the front, showing how narrow it is"
+    },
+    {
+     "src": "img/d-he10b-4.webp",
+     "text": "Hand levers in front of the seat"
+    },
+    {
+     "src": "img/d-he10b-5.webp",
+     "text": "Arm and bucket"
+    },
+    {
+     "src": "img/d-he10b-6.webp",
+     "text": "View along the arm to the seat and levers"
+    }
+   ],
+   "specs": [
+    [
+     "Width",
+     "750 mm"
+    ],
+    [
+     "Weight",
+     "980 kg"
+    ],
+    [
+     "Digs to",
+     "1.2 m"
+    ],
+    [
+     "Engine",
+     "Koop 192F, 7.5 kW"
+    ],
+    [
+     "Reach",
+     "2.45 m"
+    ],
+    [
+     "Blade digs to",
+     "200 mm"
+    ]
+   ],
+   "comes": [
+    "One bucket"
+   ],
+   "kit": "1 bucket",
+   "finance": false,
+   "options": [],
+   "options_title": ""
+  },
+  {
+   "id": 2,
+   "slug": "rippa-r06-pro",
+   "section": "diggers",
+   "status": "live",
+   "name": "Rippa R06 Pro",
+   "short": "R06 Pro",
+   "price": 5250,
+   "description": "Our narrowest excavator, for back gardens, patios, drains and pipe repairs where a gate is the only way in. The boom swings 70° to each side, so it can dig right beside a wall. The engine is a water-cooled Kubota.",
+   "photos": [
+    {
+     "src": "img/d-r06-1.webp",
+     "text": "Blue Rippa R06 Pro with its arm out",
+     "thumb": "img/r06-side.webp"
+    },
+    {
+     "src": "img/d-r06-2.webp",
+     "text": "Black adjustable seat"
+    },
+    {
+     "src": "img/d-r06-3.webp",
+     "text": "Control levers and rubber floor mat"
+    },
+    {
+     "src": "img/d-r06-4.webp",
+     "text": "Kubota engine with the cover open"
+    },
+    {
+     "src": "img/d-r06-5.webp",
+     "text": "R06 Pro from behind"
+    },
+    {
+     "src": "img/d-r06-6.webp",
+     "text": "R06 Pro with its arm raised and blade down"
+    },
+    {
+     "src": "img/d-r06-7.webp",
+     "text": "Arm and swing boom"
+    },
+    {
+     "src": "img/d-r06-8.webp",
+     "text": "Swing boom joint"
+    },
+    {
+     "src": "img/d-r06-9.webp",
+     "text": "Blade and tracks"
+    }
+   ],
+   "specs": [
+    [
+     "Width",
+     "747 mm"
+    ],
+    [
+     "Weight",
+     "747 kg"
+    ],
+    [
+     "Digs to",
+     "1,258 mm"
+    ],
+    [
+     "Reach",
+     "2,565 mm"
+    ],
+    [
+     "Tips at",
+     "1,569 mm high"
+    ],
+    [
+     "Transport height",
+     "1,594 mm"
+    ],
+    [
+     "Boom",
+     "Swings 70° left and right"
+    ],
+    [
+     "Digging force",
+     "9.2 kN"
+    ],
+    [
+     "Engine",
+     "Kubota Z482, 8.2 kW"
+    ],
+    [
+     "Fuel",
+     "Diesel, about 0.8 to 1.2 litres an hour"
+    ],
+    [
+     "Cooling",
+     "Water-cooled"
+    ],
+    [
+     "Top speed",
+     "1.5 km/h"
+    ],
+    [
+     "Lights",
+     "LED work lights"
+    ]
+   ],
+   "comes": [
+    "Three buckets",
+    "Adjustable seat with safety belt and removable headrest",
+    "Anti-slip rubber floor mat",
+    "LED work lights and light-up logo"
+   ],
+   "kit": "3 buckets",
+   "finance": false,
+   "options": [],
+   "options_title": "",
+   "specs_note": "Sizes, weight and performance are Rippa’s published figures for the R06. Ask us if you need one confirmed for the Pro."
+  },
+  {
+   "id": 3,
+   "slug": "rippa-r10-eco",
+   "section": "diggers",
+   "status": "live",
+   "name": "Rippa R10 Eco",
+   "short": "R10 Eco",
+   "price": 5500,
+   "description": "2025 model with extending tracks and blade, armrest controls and a hydraulic finger. 12 month warranty.",
+   "photos": [
+    {
+     "src": "img/d-r10eco-1.webp",
+     "text": "Blue Rippa R10 Eco with its buckets and breaker",
+     "thumb": "img/r10eco.webp"
+    },
+    {
+     "src": "img/d-r10eco-2.webp",
+     "text": "Seat with armrest controls"
+    },
+    {
+     "src": "img/d-r10eco-3.webp",
+     "text": "Front guard with levers and gauges"
+    },
+    {
+     "src": "img/d-r10eco-4.webp",
+     "text": "Arm with the hydraulic finger"
+    },
+    {
+     "src": "img/d-r10eco-5.webp",
+     "text": "Engine with the cover open"
+    },
+    {
+     "src": "img/d-r10eco-6.webp",
+     "text": "R10 Eco with its buckets and breaker, seen from the side"
+    },
+    {
+     "src": "img/d-r10eco-7.webp",
+     "text": "R10 Eco from the front"
+    },
+    {
+     "src": "img/d-r10eco-8.webp",
+     "text": "Extending track frame"
+    },
+    {
+     "src": "img/d-r10eco-9.webp",
+     "text": "Swing boom joint"
+    },
+    {
+     "src": "img/d-r10eco-10.webp",
+     "text": "Arm and bucket"
+    }
+   ],
+   "specs": [
+    [
+     "Width",
+     "900 mm to 1.2 m"
+    ],
+    [
+     "Weight",
+     "1 ton"
+    ],
+    [
+     "Digs to",
+     "Ask us"
+    ],
+    [
+     "Engine",
+     "Koop K192FE"
+    ],
+    [
+     "Model year",
+     "2025"
+    ],
+    [
+     "Roof",
+     "Four post"
+    ],
+    [
+     "Warranty",
+     "12 months"
+    ],
+    [
+     "Approval",
+     "CE approved"
+    ]
+   ],
+   "comes": [
+    "Telescopic tracks and blade",
+    "Top boom cylinder with guards",
+    "Armrest controls",
+    "Hydraulic finger on a pedal",
+    "Hidden track motors",
+    "Three buckets",
+    "Quick hitch",
+    "Breaker, with nitrogen gas and regulator"
+   ],
+   "kit": "3 buckets, quick hitch, breaker",
+   "finance": true,
+   "options": [],
+   "options_title": ""
+  },
+  {
+   "id": 4,
+   "slug": "huawai-hb-18e",
+   "section": "diggers",
+   "status": "live",
+   "name": "Huawai HB-18E",
+   "short": "HB-18E",
+   "price": 7500,
+   "description": "The heaviest. It digs to 2 m and reaches 3.3 m, with a swing boom and retractable tracks.",
+   "photos": [
+    {
+     "src": "img/d-hb18e-1.webp",
+     "text": "Light blue Huawai HB-18E with its arm raised",
+     "thumb": "img/hb18e.webp"
+    },
+    {
+     "src": "img/d-hb18e-2.webp",
+     "text": "Black bucket"
+    },
+    {
+     "src": "img/d-hb18e-3.webp",
+     "text": "Breaker and tool kit"
+    },
+    {
+     "src": "img/d-hb18e-4.webp",
+     "text": "Kubota engine"
+    },
+    {
+     "src": "img/d-hb18e-5.webp",
+     "text": "Swing boom joint"
+    },
+    {
+     "src": "img/d-hb18e-6.webp",
+     "text": "Rubber track"
+    }
+   ],
+   "specs": [
+    [
+     "Width",
+     "950 mm to 1.1 m"
+    ],
+    [
+     "Weight",
+     "1.8 ton"
+    ],
+    [
+     "Digs to",
+     "2 m"
+    ],
+    [
+     "Engine",
+     "Kubota D722, 10.2 kW"
+    ],
+    [
+     "Reach",
+     "3.3 m"
+    ],
+    [
+     "Dumping height",
+     "2.1 m"
+    ],
+    [
+     "Height",
+     "2.2 m"
+    ],
+    [
+     "Track length",
+     "1.3 m"
+    ],
+    [
+     "Track width",
+     "180 mm"
+    ],
+    [
+     "Ground clearance",
+     "385 mm"
+    ],
+    [
+     "Climbs",
+     "Up to 40 degrees"
+    ]
+   ],
+   "comes": [
+    "Three buckets",
+    "Breaker with refill gas",
+    "Tool kit"
+   ],
+   "kit": "3 buckets, breaker, tool kit",
+   "finance": false,
+   "options": [],
+   "options_title": ""
+  },
+  {
+   "id": 5,
+   "slug": "rippa-r10-kubota",
+   "section": "diggers",
+   "status": "live",
+   "name": "Rippa R10 Kubota",
+   "short": "R10 Kubota",
+   "price": 7750,
+   "description": "2026 model. An R10 with a water-cooled Kubota engine, roof lights and a 50 kg rear weight. 12 month warranty.",
+   "photos": [
+    {
+     "src": "img/d-r10k-2.webp",
+     "text": "Seat with armrest controls",
+     "thumb": "img/r10-3d.webp"
+    },
+    {
+     "src": "img/d-r10k-3.webp",
+     "text": "Kubota engine bay with the cover open"
+    },
+    {
+     "src": "img/d-r10k-4.webp",
+     "text": "Front guard with pull handles"
+    },
+    {
+     "src": "img/d-r10k-5.webp",
+     "text": "R10 Kubota from behind"
+    },
+    {
+     "src": "img/d-r10k-6.webp",
+     "text": "Engine and battery"
+    },
+    {
+     "src": "img/d-r10k-7.webp",
+     "text": "Starter motor"
+    }
+   ],
+   "specs": [
+    [
+     "Width",
+     "900 mm to 1.2 m"
+    ],
+    [
+     "Weight",
+     "1 ton"
+    ],
+    [
+     "Digs to",
+     "Ask us"
+    ],
+    [
+     "Engine",
+     "Kubota Z482"
+    ],
+    [
+     "Model year",
+     "2026"
+    ],
+    [
+     "Cooling",
+     "Water-cooled, with glow plugs"
+    ],
+    [
+     "Roof",
+     "Four post, with lights, cage and pull handles"
+    ],
+    [
+     "Rear weight",
+     "50 kg"
+    ],
+    [
+     "Warranty",
+     "12 months"
+    ],
+    [
+     "Approval",
+     "CE approved"
+    ]
+   ],
+   "comes": [
+    "Telescopic tracks and blade",
+    "Top boom cylinder with guards",
+    "Armrest controls",
+    "Hydraulic finger on a pedal",
+    "Hidden track motors",
+    "Three buckets",
+    "Quick hitch",
+    "Breaker, with nitrogen gas and regulator"
+   ],
+   "kit": "3 buckets, quick hitch, breaker",
+   "finance": true,
+   "options": [],
+   "options_title": ""
+  },
+  {
+   "id": 6,
+   "slug": "rippa-r13-pro",
+   "section": "diggers",
+   "status": "live",
+   "name": "Rippa R13 Pro",
+   "short": "R13 Pro",
+   "price": null,
+   "description": "Steel tracks, twin speed and hidden track motors. Ask us for the price and full specification.",
+   "photos": [
+    {
+     "src": "img/d-r13-1.webp",
+     "text": "Blue Rippa R13 Pro in front of the yard sign",
+     "thumb": "img/r13.webp"
+    },
+    {
+     "src": "img/d-r13-2.webp",
+     "text": "Seat, controls and tracks"
+    },
+    {
+     "src": "img/d-r13-3.webp",
+     "text": "Arm with the hydraulic finger"
+    },
+    {
+     "src": "img/d-r13-4.webp",
+     "text": "R13 Pro from behind"
+    },
+    {
+     "src": "img/d-r13-5.webp",
+     "text": "Kubota engine with the cover open"
+    },
+    {
+     "src": "img/d-r13-6.webp",
+     "text": "Track motor cover"
+    },
+    {
+     "src": "img/d-r13-7.webp",
+     "text": "Track motor and steel track"
+    }
+   ],
+   "specs": [
+    [
+     "Width",
+     "Ask us"
+    ],
+    [
+     "Weight",
+     "1.2 ton"
+    ],
+    [
+     "Digs to",
+     "Ask us"
+    ],
+    [
+     "Engine",
+     "Kubota D722"
+    ],
+    [
+     "Tracks",
+     "Steel"
+    ],
+    [
+     "Speeds",
+     "Two"
+    ]
+   ],
+   "comes": [
+    "Hidden track motors",
+    "Upgraded drive motors"
+   ],
+   "kit": "",
+   "finance": false,
+   "options": [],
+   "options_title": ""
+  },
+  {
+   "id": 7,
+   "slug": "dozer-r480",
+   "section": "loaders",
+   "status": "live",
+   "name": "Huawai Dozer R480",
+   "short": "R480",
+   "price": 3500,
+   "description": "The bigger of the two. It has a twin-cylinder engine, electric start and a triple-stage hydraulic pump, and four attachments are available for it. Late 2024 model.",
+   "photos": [
+    {
+     "src": "img/r480.webp",
+     "text": "Black Dozer R480 with its bucket on the ground"
+    },
+    {
+     "src": "img/r480-kit.webp",
+     "text": "Arms raised, with all four attachments",
+     "alt": "R480 in the yard with its arms raised and the attachments laid out in front"
+    },
+    {
+     "src": "img/r480-controls.webp",
+     "text": "Controls and gauges",
+     "alt": "R480 control panel with two joysticks, gauges and switches"
+    },
+    {
+     "src": "img/r480-engine.webp",
+     "text": "Engine",
+     "alt": "Close view of the R480 engine and oil filter"
+    }
+   ],
+   "specs": [
+    [
+     "Bucket load",
+     "450 kg"
+    ],
+    [
+     "Maximum unloading height",
+     "1.8 m"
+    ],
+    [
+     "Operating weight",
+     "900 kg"
+    ],
+    [
+     "Width",
+     "1.1 m"
+    ],
+    [
+     "Engine",
+     "Rato R480 V-twin, 740cc petrol"
+    ],
+    [
+     "Maximum power",
+     "17 kW"
+    ]
+   ],
+   "comes": [],
+   "kit": "",
+   "finance": false,
+   "options": [],
+   "options_title": ""
+  },
+  {
+   "id": 8,
+   "slug": "dozer-r420",
+   "section": "loaders",
+   "status": "live",
+   "name": "Huawai Dozer R420",
+   "short": "R420",
+   "price": 3250,
+   "description": "Lighter and simpler, with a single-cylinder engine. It is 1.36 m high and just under 2 m long, with 150 mm of ground clearance.",
+   "photos": [
+    {
+     "src": "img/r420.webp",
+     "text": "Yellow Dozer R420 with a black bucket"
+    }
+   ],
+   "specs": [
+    [
+     "Bucket load",
+     "250 kg"
+    ],
+    [
+     "Maximum unloading height",
+     "1.58 m"
+    ],
+    [
+     "Operating weight",
+     "650 kg"
+    ],
+    [
+     "Width",
+     "1.15 m"
+    ],
+    [
+     "Engine",
+     "Runtong R420 single cylinder, 408cc petrol"
+    ],
+    [
+     "Maximum power",
+     "8.5 kW"
+    ]
+   ],
+   "comes": [],
+   "kit": "",
+   "finance": false,
+   "options": [],
+   "options_title": ""
+  },
+  {
+   "id": 9,
+   "slug": "titan-504",
+   "section": "tractors",
+   "status": "live",
+   "name": "Titan 504 Tractor",
+   "short": "tractor",
+   "price": null,
+   "description": "The price is for the tractor on its own.",
+   "photos": [
+    {
+     "src": "img/tractor.webp",
+     "text": "Green and blue Titan 504 Tractors side by side in the yard"
+    },
+    {
+     "src": "img/tractor-blue.webp",
+     "text": "Titan 504 in blue",
+     "alt": "Blue Titan 504 seen from the front corner"
+    },
+    {
+     "src": "img/tractor-dash.webp",
+     "text": "Steering wheel and dials",
+     "alt": "Steering wheel, dials and ignition key"
+    },
+    {
+     "src": "img/tractor-rear.webp",
+     "text": "Rear linkage and hydraulic couplings",
+     "alt": "Rear linkage arms with four hydraulic couplings above"
+    }
+   ],
+   "specs": [
+    [
+     "Model",
+     "Titan 504, new 2025 model, traditional style"
+    ],
+    [
+     "Power",
+     "50hp"
+    ],
+    [
+     "Drive",
+     "Four-wheel drive"
+    ],
+    [
+     "Fuel pump",
+     "Mechanical, with no computers"
+    ],
+    [
+     "Hydraulics",
+     "Two auxiliary services, for attachments with two functions"
+    ],
+    [
+     "PTO shaft",
+     "Included"
+    ],
+    [
+     "Front weights",
+     "Included"
+    ],
+    [
+     "Warranty",
+     "12 months"
+    ]
+   ],
+   "comes": [],
+   "kit": "",
+   "finance": true,
+   "options": [
+    {
+     "label": "Agri tyres",
+     "detail": "",
+     "price": 6000
+    },
+    {
+     "label": "Turf tyres",
+     "detail": "",
+     "price": 6500
+    }
+   ],
+   "options_title": "Choose your tyres"
+  },
+  {
+   "id": 10,
+   "slug": "hardox-rock-bucket",
+   "section": "buckets",
+   "status": "live",
+   "name": "Hardox Rock Bucket",
+   "short": "bucket",
+   "price": null,
+   "description": "Choose by the weight of your machine, then check the pin size matches.",
+   "photos": [
+    {
+     "src": "img/bucket-front.webp",
+     "text": "Black rock bucket from the front, with six yellow teeth and yellow side cutters"
+    },
+    {
+     "src": "img/bucket-angle.webp",
+     "text": "Six teeth and bolt-on side cutters",
+     "alt": "Rock bucket from an angle, showing the open mouth, teeth and side cutters"
+    },
+    {
+     "src": "img/bucket-side.webp",
+     "text": "Wear blocks along the base",
+     "alt": "Side of a rock bucket, showing the wear blocks along its base"
+    },
+    {
+     "src": "img/bucket-pin.webp",
+     "text": "Pins and mounting ears",
+     "alt": "Steel pin held in the bucket’s mounting ear by a bolt"
+    }
+   ],
+   "specs": [],
+   "comes": [],
+   "kit": "",
+   "finance": false,
+   "options": [
+    {
+     "label": "13 to 14 ton machines",
+     "detail": "65 mm",
+     "price": 1750
+    },
+    {
+     "label": "20 ton machines",
+     "detail": "80 mm",
+     "price": 2250
+    },
+    {
+     "label": "30 to 45 ton machines",
+     "detail": "90 mm",
+     "price": 2750
+    }
+   ],
+   "options_title": "Three sizes"
+  },
+  {
+   "id": 11,
+   "slug": "forklift",
+   "section": "other",
+   "status": "live",
+   "name": "Titan 2.5 Ton Forklift",
+   "short": "forklift",
+   "price": 7500,
+   "description": "A 2.5 ton lift truck with an overhead guard, front lights and a load guard behind the forks. Ask us for the lift height and full specification.",
+   "photos": [
+    {
+     "src": "img/forklift-side.webp",
+     "text": "Red Titan forklift from the side, with its forks lowered",
+     "thumb": "img/forklift.webp"
+    },
+    {
+     "src": "img/forklift-front.webp",
+     "text": "Forklift mast and forks",
+     "alt": "Forklift from the front, showing the mast, load guard and forks"
+    },
+    {
+     "src": "img/forklift-engine.webp",
+     "text": "Forklift engine",
+     "alt": "Forklift engine with the cover open"
+    }
+   ],
+   "specs": [],
+   "comes": [],
+   "kit": "",
+   "finance": false,
+   "options": [],
+   "options_title": ""
+  },
+  {
+   "id": 12,
+   "slug": "dumper",
+   "section": "other",
+   "status": "live",
+   "name": "Titan Tracked Dumper",
+   "short": "tracked dumper",
+   "price": 3000,
+   "description": "A stand-on barrow that loads itself with a hydraulic scoop, then lifts and tips. New 2025 model.",
+   "photos": [
+    {
+     "src": "img/dumper.webp",
+     "text": "Yellow Titan Tracked Dumper with a black front scoop",
+     "thumb": "img/barrow.webp"
+    },
+    {
+     "src": "img/dumper-lift.webp",
+     "text": "Dumper with its lift raised",
+     "alt": "Scissor lift raised under the dumper’s skip"
+    }
+   ],
+   "specs": [
+    [
+     "Lift and tip",
+     "1,000 mm"
+    ],
+    [
+     "Width",
+     "700 mm"
+    ],
+    [
+     "Engine",
+     "212cc, 7hp petrol, single cylinder"
+    ],
+    [
+     "Warranty",
+     "12 months"
+    ],
+    [
+     "Approval",
+     "CE approved"
+    ]
+   ],
+   "comes": [],
+   "kit": "",
+   "finance": false,
+   "options": [],
+   "options_title": ""
+  },
+  {
+   "id": 13,
+   "slug": "generator",
+   "section": "other",
+   "status": "live",
+   "name": "15 kW Silent Generator",
+   "short": "generator",
+   "price": 2750,
+   "description": "A 15 kW generator in a closed cabinet. Ask us for the full specification.",
+   "photos": [
+    {
+     "src": "img/generator-wide.webp",
+     "text": "Orange 15 kilowatt generator on a wooden pallet",
+     "thumb": "img/generator.webp"
+    }
+   ],
+   "specs": [],
+   "comes": [],
+   "kit": "",
+   "finance": false,
+   "options": [],
+   "options_title": ""
+  }
+ ]
+}

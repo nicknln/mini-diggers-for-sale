@@ -1,0 +1,30 @@
+{
+ "version": "0.0.1",
+ "configurations": [
+  {
+   "name": "mockup",
+   "runtimeExecutable": "python3",
+   "runtimeArgs": [
+    "serve.py"
+   ],
+   "port": 4173
+  },
+  {
+   "name": "logo-3d",
+   "runtimeExecutable": "python3",
+   "runtimeArgs": [
+    "logo-3d/server.py"
+   ],
+   "port": 4174
+  },
+  {
+   "name": "site",
+   "runtimeExecutable": "python3",
+   "runtimeArgs": [
+    "serve.py",
+    "site"
+   ],
+   "port": 4175
+  }
+ ]
+}

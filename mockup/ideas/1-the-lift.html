@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea 1: The lift | Mini Diggers For Sale</title><link rel="icon" href="img/logo-3d.png"><link rel="stylesheet" href="common.css">
+<style>
+.head { position: sticky; top: 0; z-index: 5; background: #fff; }
+.lift { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem; }
+.stage { position: sticky; top: 4.5rem; height: calc(100svh - 4.5rem); display: grid; place-items: center; align-self: start; order: 2; }
+.stage canvas { width: 112%; max-width: none; height: auto; aspect-ratio: 4 / 3; margin-inline: -6%; }
+.step { min-height: 78svh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.75rem; }
+.step h1 { font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.75rem); } .step h2 { font-size: 1.625rem; }
+.step p { max-width: 27em; color: var(--muted); } .step .price { color: var(--ink); }
+.step img { width: min(100%, 19rem); aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
+@media (max-width: 52rem) { .lift { display: block; } .stage { height: 15rem; background: linear-gradient(#fff 88%, #fff0); z-index: 2; margin-inline: calc(-1 * var(--gutter)); } .stage canvas { width: auto; height: 14.5rem; margin: 0; } .step { min-height: 0; padding-block: 2.5rem 4rem; } }
+</style></head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<nav class="switch" aria-label="Mockup ideas"><a href="index.html">All ideas</a><span>Idea 1 of 5: The lift</span><span><a href="5-the-yard.html">Previous</a> &nbsp; <a href="2-the-list.html">Next</a></span></nav>
+<header class="wrap head"><a class="brand" href="#main"><canvas data-digger="logo" aria-hidden="true"></canvas><span>Mini Diggers<br>For Sale</span></a><nav class="links" aria-label="Main"><a href="#diggers">Mini diggers</a><a href="#loaders">Skip loaders</a><a href="#tractors">Tractors</a><a href="#buckets">Rock buckets</a><a href="#contact">Contact</a></nav><a class="tel" href="tel:+447901863646"><span class="vh">Call </span>07901 863 646</a></header>
+<main id="main" tabindex="-1" class="wrap"><div class="lift"><div class="stage"><canvas id="big" data-digger="lift" role="img" aria-label="3D model of a yellow excavator with a bucket of soil"></canvas></div>
+<div class="steps"><section class="step"><h1>New mini diggers, in the UK and ready to go</h1><p>We visit the factories, check the machines and keep our regular stock here. Come and see one before you buy.</p><a class="btn" href="#diggers">See the machines</a></section><section class="step" id="diggers"><img src="../img/r10k.webp" alt="Blue Rippa R10 mini digger"><h2>Mini diggers</h2><p>Six new models up to 1.8 tonnes, including two that are 750 mm wide or less.</p><p class="price">From £2,500 + VAT</p><a class="btn" href="not-built.html">See all mini diggers</a></section><section class="step" id="loaders"><img src="../img/r480.webp" alt="Black Dozer R480 tracked loader"><h2>Skip loaders</h2><p>Compact tracked loaders. Forks, auger, sweeper and mower are available for the R480.</p><p class="price">From £3,250 + VAT</p><a class="btn" href="not-built.html">See all skip loaders</a></section><section class="step" id="tractors"><img src="../img/tractor.webp" alt="Green and blue Titan tractors"><h2>Tractors</h2><p>The Titan 504 is a 50hp 4x4 with a mechanical fuel pump and a 12 month warranty.</p><p class="price">From £6,000 + VAT</p><a class="btn" href="not-built.html">See all tractors</a></section><section class="step" id="buckets"><img src="../img/bucket.webp" alt="Rock bucket with yellow teeth"><h2>Rock buckets</h2><p>Hardox buckets for demolition work, with pins from 65 to 90 mm.</p><p class="price">From £1,750 + VAT</p><a class="btn" href="not-built.html">See all rock buckets</a></section></div></div></main>
+<section class="contact" id="contact" aria-labelledby="ch"><div class="wrap"><div><h2 id="ch">Call to arrange a viewing</h2><p>SEBMM Limited, the authorised UK Rippa supplier.</p></div><div><a class="no" href="tel:+447901863646">07901 863 646</a><a href="mailto:sales@sebmm.co.uk">sales@sebmm.co.uk</a></div></div></section>
+<script src="digger.js"></script><script>
+{ const d = new Digger(document.getElementById('big')), steps = document.querySelectorAll('.step'), box = document.querySelector('.steps');
+  // Each new section raises or lowers the bucket
+  follow(() => through(box) * (steps.length - 1), (v) => d.lift(still ? 0.7 : wave(v))); }</script></body></html>

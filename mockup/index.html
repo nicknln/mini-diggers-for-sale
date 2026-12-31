@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini diggers for sale | New excavators, loaders and tractors</title>
+<meta name="description" content="New mini diggers from £2,500 + VAT, plus tracked loaders, tractors, dumpers and rock buckets. UK stock, ready to go.">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="style.css">
+<script>
+document.documentElement.classList.add('js');
+document.addEventListener('DOMContentLoaded', function () {
+  var btn = document.querySelector('.menu-btn'), nav = document.querySelector('.nav');
+  function setMenu(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); btn.focus(); }
+  });
+
+  var main = document.getElementById('main-photo');
+  if (main) document.querySelector('.thumbs').addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    main.src = a.href;
+    main.alt = a.querySelector('img').alt;
+    this.querySelector('[aria-current]').removeAttribute('aria-current');
+    a.setAttribute('aria-current', 'true');
+  });
+});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="" width="168" height="127"><span>Mini Diggers For Sale</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="excavators.html">Mini diggers</a></li><li><a href="index.html#skip-loaders">Skip loaders</a></li><li><a href="index.html#tractors">Tractors</a></li><li><a href="index.html#machines">All machines</a></li><li><a href="index.html#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    <a class="top-phone" href="tel:+447901863646"><span class="vh">Call </span>07901 863 646</a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="hero on-blue">
+  <div class="hero-text">
+    <h1>New mini diggers, in the UK and ready to go</h1>
+    <p>Prices start at £2,500 + VAT. Come and see the machine before you buy.</p>
+    <a class="btn btn-call" href="excavators.html">See all mini diggers</a>
+  </div>
+  <img src="img/hero.webp" width="1368" height="1200" alt="Blue Rippa R10 Eco mini digger in the yard with its three buckets and breaker laid out in front">
+</section>
+
+<section class="section" aria-labelledby="diggers-h">
+  <div class="wrap">
+    <div class="head-row"><h2 id="diggers-h">Mini diggers</h2><a href="excavators.html">See all six models</a></div>
+    <ul class="cards"><li><img src="img/he10b.webp" alt="Yellow Huawai HE-10B micro diggers in the yard"><h3><a href="coming-next.html">Huawai HE-10B</a></h3><p>980 kg, 750 mm wide</p><p class="tag">£2,500 + VAT</p></li><li><img src="img/r10k.webp" alt="Blue Rippa R10 mini digger with its arm extended"><h3><a href="rippa-r10-kubota.html">Rippa R10 Kubota</a></h3><p>1 ton, extending tracks, breaker included</p><p class="tag">£7,750 + VAT</p></li><li><img src="img/hb18e.webp" alt="Light blue Huawai 1.8 ton mini digger"><h3><a href="coming-next.html">Huawai HB-18E</a></h3><p>1.8 ton, Kubota engine, digs to 2 m</p><p class="tag">£7,500 + VAT</p></li></ul>
+  </div>
+</section>
+
+<section class="section range" id="machines" aria-labelledby="range-h">
+  <div class="wrap">
+    <h2 id="range-h">Other machines and buckets</h2>
+    <ul class="cards mixed"><li id="skip-loaders"><img src="img/r480.webp" alt="Black Dozer R480 tracked loader with bucket" loading="lazy"><h3><a href="coming-next.html">Skip loaders</a></h3><p>Tracked loaders from £3,250 + VAT</p></li><li id="tractors"><img src="img/tractor.webp" alt="Green and blue Titan 504 tractors side by side" loading="lazy"><h3><a href="coming-next.html">Tractors</a></h3><p>Titan 504, 50hp 4x4, from £6,000 + VAT</p></li><li id="rock-buckets"><img src="img/bucket.webp" alt="Black rock bucket with yellow teeth and side cutters" loading="lazy"><h3><a href="coming-next.html">Rock buckets</a></h3><p>From £1,750 + VAT</p></li><li id="dumper"><img src="img/barrow.webp" alt="Yellow Titan tracked dumper with a front scoop" loading="lazy"><h3><a href="coming-next.html">Tracked dumper</a></h3><p>£3,000 + VAT</p></li><li id="forklift"><img src="img/forklift.webp" alt="Red Titan 2.5 ton forklift" loading="lazy"><h3><a href="coming-next.html">Forklift</a></h3><p>£7,500 + VAT</p></li><li id="generator"><img src="img/generator.webp" alt="Orange 15 kilowatt generator in a sound-proof cabinet" loading="lazy"><h3><a href="coming-next.html">Generator</a></h3><p>£2,750 + VAT</p></li><li id="used"><img src="img/used.webp" alt="Used yellow tracked excavator parked by trees" loading="lazy"><h3><a href="coming-next.html">Used excavators</a></h3><p>Call for stock</p></li></ul>
+  </div>
+</section>
+
+<section class="section" id="about" aria-labelledby="about-h">
+  <div class="wrap about">
+    <img src="img/r13.webp" loading="lazy" alt="Rippa R13 Pro mini digger in front of the SEBMM sign on the yard fence">
+    <div>
+      <h2 id="about-h">About us</h2>
+      <p>We’re SEBMM, the authorised UK supplier for Rippa. We visit the factories in person to check every product meets our standard, and our regular stock is kept here in the UK.</p>
+      <p>Rippa R10 diggers and Titan tractors come with a 12 month warranty, and finance is available on both.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<section class="contact on-blue" id="contact" aria-labelledby="contact-h">
+  <div class="wrap section contact-in">
+    <div>
+      <h2 id="contact-h">Call to arrange a viewing</h2>
+      <p>Ask about stock, sizes or which machine suits the job. If you prefer to write, email us and we’ll get back to you.</p>
+    </div>
+    <div>
+      <a class="big" href="tel:+447901863646">07901 863 646</a>
+      <a class="mail" href="mailto:sales@sebmm.co.uk">sales@sebmm.co.uk</a>
+    </div>
+  </div>
+</section>
+<footer class="wrap foot"><p>SEBMM Limited. Company registration no. 14769587. VAT no. 43786163.</p></footer>
+</body>
+</html>

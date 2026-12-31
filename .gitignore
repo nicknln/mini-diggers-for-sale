@@ -1,0 +1,19 @@
+# Old CMS: its database holds a login. Never upload it.
+/set-aside/
+*.sqlite*
+.env*
+# Earlier versions, comparison copies and large recordings, kept on this Mac only
+/earlier-design/
+/site-before/
+/review-source/
+/mockup/before/
+/mockup/now/
+/mockup/next/
+/mockup/review/
+/mockup/choose/
+/logo-3d/frames/
+/video/
+/screenshots/
+__pycache__/
+.DS_Store
+.claude/settings.local.json

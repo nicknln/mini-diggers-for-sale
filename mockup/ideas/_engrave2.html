@@ -1,0 +1,84 @@
+<!doctype html><title>wait</title><script>addEventListener('error',e=>document.title='ERR '+e.message+e.lineno);addEventListener('unhandledrejection',e=>document.title='REJ '+(e.reason.stack||e.reason))</script><script type="module">
+// Draws the footer scene as a two-tone engraving. White is paper, black is ink; at the end the ink becomes see-through.
+const W=4800,H=1360,cv=Object.assign(document.createElement('canvas'),{width:W,height:H}),x=cv.getContext('2d',{willReadFrequently:true});
+let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const hs=(i,j)=>{let h=Math.imul(i,374761393)+Math.imul(j,668265263);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
+const nz=(a,b)=>{const i=Math.floor(a),j=Math.floor(b);let u=a-i,v=b-j;u=u*u*(3-2*u);v=v*v*(3-2*v);return (hs(i,j)*(1-u)+hs(i+1,j)*u)*(1-v)+(hs(i,j+1)*(1-u)+hs(i+1,j+1)*u)*v};
+const fb=(a,b,n=4)=>{let s=0,k=.5,t=0;for(let i=0;i<n;i++){s+=k*nz(a,b);t+=k;k*=.5;a=a*2+17;b=b*2+9}return s/t};
+const bump=(q,c,w,h)=>h*Math.exp(-(((q-c)/w)**2));
+const far=q=>500-bump(q,520,330,150)-bump(q,1750,420,95)-bump(q,3560,470,235)-bump(q,4650,300,150)-60*(fb(q/420,3)-.5)-34*(fb(q/70,8)-.5);
+const mid=q=>640-bump(q,1050,520,95)-bump(q,2650,700,70)-bump(q,4250,560,120)-50*(fb(q/380,21)-.5)-20*(fb(q/50,28)-.5);
+const G=q=>790-26*(fb(q/600,40)-.5);
+const px=x.createImageData(W,H),d=px.data,F=new Float32Array(W),M=new Float32Array(W),Gr=new Float32Array(W);for(let q=0;q<W;q++){F[q]=far(q);M[q]=mid(q);Gr[q]=G(q)}
+const lines=(p,per,dark)=>{const f=p/per-Math.floor(p/per);return Math.abs(f-.5)*2<dark};
+for(let r=0;r<H;r++)for(let q=0;q<W;q++){let v;
+  if(r>Gr[q]){v=255}else{const near=r>M[q],top=near?M[q]:F[q],h=r-top;if(h<0)v=0;else{
+    const s=near?1:0,a=q/(near?120:150),b=h/(near?46:60)+s*50,z=fb(a,b),rel=(fb(a+.16,b+.05)-z)*7,bottom=near?Gr[q]:M[q],k=Math.min(1,h/Math.max(60,bottom-top));
+    const i=Math.max(0,Math.min(W-1,q)),sl=(F[Math.min(W-1,i+30)]-F[Math.max(0,i-30)])/60*(near?0:1)+(near?(M[Math.min(W-1,i+30)]-M[Math.max(0,i-30)])/60:0);
+    let dark=.30+sl*.75+rel*.85-k*.16+(near?-.03:.05);if(h<7)dark=0;
+    const p=r-top*(1-.7*k)+34*fb(q/210,r/90)+q*(near?.05:-.04);
+    v=lines(p,near?15:13,dark)&&nz(q/26,Math.floor(p/(near?15:13))*3.7)>.17?0:255;}}
+  const o=(r*W+q)*4;d[o]=d[o+1]=d[o+2]=v;d[o+3]=255}
+x.putImageData(px,0,0);x.lineCap='round';x.strokeStyle='#000';
+const ABOUT=new URLSearchParams(location.search).get('scene')==='about';
+if(ABOUT){ // the yard: trees and a workshop behind a boarded fence
+  const T=600;x.clearRect(0,0,W,H);x.fillStyle='#000';x.fillRect(0,0,W,H);
+  const p2=x.getImageData(0,0,W,H),e=p2.data,top=q=>410-bump(q,300,420,120)-bump(q,1500,300,60)-bump(q,3300,420,95)-bump(q,4500,420,150)-70*(fb(q/130,61)-.5)-46*Math.abs(Math.sin(q/47+4*fb(q/200,3)));
+  for(let q=0;q<W;q++){const t=top(q);for(let r=Math.max(0,Math.floor(t));r<T+10;r++){const h=r-t,n=fb(q/58,r/46),n2=fb(q/58+.22,r/46+.18),k=(q+r*W)*4,v=h<7?255:lines(r*.9+18*fb(q/70,r/40)*2+q*.25,13,.34+(n2-n)*2.4+Math.min(.22,h/900))?0:255;e[k]=e[k+1]=e[k+2]=v}}
+  x.putImageData(p2,0,0);
+  // workshop
+  const A=1870,B=2900,E=390,R=235;x.fillStyle='#fff';x.strokeStyle='#000';x.lineWidth=5;x.beginPath();x.moveTo(A,T);x.lineTo(A,E);x.lineTo((A+B)/2,R);x.lineTo(B,E);x.lineTo(B,T);x.closePath();x.fill();x.stroke();
+  x.save();x.clip();x.lineWidth=3;for(let q=A;q<B;q+=17){x.beginPath();x.moveTo(q,R);x.lineTo(q,T);x.stroke()}x.restore();
+  x.lineWidth=30;x.strokeStyle='#fff';x.beginPath();x.moveTo(A-46,E+16);x.lineTo((A+B)/2,R-6);x.lineTo(B+46,E+16);x.stroke();x.lineWidth=8;x.strokeStyle='#000';x.beginPath();x.moveTo(A-46,E+26);x.lineTo((A+B)/2,R+4);x.lineTo(B+46,E+26);x.stroke();
+  x.fillStyle='#000';x.fillRect(2170,415,430,190);x.fillStyle='#fff';for(let y=428;y<600;y+=20)x.fillRect(2182,y,406,5);
+  // fence
+  const F0=520,F1=815;x.fillStyle='#fff';x.fillRect(0,F0-26,W,F1-F0+26);x.fillStyle='#000';x.fillRect(0,F0-6,W,8);x.strokeStyle='#000';
+  for(let q=0;q<W;q+=54){x.lineWidth=5;x.beginPath();x.moveTo(q,F0);x.lineTo(q,F1);x.stroke();for(let i=0;i<4;i++){const a=q+7+i*7;x.lineWidth=2.6;let y=F0+rnd()*20;while(y<F1-8){const l=30+rnd()*110;x.beginPath();x.moveTo(a,y);x.lineTo(a,Math.min(F1-4,y+l));x.stroke();y+=l+8+rnd()*26}}if(rnd()>.72){x.lineWidth=2.6;x.beginPath();x.ellipse(q+40,F0+40+rnd()*200,4,9,0,0,7);x.stroke()}}
+  for(const y of[F0+48,F1-78]){x.fillStyle='#fff';x.fillRect(0,y-5,W,26);x.fillStyle='#000';x.fillRect(0,y,W,3);x.fillRect(0,y+12,W,6);for(let q=27;q<W;q+=54)x.fillRect(q-3,y+4,5,5)}
+  x.fillRect(0,F1-6,W,12);x.fillStyle='#fff';x.fillRect(0,F1+6,W,H-F1);
+}
+x.strokeStyle='#000';
+// ground: broken rows that open out towards the front
+for(let y=802,g=9;y<H+20;y+=g,g*=1.055){const t=(y-790)/(H-790);for(let q=0;q<W;){const L=14+rnd()*(40+90*t),n=nz(q/260,y/70);if(n>.52){x.lineWidth=2+2.6*t+(n-.52)*4;x.beginPath();x.moveTo(q,y+(rnd()-.5)*g*.5);x.lineTo(q+L*(n-.3),y+(rnd()-.5)*g*.5);x.stroke()}else if(rnd()>.6){x.lineWidth=2.5+2.5*t;x.beginPath();x.moveTo(q,y);x.lineTo(q+3,y);x.stroke()}q+=L+10+rnd()*40}}
+const tuft=(q,y,s)=>{const n=16+Math.floor(rnd()*14);for(let i=0;i<n;i++){const a=(i/(n-1)-.5)*2.3+(rnd()-.5)*.25,l=s*(.55+rnd()*.5)*(1-.25*Math.abs(a));const ex=q+Math.sin(a)*l,ey=y-Math.cos(a)*l*.8;x.strokeStyle=i%5===2?'#fff':'#000';x.lineWidth=Math.max(2.4,s*.062);x.beginPath();x.moveTo(q+a*s*.22,y);x.quadraticCurveTo(q+a*s*.3,y-l*.5,ex,ey);x.stroke()}x.strokeStyle='#000';x.lineWidth=3;for(let i=0;i<5;i++){x.beginPath();const w=s*(.5+rnd());x.moveTo(q-w*.5+(rnd()-.3)*s,y+4+i*5);x.lineTo(q+w*.6,y+4+i*5);x.stroke()}};
+const rock=(q,y,s)=>{x.fillStyle='#fff';x.lineWidth=4;x.beginPath();const p=[[-1,.1],[-.7,-.5],[-.1,-.75],[.5,-.55],[1,.05],[.6,.25],[-.6,.28]].map(([a,b])=>[q+a*s*(.85+rnd()*.3),y+b*s*(.85+rnd()*.3)]);p.forEach((c,i)=>i?x.lineTo(...c):x.moveTo(...c));x.closePath();x.fill();x.stroke();x.lineWidth=2.6;for(let i=0;i<6;i++){x.beginPath();x.moveTo(q+s*(.1+i*.12),y-s*(.45-i*.05));x.lineTo(q+s*(.25+i*.1),y+s*.18);x.stroke()}};
+const clear=(q,y)=>q>1300&&q<3900&&y>860&&y<1225;
+const things=[];for(let i=0;i<150;i++){const t=rnd()**.8,y=815+t*(H-815),q=rnd()*W;if(!clear(q,y))things.push([q,y,18+t*74+rnd()*22,rnd()<.17])}things.sort((a,b)=>a[1]-b[1]);
+const load=async(u)=>{const i=new Image();i.src=u;await i.decode();return i};
+const machine=async(u,left,base,w,ink=1)=>{const i=await load(u),h=Math.round(w*.75),c=Object.assign(document.createElement('canvas'),{width:w,height:h}),z=c.getContext('2d',{willReadFrequently:true});z.imageSmoothingQuality='high';z.drawImage(i,0,0,w,h);const s=z.getImageData(0,0,w,h),a=s.data;
+  let low=0;for(let r=0;r<h;r++)for(let q=0;q<w;q++)if(a[(r*w+q)*4+3]>200)low=r;const top=base-low;
+  const L=new Float32Array(w*h),A=new Uint8Array(w*h);for(let k=0;k<w*h;k++){A[k]=a[k*4+3];L[k]=A[k]>150?Math.min(1,((.3*a[k*4]+.59*a[k*4+1]+.11*a[k*4+2])/255)**.62*1.12*ink):1}
+  const out=x.getImageData(left,top,w,h),o=out.data,R=9;const solid=new Uint8Array(w*h),halo=new Uint8Array(w*h);for(let k=0;k<w*h;k++)solid[k]=A[k]>150?1:0;
+  for(let r=0;r<h;r++)for(let q=0;q<w;q++)if(solid[r*w+q]&&(!solid[r*w+q+1]||!solid[r*w+q-1]||!solid[(r+1)*w+q]||!solid[(r-1)*w+q]))for(let j=-R;j<=R;j++)for(let i2=-R;i2<=R;i2++)if(i2*i2+j*j<=R*R){const rr=r+j,qq=q+i2;if(rr>=0&&rr<h&&qq>=0&&qq<w)halo[rr*w+qq]=1}
+  for(let r=2;r<h-2;r++)for(let q=2;q<w-2;q++){const k=r*w+q;let v=-1;
+    if(solid[k]){const D=1-L[k],gx=L[k+2]-L[k-2],gy=L[k+2*w]-L[k-2*w],e=Math.hypot(gx,gy),edge=!solid[k-3]||!solid[k+3]||!solid[k-3*w]||!solid[k+3*w];
+      v=255;if(D>.66)v=0;else if(lines(q*.72+r,11,(D-.14)*1.45))v=0;if(D>.5&&D<=.66&&lines(q*.72-r,11,.22))v=0;if(e>.17||edge)v=0;if(D>.66&&e>.12)v=255}
+    else if(halo[k])v=r<low-14?255:-1;
+    else if(A[k]>26)v=lines(r,10,.62)&&nz(q/30,r/10)>.2?0:-1;
+    if(v>=0){const y=k*4;o[y]=o[y+1]=o[y+2]=v}}
+  x.putImageData(out,left,top)};
+// heap of soil: rough outline, contour strokes and clods
+const heap=(c,y,w,h)=>{const top=q=>{const u=(q-c)/w;return y-h*Math.max(0,(1-u*u))**1.25*(1+.16*(fb(q/60,70)-.5))-10*(fb(q/16,77)-.5)};x.fillStyle='#fff';x.beginPath();x.moveTo(c-w,y);for(let q=c-w;q<=c+w;q+=4)x.lineTo(q,top(q));for(let q=c+w;q>=c-w;q-=8)x.lineTo(q,y+w*.07*Math.sqrt(Math.max(0,1-((q-c)/w)**2)));x.closePath();x.fill();x.lineWidth=5;x.stroke();x.save();x.clip();
+  for(let i=0;i<900;i++){const u=rnd()*2-1,q=c+u*w,t=rnd(),yy=top(q)+t*(y+w*.06-top(q)),shade=.45+u*.75;if(rnd()>shade+.12)continue;const sl=Math.atan2(top(q+14)-top(q-14),28)*(1-t*.5)+(rnd()-.5)*.5,l=8+rnd()*22;x.lineWidth=3+rnd()*3.4;x.beginPath();x.moveTo(q-Math.cos(sl)*l,yy-Math.sin(sl)*l);x.lineTo(q+Math.cos(sl)*l,yy+Math.sin(sl)*l);x.stroke()}
+  for(let i=0;i<70;i++){const u=rnd()*2-1,q=c+u*w*.9;rock(q,top(q)+rnd()*(y-top(q)),7+rnd()*10)}x.restore();for(let i=0;i<26;i++){const u=(rnd()*2-1)*1.25;rock(c+u*w,y+8+rnd()*34,6+rnd()*10)}};
+const letter=(q,y,w,a,open)=>{const h=w*.62;x.save();x.translate(q,y);x.rotate(a);x.fillStyle='#fff';x.strokeStyle='#fff';x.lineWidth=16;x.strokeRect(-w/2,-h/2,w,h);x.fillRect(-w/2,-h/2,w,h);x.strokeStyle='#000';x.lineWidth=5.5;x.strokeRect(-w/2,-h/2,w,h);
+  if(open){x.beginPath();x.moveTo(-w/2,-h/2);x.lineTo(0,h*.1);x.lineTo(w/2,-h/2);x.moveTo(-w/2,h/2);x.lineTo(-w*.12,-h*.02);x.moveTo(w/2,h/2);x.lineTo(w*.12,-h*.02);x.stroke();x.lineWidth=2.6;for(let k=1;k<6;k++){const u=k/6;x.beginPath();x.moveTo(-w/2*(1-u)+4,-h/2+h*.6*u+7);x.lineTo(-w/2+4,-h/2+h*.6*u+7);x.stroke()}}
+  else{x.lineWidth=4;x.strokeRect(w*.27,-h*.38,w*.14,h*.3);x.fillStyle='#000';x.fillRect(w*.3,-h*.32,w*.08,h*.18);x.lineWidth=3.6;for(let k=0;k<3;k++){x.beginPath();x.moveTo(-w*.22,-h*.02+k*h*.13);x.lineTo(w*(.12-.05*k),-h*.02+k*h*.13);x.stroke()}}x.restore()};
+if(ABOUT){
+  for(let i=0;i<46;i++){const q=rnd()*W;tuft(q,822+rnd()*8,18+rnd()*26)}
+  await machine('./_arttractor.png',560,1120,1330);await machine('./_artloader.png',1700,1130,960);await machine('./_artbig.png',2420,1110,1270);await machine('./_artsmall.png',3390,1125,1130);
+  for(const [q,y,s,r] of things)if(y>1150&&(r||s>70&&rnd()>.55))r?rock(q,y,s*.34):tuft(q,y,s*.8);
+}else{
+  for(const [q,y,s,r] of things)if(y<1010)r?rock(q,y,s*.4):tuft(q,y,s);
+  await machine('./_artphone.png',2980,1130,1230,.62);await machine('./_artpost.png',2690,1150,940,.62);
+  const pile=[];for(let k=0;k<70;k++){const u=(rnd()+rnd()+rnd())/1.5-1,t=rnd();pile.push([2500+u*330,1165-t*190*Math.max(0,1-u*u*1.3)+rnd()*14,(rnd()-.5)*1.5,rnd()>.5])}pile.sort((a,b)=>b[1]*-1+a[1]);
+  for(const [q,y,a,o2] of pile.filter((p)=>p[1]<1060))letter(q,y,118,a,o2);
+  await machine('./_artdigr.png',1330,1120,1330);
+  for(const [q,y,a,o2] of pile.filter((p)=>p[1]>=1060))letter(q,y,124,a,o2);
+  for(const [q,y,a,o2] of [[2960,1205,.18,true],[2080,1190,-.12,false],[3420,1215,-.2,false]])letter(q,y,128,a,o2);
+  for(const [q,y,s,r] of things)if(y>=1010&&Math.abs(q-2500)>430)r?rock(q,y,s*.4):tuft(q,y,s);
+}
+const o=Object.assign(document.createElement('canvas'),{width:W/2,height:H/2}),y=o.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(cv,0,0,W/2,H/2);const e=y.getImageData(0,0,W/2,H/2),f=e.data;for(let k=0;k<f.length;k+=4){f[k+3]=f[k];f[k]=f[k+1]=f[k+2]=255}y.putImageData(e,0,0);
+document.body.style.cssText='margin:0;background:#000';document.body.append(o);
+const b=await new Promise(r=>o.toBlob(r,'image/png'));await fetch('http://localhost:4174/save/'+(ABOUT?'scenea':'scenec')+'-00.png',{method:'POST',mode:'no-cors',body:new Blob([b],{type:'text/plain'})});document.title='done';
+</script>

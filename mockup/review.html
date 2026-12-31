@@ -1,0 +1,42 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Website review: changes and ideas</title>
+<style>
+@font-face { font-family: Archivo; src: url(review/fonts/archivo.woff2) format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; } .pair > section { min-width: 0; } body { font: 1rem/1.5 Archivo, Arial, sans-serif; background: #e9ecf1; color: #0f1b2d; padding: 1.5rem; } h1 { font-size: 1.625rem; } a { color: inherit; text-underline-offset: .25em; }
+.steps { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; } button { min-height: 2.75rem; padding: .375rem .875rem; border: 1px solid #0f1b2d; border-radius: 3px; background: #fff; color: inherit; font: 600 .9375rem Archivo, Arial, sans-serif; cursor: pointer; } button:hover { background: #dde3ea; } button[aria-pressed=true] { background: #0f1b2d; color: #fff; } :focus-visible { outline: 3px solid #0c4f95; outline-offset: 2px; }
+#what { max-width: 52rem; font-size: 1.0625rem; min-height: 3.2em; } .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1rem; } .pair.phone { grid-template-columns: repeat(2, minmax(0, 23.5rem)); justify-content: center; gap: 3rem; }
+h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 1.0625rem; margin-bottom: .5rem; } h2 a { font-weight: 400; font-size: .9375rem; } .view { position: relative; overflow: hidden; background: #fff; border: 1px solid #7c8794; border-radius: 3px; } iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
+@media (max-width: 48rem) { .pair, .pair.phone { grid-template-columns: minmax(0, 1fr); } }
+.set { display: block; margin: 1rem 0 0; } .set + .steps { margin: .5rem 0 0; } #what { margin-top: 1rem; }
+</style></head><body><main>
+<h1>Website review: changes and ideas</h1><p>Every page is live, so you can scroll and click both sides.</p>
+<h2 class="set">Consistency changes</h2><div class="steps" id="steps" role="group" aria-label="Consistency changes"></div>
+<h2 class="set">Ideas to choose from</h2><div class="steps" id="ideas" role="group" aria-label="Ideas"></div><p id="what" role="status"></p>
+<div class="pair" id="pair"><section><h2><span id="a-name">Now</span> <a id="a-link" target="_blank">Open on its own</a></h2><div class="view"><iframe id="a" title="Left side"></iframe></div></section><section><h2><span id="b-name">Changed</span> <a id="b-link" target="_blank">Open on its own</a></h2><div class="view"><iframe id="b" title="Right side"></iframe></div></section></div>
+</main><script>
+const $ = (id) => document.getElementById(id), CHANGES = [ // name, what changed, page now, page changed, phone?, part to scroll to
+  ['Headings', 'Page headings came in three sizes: 48, 40 and 38. They’re now all 40, with the same intro size, spacing and line underneath. Only the home page heading is bigger.', 'questions.html', 'questions.html'],
+  ['Quote form', 'Get a quote now matches Contact and Arrange a viewing, instead of having its own layout.', 'enquire.html?about=Rippa%20R06%20Pro', 'enquire.html?about=Rippa%20R06%20Pro'],
+  ['Machine pages', 'The price always comes straight under the name, and every page ends with more machines. The rock bucket and tractor pages used to stop short.', 'hardox-rock-bucket.html', 'hardox-rock-bucket.html'],
+  ['Compare table', 'Each row now lines up. Names and “Ask us” links used to sit lower than the figures.', 'compare.html', 'compare.html'],
+  ['Buttons and links', 'Buttons had three heights and two weights, and now have one of each. Links such as “Compare Mini Excavators” match “See all machines”.', 'machines.html', 'machines.html', 0, '.see'],
+  ['Names', '“Machinery” is now “Machines” everywhere, and every machine name has capitals, such as “Hardox Rock Bucket”.', 'machines.html', 'machines.html', 0, '#buckets'],
+  ['Footer', 'Adds links to Compare and Arrange a viewing. Pages already about viewings no longer repeat “Come and see one before you buy”.', 'viewing.html', 'viewing.html', 0, '.foot'],
+  ['Spacing', 'Every section has the same space above and below, and all the dividing lines are one colour.', 'about.html', 'about.html'],
+  ['On a phone', 'The same sizes and spacing carry through to phones.', 'enquire.html', 'enquire.html', 1]];
+const IDEAS = [ // name, what it is, page, look, phone?, part
+  ['A. Matching cards', 'Machine cards take the style of the home page tiles: name on top, picture, then price.', 'machines.html', 'cards', 0, '#diggers'],
+  ['B. Engraved headings', 'The drawing from your footer also sits behind each page heading.', 'machines.html', 'yard'],
+  ['C. Fence blue', 'The dark areas use the blue of your yard fence instead of navy.', 'index.html', 'blue', 0, '.yard'],
+  ['D. Steady logo', 'The logo is always the digger, on every page, with the name on two lines.', 'hardox-rock-bucket.html', 'logo'],
+  ['E. Logo on a plate', 'As D, with the digger on a pale blue plate so it reads as a badge.', 'hardox-rock-bucket.html', 'logoplate'],
+  ['All together', 'My pick: A, B and D together.', 'machines.html', 'cards yard logo'],
+  ['All together, on a phone', 'A, B and D at phone size.', 'machines.html', 'cards yard logo', 1]];
+const ALL = [...CHANGES.map(([n, w, a, b, phone, part]) => ({ n, w, phone, part, a: 'before/' + a, b: 'review/' + b, names: ['Now', 'Changed'] })), ...IDEAS.map(([n, w, p, look, phone, part]) => ({ n, w, phone, part, a: 'review/' + p, b: `review/${p}?look=${encodeURIComponent(look)}`, names: ['Consistent version', 'With this idea'] }))];
+let now = 0; const buttons = [];
+const fit = () => { const { phone } = ALL[now], w = phone ? 375 : 1280; for (const f of [$('a'), $('b')]) { const box = f.parentElement, k = Math.min(1, box.clientWidth / w), h = phone ? 740 : Math.max(420, Math.min(860, innerHeight * .64)); f.style.width = w + 'px'; f.style.height = h / k + 'px'; f.style.transform = `scale(${k})`; box.style.height = h + 'px'; } };
+const show = (i) => { now = i; const x = ALL[i]; buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i)); $('what').textContent = x.w; $('pair').classList.toggle('phone', !!x.phone); fit();
+  ['a', 'b'].forEach((id, n) => { const f = $(id); $(id + '-link').href = x[id]; $(id + '-name').textContent = x.names[n];
+    f.onload = () => { const D = f.contentDocument, go = () => { const el = x.part && D.querySelector(x.part); if (el && now === i) f.contentWindow.scrollTo({ top: el.getBoundingClientRect().top + f.contentWindow.scrollY - (x.part === '.see' ? 500 : 130), behavior: 'instant' }); }; go(); setTimeout(go, 700); }; f.contentWindow.location.replace(new URL(x[id], location.href)); }); };
+ALL.forEach((x, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = i < CHANGES.length ? `${i + 1}. ${x.n}` : x.n; b.onclick = () => show(i); buttons.push(b); $(i < CHANGES.length ? 'steps' : 'ideas').append(b); });
+addEventListener('resize', fit); show(0);
+</script></body></html>

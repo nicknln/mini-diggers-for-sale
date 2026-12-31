@@ -1,0 +1,5 @@
+<!doctype html><title>wait</title><style>body{margin:0;background:#dfe2e6;display:grid;grid-template-columns:repeat(4,1fr)}img{width:100%}canvas{width:640px;height:480px;position:absolute;left:-9999px}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script><canvas></canvas><script type="module">
+const q=new URLSearchParams(location.search),m=q.get('m'),w=+(q.get('w')||640),c=document.querySelector('canvas');c.style.width=w+'px';c.style.height=w*.75+'px';if(q.get('one'))document.body.style.display='block';
+const M=await import('./'+m+'.js'),make=Object.values(M).find(f=>typeof f==='function'),rig=make(c);
+let ms=performance.now();for(const t of q.get('t').split(',')){rig.draw(+t);const i=new Image();i.src=c.toDataURL();await i.decode();document.body.append(i)}document.title='done '+(performance.now()-ms)</script>

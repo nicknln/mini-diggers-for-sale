@@ -1,0 +1,86 @@
+<!doctype html><title>wait</title><style>body{margin:0;background:#f7f8fa}canvas.m{width:1200px;height:900px;position:absolute;left:240px;top:150px}img{width:1680px;display:block}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script><script type="module">
+import * as THREE from 'three';
+const q = new URLSearchParams(location.search), m = q.get('m'), FILE = { digger: 'digging-digger', loader: 'loader', forklift: 'forklift', bucket: 'bucket', hedge: 0, mask: 0 }[m];
+const hash = (i, j = 0) => { const h = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return h - Math.floor(h); };
+const noise = (x, y, w = 1e6) => { const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), k = (n) => ((n % w) + w) % w, h = (p, r) => hash(k(p), k(r)); return (h(i, j) * (1 - a) + h(i + 1, j) * a) * (1 - b) + (h(i, j + 1) * (1 - a) + h(i + 1, j + 1) * a) * b; };
+const fbm = (x, y, o = 4, w = 1e6) => { let s = 0, k = 0.5; for (; o--; k /= 2, x *= 2, y *= 2, w *= 2) s += k * noise(x, y, w); return s; };
+const W = 1680, H = 1150, OX = -240, OY = -150;
+const canvasOf = (w, h, f) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = c.getContext('2d'), d = x.createImageData(w, h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) d.data.set(f(i / w, j / h), 4 * (j * w + i)); x.putImageData(d, 0, 0); return c; };
+// The rubbed-out edge: an uneven oval with brushy streaks
+const edge = (u, v) => { const a = Math.abs(u * 2 - 1), b = Math.abs(v * 2 - 1), d = Math.pow(a ** 2.5 + b ** 2.5, 1 / 2.5) + 0.42 * (fbm(u * 5 + 3, v * 4 + 7, 3) - 0.44) + 0.13 * (fbm(u * 7 + v * 5, (v - u * 0.35) * 46, 3) - 0.44); const k = Math.min(1, Math.max(0, (0.93 - d) / 0.3)); return k * k * (3 - 2 * k); };
+const save = async (c, name) => { const b = await new Promise((r) => c.toBlob(r, 'image/png')); await fetch(`http://localhost:4174/save/${name}-00.png`, { method: 'POST', mode: 'no-cors', body: b }).catch(() => {}); };
+const tex = (n, f, rx, ry) => { const t = new THREE.CanvasTexture(canvasOf(n, n, f)); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 16; return t; };
+const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * Math.min(1, Math.max(0, k)));
+const scene = new THREE.Scene(), near = new THREE.Group(), far = new THREE.Group(); scene.add(near, far);
+const sun = new THREE.DirectionalLight('#fff4e2', 2.9); sun.position.set(5, 11, 8); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.normalBias = 0.03; sun.shadow.bias = -0.0004; Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 12, bottom: -12, far: 50 }); scene.add(sun, new THREE.HemisphereLight('#dce9f5', '#7d7566', 1.75));
+const M = (o) => new THREE.MeshStandardMaterial({ roughness: 0.92, ...o }), add = (g, mt, p, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, mt); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+const box = (w, h, d, mt, p, x, y, z) => add(new THREE.BoxGeometry(w, h, d), mt, p, x, y, z);
+const floor = (f, size, y = -0.012, p = near) => { const o = add(new THREE.PlaneGeometry(60, 60), M({ map: tex(1024, f, 60 / size, 60 / size) }), p, 0, y, -8); o.rotation.x = -Math.PI / 2; return o; };
+const dummy = new THREE.Object3D(), many = (g, mt, list, p) => { const o = new THREE.InstancedMesh(g, mt, list.length); list.forEach(([x, y, z, s, c, flat = 1], i) => { dummy.position.set(x, y, z); dummy.rotation.set(i * 1.7, i * 2.3, i * 0.9); dummy.scale.set(s, s * flat, s * (0.7 + 0.5 * hash(i, 5))); dummy.updateMatrix(); o.setMatrixAt(i, dummy.matrix); o.setColorAt(i, c); }); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; p.add(o); return o; };
+const col = (...c) => new THREE.Color(...c), pick = (list, i) => list[Math.floor(hash(i, 77) * list.length)];
+const stoneG = (() => { const g = new THREE.DodecahedronGeometry(1, 0), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 0.75 + 0.45 * hash(Math.round(p.getX(i) * 40), Math.round(p.getY(i) * 60 + p.getZ(i) * 130)); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); } g.computeVertexNormals(); return g; })();
+const pebbles = (n, cols, s0, s1, zone) => many(stoneG, M({ flatShading: true }), Array.from({ length: n }, (_, i) => { const [x, z] = zone(hash(i, 1), hash(i, 2), i); const s = s0 + (s1 - s0) * hash(i, 3) ** 5; return [x, s * 0.1, z, s, pick(cols, i), 0.7]; }), near);
+// Leaves on rounded masses, lit as the mass is, so trees and hedges read as solid foliage
+const foliage = (blobs, leaves, size, cols, p, seed = 0) => { const g = new THREE.PlaneGeometry(1, 0.62), mt = M({ side: THREE.DoubleSide, roughness: 1 }), pos = [], total = blobs.reduce((a, b) => a + b[3] ** 2, 0), o = new THREE.InstancedMesh(g, mt, leaves), nrm = new Float32Array(leaves * 3); let i = 0;
+  for (const [x, y, z, r, sq = 1] of blobs) for (let k = 0; k < Math.floor(leaves * r * r / total); k++, i++) { const a = hash(i, 11 + seed) * 6.283, c = hash(i, 12 + seed) * 2 - 1, s = Math.sqrt(1 - c * c), rr = r * (0.72 + 0.34 * hash(i, 13 + seed)), n = [s * Math.cos(a), c, s * Math.sin(a)]; dummy.position.set(x + n[0] * rr, Math.max(0.03, y + n[1] * rr * sq), z + n[2] * rr); dummy.rotation.set(hash(i, 14) * 6, hash(i, 15) * 6, hash(i, 16) * 6); dummy.scale.setScalar(size * (0.6 + 0.8 * hash(i, 17))); dummy.updateMatrix(); o.setMatrixAt(i, dummy.matrix); o.setColorAt(i, col(pick(cols, i)).multiplyScalar(0.55 + 0.6 * (rr / r - 0.7) / 0.36)); nrm.set(n, i * 3); }
+  o.count = i; g.setAttribute('aN', new THREE.InstancedBufferAttribute(nrm, 3)); mt.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aN;').replace('#include <defaultnormal_vertex>', 'vec3 transformedNormal = normalize(normalMatrix * aN);'); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;'); };
+  o.castShadow = o.receiveShadow = true; o.frustumCulled = false; p.add(o); return o; };
+const GREENS = ['#3f6b2c', '#4f7d33', '#5f8c3c', '#35602a', '#74993f'];
+const tufts = (n, zone, h = 0.22) => { const g = new THREE.ConeGeometry(0.008, 1, 3, 1); g.translate(0, 0.5, 0); const o = new THREE.InstancedMesh(g, M({}), n); for (let i = 0; i < n; i++) { const [x, z] = zone(hash(i, 31), hash(i, 32), i); dummy.position.set(x, -0.01, z); dummy.rotation.set((hash(i, 33) - 0.5) * 0.9, 0, (hash(i, 34) - 0.5) * 0.9); dummy.scale.set(1, h * (0.4 + hash(i, 35)), 1); dummy.updateMatrix(); o.setMatrixAt(i, dummy.matrix); o.setColorAt(i, col(pick(['#5d8a35', '#739c42', '#8aa653', '#4b7a2d'], i))); } o.receiveShadow = o.castShadow = true; o.frustumCulled = false; near.add(o); };
+const lump = (x, z, rx, rz, h, colour, p, seed) => { const g = new THREE.PlaneGeometry(2, 2, 160, 160); g.rotateX(-Math.PI / 2); const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const u = P.getX(i), v = P.getZ(i), r = Math.hypot(u, v); P.setXYZ(i, u * rx, h * Math.max(0, 1 - r ** 1.4) * (0.85 + 0.3 * fbm(u * 3 + seed, v * 3)) + (r < 1 ? 0.02 * fbm(u * 30 + seed, v * 30) : -0.05), v * rz); } g.computeVertexNormals(); return add(g, M({ map: tex(512, (a, b) => { const l = 0.62 + 0.75 * (fbm(a * 60, b * 60, 3, 60) - 0.2); return [colour[0] * l, colour[1] * l, colour[2] * l, 255]; }, 2, 2) }), p, x, 0, z); };
+
+const build = {
+  digger() { // the yard: packed earth and the blue fence
+    floor((u, v) => { const a = fbm(u * 6, v * 6, 4, 6), b = fbm(u * 90, v * 90, 3, 90), k = 0.72 + 0.62 * (b - 0.4); return [...mix([150, 122, 92], [182, 160, 130], a * 1.7 - 0.35).map((c) => c * (k + 0.18)), 255]; }, 7);
+    pebbles(5200, ['#9b8a74', '#b7a78f', '#857562', '#a49c92', '#c5baa6'].map((c) => col(c)), 0.012, 0.07, (a, b) => [(a - 0.5) * 15, 5 - b * 9.4]);
+    const Z = -4.6, blue = M({ color: '#1f62b4', roughness: 0.55 }), dark = M({ color: '#184f95', roughness: 0.6 }), ribs = new THREE.BoxGeometry(0.1, 2.3, 0.05), list = [];
+    box(24, 2.3, 0.03, blue, far, 0, 1.16, Z); for (let i = 0; i < 96; i++) list.push(i); list.forEach((i) => add(ribs, blue, far, -12 + i * 0.25, 1.16, Z + 0.03)); for (let i = 0; i < 9; i++) box(0.14, 2.5, 0.14, dark, far, -12 + i * 3 - 0.06, 1.25, Z + 0.06); box(24, 0.08, 0.12, dark, far, 0, 2.33, Z);
+    foliage(Array.from({ length: 26 }, (_, i) => [-11 + i * 0.9, 3.0 + 1.3 * hash(i, 41), Z - 2 - hash(i, 42) * 1.5, 1.1 + 0.8 * hash(i, 43)]), 90000, 0.14, GREENS, far);
+    tufts(16000, (a, b, i) => { const x = (a - 0.5) * 20; return [x, Z + 0.12 + (b ** 2.2) * (0.25 + 1.1 * noise(x * 1.4, 3))]; }, 0.3);
+  },
+  loader() { // stone bays built from concrete blocks
+    floor((u, v) => { const a = fbm(u * 5, v * 5, 4, 5), b = fbm(u * 80, v * 80, 3, 80); return [...mix([152, 148, 140], [186, 181, 170], a * 1.6 - 0.3).map((c) => c * (0.9 + 0.55 * (b - 0.4))), 255]; }, 5);
+    pebbles(6500, ['#8f8c86', '#aaa69d', '#77756f', '#bdb8ac', '#9c948a'].map((c) => col(c)), 0.009, 0.045, (a, b) => [(a - 0.5) * 12, 4.5 - b * 7.4]);
+    const conc = (s) => M({ map: tex(256, (u, v) => { const l = 170 + 70 * (fbm(u * 5 + s, v * 5, 4) - 0.45) - 40 * Math.max(0, fbm(u * 7 + s, v * 1.2, 3) - 0.5) * 3; return [l, l - 3, l - 10, 255]; }, 1, 1) }), cs = [1, 2, 3, 4].map((s) => conc(s * 9)), BW = 1.2, BH = 0.6, D = 0.6, Z = -3.1;
+    const block = (x, y, z, r, i) => { const o = box(BW - 0.012, BH - 0.01, D - 0.01, cs[i % 4], far, x, y + BH / 2, z); o.rotation.y = r; const nub = box(BW * 0.6, 0.05, 0.2, cs[(i + 1) % 4], far, x, y + BH, z); nub.rotation.y = r; };
+    let n = 0; for (let r = 0; r < 4; r++) for (let i = -7; i < 8; i++) block(i * BW + (r % 2) * BW / 2, r * BH, Z, 0, n++);
+    for (const x of [-3.5, 0.75, 4.6]) for (let r = 0; r < 3; r++) for (let i = 0; i < 2 - (r > 1); i++) block(x, r * BH, Z + 0.9 + i * BW, Math.PI / 2, n++);
+    lump(-1.5, Z + 0.95, 1.75, 1.15, 1.15, [205, 164, 106], far, 3); lump(2.7, Z + 0.95, 1.6, 1.1, 1.2, [150, 150, 152], far, 8); lump(-5.6, Z + 1, 1.8, 1.1, 1.0, [120, 88, 60], far, 5);
+    foliage(Array.from({ length: 16 }, (_, i) => [-8 + i * 1.1, 3 + hash(i, 41), Z - 2.4, 1 + 0.6 * hash(i, 43)]), 50000, 0.12, GREENS, far);
+  },
+  bucket() { // a stepped quarry face
+    floor((u, v) => { const a = fbm(u * 5, v * 5, 4, 5), b = fbm(u * 90, v * 90, 3, 90); return [...mix([146, 143, 138], [180, 176, 168], a * 1.6 - 0.3).map((c) => c * (0.88 + 0.6 * (b - 0.4))), 255]; }, 6);
+    const greys = ['#8b8e90', '#a3a29d', '#74787c', '#b8b3a8', '#94928c'].map((c) => col(c)); pebbles(7000, greys, 0.012, 0.09, (a, b) => [(a - 0.5) * 14, 5 - b * 9]);
+    const g = new THREE.PlaneGeometry(26, 9, 420, 170), P = g.attributes.position, C = new Float32Array(P.count * 3), c1 = col('#8d8a84'), c2 = col('#b9ab93'), c3 = col('#6b6d70'), c = col();
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i) + 4.5, step = Math.floor(y / 1.9), fr = y / 1.9 - step, crack = Math.abs(noise(x * 0.9 + 0.35 * fbm(x, y * 2), step * 7) - 0.5), blocky = Math.floor(noise(x * 1.5, Math.floor(y * 2.2)) * 5) / 5; let z = -5.4 - step * 0.95 + 0.7 * blocky + 0.55 * fbm(x * 1.3, y * 1.6) + 0.22 * fbm(x * 6, y * 6, 3) - (crack < 0.06 ? 0.22 : 0) + (fr > 0.88 ? -(fr - 0.88) * 5 : 0) + Math.max(0, 0.5 - y) * 0.9; P.setXYZ(i, x, y - 0.05, z);
+      const band = fbm(x * 0.35, y * 2.6 + 0.3 * x); c.copy(c1).lerp(c2, Math.max(0, band - 0.42) * 2.6).lerp(c3, Math.max(0, fbm(x * 3, y * 1.1 + 9) - 0.5) * 2.4); C.set([c.r, c.g, c.b], 3 * i); }
+    g.setAttribute('color', new THREE.BufferAttribute(C, 3)); const flat = g.toNonIndexed(); flat.computeVertexNormals(); add(flat, M({ vertexColors: true, flatShading: true }), far);
+    many(stoneG, M({ flatShading: true }), Array.from({ length: 420 }, (_, i) => { const s = 0.07 + 0.42 * hash(i, 3) ** 3; return [(hash(i, 1) - 0.5) * 18, s * 0.35, -4.5 + 1.1 * hash(i, 2) ** 2 - s * 0.4, s, pick(greys, i), 0.8]; }), far);
+  },
+  forklift(ground) { // inside the loading yard: cladding and a roller door
+    const g = new THREE.Group(); g.rotation.copy(ground.rotation); scene.add(g); far.rotation.copy(ground.rotation); near.rotation.copy(ground.rotation);
+    floor((u, v) => { const l = 158 + 46 * (fbm(u * 4, v * 4, 4, 4) - 0.45) + 26 * (fbm(u * 70, v * 70, 2, 70) - 0.37), j = u < 0.003 || v < 0.003 ? 0.72 : 1; return [l * j, (l - 2) * j, (l - 9) * j, 255]; }, 6, -0.112);
+    const Z = -3.75, clad = M({ color: '#c3cad0', roughness: 0.5, metalness: 0.15 }), rib = M({ color: '#b3bbc2', roughness: 0.5, metalness: 0.15 }), base = M({ color: '#9a9a96' }), door = M({ color: '#2d5f9f', roughness: 0.5 }), frame = M({ color: '#39424b', roughness: 0.6 });
+    box(30, 7, 0.1, clad, far, 0, 3.9, Z); for (let i = 0; i < 100; i++) box(0.09, 6.2, 0.06, rib, far, -15 + i * 0.3, 4.3, Z + 0.06); box(30, 1.1, 0.16, base, far, 0, 0.45, Z + 0.03);
+    const DX = 4.1; box(3.3, 3.9, 0.1, door, far, DX, 1.85, Z + 0.1); for (let i = 0; i < 26; i++) box(3.3, 0.1, 0.05, door, far, DX, 0.02 + i * 0.15, Z + 0.15); for (const s of [-1, 1]) box(0.16, 4.1, 0.24, frame, far, DX + s * 1.72, 1.95, Z + 0.12); box(3.6, 0.4, 0.34, frame, far, DX, 4.05, Z + 0.16);
+    for (const s of [-1, 1]) { const y = M({ color: '#f2b600', roughness: 0.6 }); add(new THREE.CylinderGeometry(0.08, 0.08, 1, 20), y, far, DX + s * 2.05, 0.4, Z + 0.7); }
+  },
+};
+const out = (c) => { const i = new Image(); i.src = c.toDataURL(); document.body.append(i); };
+if (m === 'mask') { const c = canvasOf(840, 630, (u, v) => [0, 0, 0, 255 * edge(u, v)]); out(c); await save(c, 'envmask'); }
+else {
+  const full = document.createElement('canvas'), R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 0.95;
+  if (m === 'hedge') { // one stretch of hedge that joins up with itself, seen square on
+    const L = 9.9; for (const k of [-1, 0, 1]) foliage([...Array.from({ length: 34 }, (_, i) => [k * L + i * L / 34 - L / 2, 0.62 + 0.25 * hash(i, 2), 0, 0.62 + 0.16 * hash(i, 1), 1.1]), ...[[-3.4, 2.5, 1.15], [-2.5, 3.1, 1.2], [-1.7, 2.4, 1.0], [2.6, 2.3, 1.0], [3.3, 2.7, 1.05]].map(([x, y, r]) => [k * L + x, y, -0.5, r])], 60000, 0.12, GREENS, far);
+    for (const k of [-1, 0, 1]) for (const x of [-2.5, 3]) box(0.22, 2, 0.22, M({ color: '#5a4836' }), far, k * L + x, 1, -0.5);
+    const cam = new THREE.OrthographicCamera(-L / 2, L / 2, L / 2 - 0.02, -0.02, 0.1, 60); cam.position.set(0, 0, 20); R.setSize(2048, 1024); cam.top = L / 2; cam.bottom = 0; cam.updateProjectionMatrix(); R.setClearColor(0, 0); R.render(scene, cam); out(R.domElement); await save(R.domElement, 'hedge'); }
+  else {
+    const c = Object.assign(document.createElement('canvas'), { className: 'm' }); document.body.append(c); const mod = await import(`./${FILE}.js`), rig = Object.values(mod).find((f) => typeof f === 'function')(c); rig.draw({ digger: 0.4, loader: 0.36, forklift: 0.3, bucket: 0.45 }[m]);
+    build[m](rig.view.ground); const cam = rig.view.cam.clone(); cam.setViewOffset(1200, 900, OX, OY, W, H); R.setPixelRatio(1); R.setSize(W, H); R.setClearColor(0, 0);
+    // The backdrop is drawn slightly out of focus, the ground is sharp, then the edge is rubbed away
+    const o = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = o.getContext('2d'); R.render(scene, cam); x.drawImage(R.domElement, 0, 0); near.traverse((n) => { if (n.material) n.material.colorWrite = false; }); R.render(scene, cam); x.filter = 'blur(2.2px)'; x.drawImage(R.domElement, 0, 0); x.filter = 'none';
+    x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(247,248,250,.16)'; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'destination-in'; x.drawImage(canvasOf(W / 2, H / 2, (u, v) => [0, 0, 0, 255 * edge(u, v)]), 0, 0, W, H); out(o); await save(o, 'env' + m); }
+}
+document.title = 'done';
+</script>

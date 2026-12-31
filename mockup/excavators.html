@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New mini diggers and excavators | Mini Diggers For Sale</title>
+<meta name="description" content="Six new mini diggers up to 1.8 tonnes, with prices, widths and engines side by side.">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="style.css">
+<script>
+document.documentElement.classList.add('js');
+document.addEventListener('DOMContentLoaded', function () {
+  var btn = document.querySelector('.menu-btn'), nav = document.querySelector('.nav');
+  function setMenu(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); btn.focus(); }
+  });
+
+  var main = document.getElementById('main-photo');
+  if (main) document.querySelector('.thumbs').addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    main.src = a.href;
+    main.alt = a.querySelector('img').alt;
+    this.querySelector('[aria-current]').removeAttribute('aria-current');
+    a.setAttribute('aria-current', 'true');
+  });
+});
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="" width="168" height="127"><span>Mini Diggers For Sale</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><ul><li><a href="excavators.html" aria-current="page">Mini diggers</a></li><li><a href="index.html#skip-loaders">Skip loaders</a></li><li><a href="index.html#tractors">Tractors</a></li><li><a href="index.html#machines">All machines</a></li><li><a href="index.html#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    <a class="top-phone" href="tel:+447901863646"><span class="vh">Call </span>07901 863 646</a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<div class="wrap">
+  <div class="page-head">
+    <h1>New mini diggers</h1>
+    <p class="lede">Six machines up to 1.8 tonnes, lowest price first.</p>
+  </div>
+  <ul class="rows"><li><img src="img/he10b.webp" alt="Yellow Huawai HE-10B micro digger" loading="lazy"><div><h2><a href="coming-next.html">Huawai HE-10B</a></h2><dl class="facts"><dt>Weight</dt><dd>980 kg</dd><dt>Width</dt><dd>750 mm</dd><dt>Digs to</dt><dd>1.2 m</dd><dt>Engine</dt><dd>Koop 192F</dd><dt>Includes</dt><dd>1 bucket</dd></dl></div><div class="buyline"><p class="price">£2,500 <small>+ VAT</small></p><p class="inc">£3,000 including VAT</p><a class="btn btn-line" href="coming-next.html">View details<span class="vh"> of Huawai HE-10B</span></a></div></li><li><img src="img/r06.webp" alt="Blue Rippa R06 Pro mini digger" loading="lazy"><div><h2><a href="coming-next.html">Rippa R06 Pro</a></h2><dl class="facts"><dt>Width</dt><dd>747 mm</dd><dt>Engine</dt><dd>Kubota Z482, 8.2 kW</dd><dt>Includes</dt><dd>3 buckets</dd></dl></div><div class="buyline"><p class="price">£5,250 <small>+ VAT</small></p><p class="inc">£6,300 including VAT</p><a class="btn btn-line" href="coming-next.html">View details<span class="vh"> of Rippa R06 Pro</span></a></div></li><li><img src="img/r10eco.webp" alt="Rippa R10 Eco with buckets and breaker" loading="lazy"><div><h2><a href="coming-next.html">Rippa R10 Eco</a></h2><dl class="facts"><dt>Weight</dt><dd>1 ton class</dd><dt>Width</dt><dd>900 to 1,200 mm, extending tracks</dd><dt>Engine</dt><dd>Koop K192FE</dd><dt>Includes</dt><dd>3 buckets, quick hitch, breaker</dd></dl></div><div class="buyline"><p class="price">£5,500 <small>+ VAT</small></p><p class="inc">£6,600 including VAT</p><a class="btn btn-line" href="coming-next.html">View details<span class="vh"> of Rippa R10 Eco</span></a></div></li><li><img src="img/hb18e.webp" alt="Light blue Huawai 1.8 ton mini digger" loading="lazy"><div><h2><a href="coming-next.html">Huawai HB-18E</a></h2><dl class="facts"><dt>Weight</dt><dd>1.8 ton</dd><dt>Width</dt><dd>950 to 1,100 mm, extending tracks</dd><dt>Digs to</dt><dd>2 m</dd><dt>Engine</dt><dd>Kubota D722, Euro 5</dd><dt>Includes</dt><dd>3 buckets, breaker, tool kit</dd></dl></div><div class="buyline"><p class="price">£7,500 <small>+ VAT</small></p><p class="inc">£9,000 including VAT</p><a class="btn btn-line" href="coming-next.html">View details<span class="vh"> of Huawai HB-18E</span></a></div></li><li><img src="img/r10k.webp" alt="Rippa R10 with Kubota engine" loading="lazy"><div><h2><a href="rippa-r10-kubota.html">Rippa R10 Kubota Z482</a></h2><dl class="facts"><dt>Weight</dt><dd>1 ton class</dd><dt>Width</dt><dd>900 to 1,200 mm, extending tracks</dd><dt>Engine</dt><dd>Kubota Z482, water-cooled</dd><dt>Includes</dt><dd>3 buckets, quick hitch, breaker</dd></dl></div><div class="buyline"><p class="price">£7,750 <small>+ VAT</small></p><p class="inc">£9,300 including VAT</p><a class="btn btn-line" href="rippa-r10-kubota.html">View details<span class="vh"> of Rippa R10 Kubota Z482</span></a></div></li><li><img src="img/r13.webp" alt="Rippa R13 Pro mini digger" loading="lazy"><div><h2><a href="coming-next.html">Rippa R13 Pro</a></h2><dl class="facts"><dt>Weight</dt><dd>1.2 ton</dd><dt>Engine</dt><dd>Kubota D722</dd><dt>Tracks</dt><dd>Steel, twin speed</dd></dl></div><div class="buyline"><p class="price">Call for price</p><a class="btn btn-line" href="coming-next.html">View details<span class="vh"> of Rippa R13 Pro</span></a></div></li></ul>
+</div>
+
+</main>
+<section class="contact on-blue" id="contact" aria-labelledby="contact-h">
+  <div class="wrap section contact-in">
+    <div>
+      <h2 id="contact-h">Call to arrange a viewing</h2>
+      <p>Ask about stock, sizes or which machine suits the job. If you prefer to write, email us and we’ll get back to you.</p>
+    </div>
+    <div>
+      <a class="big" href="tel:+447901863646">07901 863 646</a>
+      <a class="mail" href="mailto:sales@sebmm.co.uk">sales@sebmm.co.uk</a>
+    </div>
+  </div>
+</section>
+<footer class="wrap foot"><p>SEBMM Limited. Company registration no. 14769587. VAT no. 43786163.</p></footer>
+</body>
+</html>
