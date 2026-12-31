@@ -18,3 +18,7 @@ It needs Python 3 and nothing else. Photos live in `site/img/`, so don't delete 
     python3 -m http.server 4175 --directory site
 
 Then open http://localhost:4175
+
+## Cloudflare
+
+`wrangler.jsonc` tells Cloudflare to publish the `site/` folder as a static site. When connecting this repo, name the Worker `mini-diggers-for-sale`, leave the build command empty and keep the deploy command as `npx wrangler deploy`. Every push to `main` then updates the site.
