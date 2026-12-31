@@ -21,4 +21,4 @@ Then open http://localhost:4175
 
 ## Cloudflare
 
-`wrangler.jsonc` tells Cloudflare to publish the `site/` folder as a static site. When connecting this repo, name the Worker `mini-diggers-for-sale`, leave the build command empty and keep the deploy command as `npx wrangler deploy`. Every push to `main` then updates the site.
+`wrangler.jsonc` tells Cloudflare to publish the `site/` folder as a static site. When connecting this repo, name the Worker `diggers`, leave the build command empty and keep the deploy command as `npx wrangler deploy`. Every push to `main` then updates the site.

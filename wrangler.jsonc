@@ -1,6 +1,6 @@
 {
   // Cloudflare settings. The Worker in the dashboard must have this same name.
-  "name": "mini-diggers-for-sale",
+  "name": "diggers",
   "compatibility_date": "2026-12-30",
   // Only the finished website is published, never the rest of this repo
   "assets": {
