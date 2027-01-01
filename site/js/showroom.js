@@ -1,8 +1,8 @@
 { // keeps these names separate from the other scripts
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Menus open when a mouse rests on them, or with the arrow button by click, touch or keyboard
-const mores = [...document.querySelectorAll('.more, .panel-button')], listOf = (b) => document.getElementById(b.getAttribute('aria-controls'));
+// The Machines menu opens when a mouse rests on it, or by click, touch or keyboard
+const mores = [...document.querySelectorAll('.panel-button')], listOf = (b) => document.getElementById(b.getAttribute('aria-controls'));
 const setMenu = (b, open) => { const list = listOf(b); if (list.hidden === !open) return; b.setAttribute('aria-expanded', open); list.hidden = !open; };
 const shutAll = (but) => mores.forEach((b) => { if (b !== but) setMenu(b, false); });
 mores.forEach((b) => {
@@ -47,4 +47,6 @@ if (bar && button) new IntersectionObserver(([e]) => { const past = !e.isInterse
 { // Comparison tables: a keyboard stop only when there's something to slide sideways
 const tables = [...document.querySelectorAll('.compare')], fit = () => tables.forEach((t) => { if (t.scrollWidth > t.clientWidth + 1) t.tabIndex = 0; else t.removeAttribute('tabindex'); });
 fit(); addEventListener('resize', fit); document.fonts.ready.then(fit);
+// Phones: the footer's lists fold up
+document.querySelectorAll('.foot .fold').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true')));
 }

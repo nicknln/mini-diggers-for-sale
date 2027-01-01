@@ -23,49 +23,24 @@
   },
   "nav": [
    {
-    "label": "Machines",
-    "to": "panel",
-    "show": true
-   },
-   {
-    "label": "Mini Excavators",
-    "to": "diggers",
-    "show": true
-   },
-   {
-    "label": "Skid Steer Loaders",
-    "to": "loaders",
-    "show": true
-   },
-   {
-    "label": "Tractors",
-    "to": "tractors",
-    "show": true
-   },
-   {
-    "label": "Rock Buckets",
-    "to": "buckets",
-    "show": false
-   },
-   {
-    "label": "Used Excavators",
-    "to": "used",
-    "show": true
+    "label": "Compare",
+    "to": "compare"
    },
    {
     "label": "Delivery",
-    "to": "delivery",
-    "show": true
+    "to": "delivery"
+   },
+   {
+    "label": "Questions",
+    "to": "questions"
    },
    {
     "label": "About",
-    "to": "about",
-    "show": true
+    "to": "about"
    },
    {
     "label": "Contact",
-    "to": "contact",
-    "show": true
+    "to": "contact"
    }
   ],
   "button": {
@@ -350,8 +325,7 @@
    "ways": "Getting your machine",
    "deliver": [
     "Delivered to you",
-    "Send us your postcode and we’ll price delivery along with your machine, so you know the full cost before you decide.",
-    "Get a delivery price"
+    "Send us your postcode and we’ll price delivery along with your machine, so you know the full cost before you decide."
    ],
    "collect": [
     "Collect it yourself",

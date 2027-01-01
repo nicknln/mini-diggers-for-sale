@@ -7,7 +7,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('[data-spin]').forEach((box) => {
   const canvas = box.querySelector('canvas'), stage = box.querySelector('.turn'), bar = box.querySelector('.turn-bar'), play = bar.querySelector('[data-do=play]'), plus = bar.querySelector('[data-do=in]'), minus = bar.querySelector('[data-do=out]');
   const start = -32, now = { turn: start, tilt: 14, zoom: 1 }, goal = { ...now };
-  const lamps = bar.querySelector('[data-do=lights]'); let dark = false;
+  const lamps = box.querySelector('[data-do=lights]'); let dark = false;
   // the machine at work: one button runs through every movement, the others make one movement each
   const row = box.querySelector('.turn-moves'), go = row?.querySelector('[data-show]'), say = box.querySelector('.turn-say'), at = { back: 0 }, runs = new Map(); let showing = 0, resume = false, fresh = false;
   const smooth = (u) => u * u * u * (u * (6 * u - 15) + 10);
@@ -48,13 +48,13 @@ document.querySelectorAll('[data-spin]').forEach((box) => {
     const what = e.target.closest('button')?.dataset.do; if (!what || !rig) return;
     if (what === 'left' || what === 'right' || what === 'play') { runs.delete('turn'); delete at.turn; resume = false; }
     if (what === 'play') { playing = !playing; if (!playing) goal.turn = now.turn; label(); return run(); }
-    if (what === 'lights') { dark = !dark; rig.lights(dark); box.classList.toggle('dark', dark); lamps.textContent = dark ? 'Lights off' : 'Lights on'; }
     if (what === 'left' || what === 'right') { stop(); goal.turn += what === 'left' ? -45 : 45; }
     if (what === 'in' || what === 'out') { goal.zoom = limit(goal.zoom + (what === 'in' ? 0.3 : -0.3), 1, 1.9); zoomed(); }
     run();
   });
+  lamps?.addEventListener('click', () => { dark = !dark; rig.lights(dark); box.classList.toggle('dark', dark); lamps.textContent = dark ? 'Lights off' : 'Lights on'; run(); });
   row?.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b || !rig?.moving) return;
+    const b = e.target.closest('button'); if (!b || b === lamps || !rig?.moving) return;
     if (b === go) { if (showing) { halt(); for (const id of rig.moving.channels) move(id, 0, 1.2); stand(); return run(); } return show(); }
     const id = b.dataset.move, to = aimed(id) > 0.5 ? 0 : 1; if (showing) halt(); move(id, to, +b.dataset.secs || 2); if (b.dataset.turn) { stop(); facing(+b.dataset.turn, 1.2); }
     stand(); marked(); run();
