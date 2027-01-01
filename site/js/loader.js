@@ -203,5 +203,5 @@ const moving = (() => {
     [-1, 1].forEach((s, i) => aim(lift[i], at(root, -0.5, 0.635, s * AZ), at(arms, 0.595, -0.275, s * AZ), 0.5)); aim(tilt, at(arms, HX, HY), at(bucket, TX, TY), 0.46); };
   return { channels: ['lift', 'tip'], pose, work: [['Rolling the bucket back', { tip: -0.55 }, 1.6], ['Lifting the load', { lift: 1, tip: -0.3 }, 2.8], ['Tipping it out', { tip: 1 }, 1.8], ['Levelling the bucket', { tip: 0 }, 1.6], ['Lowering to the ground', { lift: 0 }, 2.6]] };
 })();
-return { draw, view: { cam, ground, scene, render, keep: [root], follow: root, moving } };
+return { draw, root, view: { cam, ground, scene, render, keep: [root], follow: root, moving } };
 }

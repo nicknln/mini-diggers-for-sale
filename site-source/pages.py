@@ -43,6 +43,8 @@ OTHER_LINES = {"forklift": "Titan 2.5 ton diesel lift truck.", "dumper": "Loads 
 SHORT = {"Operating weight": "Weight", "Lift and tip": "Lifts to", "Four-wheel drive": "4x4"}
 LAZY, HEAD = ' loading="lazy"', '<th scope="col">Pin</th>'
 LOGO = '<svg class="mark" viewBox="2 4.4 59 41.4" aria-hidden="true" fill="currentColor"><g><path fill-rule="evenodd" d="M7.2 34.4H31.3A4.9 4.9 0 0 1 31.3 44.2H7.2A4.9 4.9 0 0 1 7.2 34.4ZM8 37.5A1.8 1.8 0 0 0 8 41.1H30.5A1.8 1.8 0 0 0 30.5 37.5Z"/><path d="M3.4 31.8V25.6Q3.4 22 7 22H9.2V9.8H7.6Q6.2 9.8 6.2 8.4V7.4Q6.2 6 7.6 6H28.2Q29.6 6 29.6 7.4V8.4Q29.6 9.8 28.2 9.8H27.4V22.6L34 27V31.8ZM12.4 9.8V22H24.2V9.8Z" fill-rule="evenodd"/><path d="M31.5 28 40.4 9.4 52.8 25" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linejoin="round"/><path d="M49.4 24.6 57.8 23.4Q61 32 54.6 36.2 48.6 39.4 43.4 35.4L46.4 33.2Q49.8 30.6 49.4 24.6Z"/></g></svg>'  # the digger beside the name
+# The two faces of the See it in action button: start and stop
+SEE = '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>See it in action</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7z"/></svg>Stop</span>'
 SPINS = {  # each machine's own 3D model: file name, and what it shows
     "huawai-he-10b": ("he10b", "Orange Huawai HE-10B with an open frame, small seat, black roof, front blade and rubber tracks."),
     "rippa-r06-eco": ("r06", "Blue Rippa R06 Eco with an open seat, control levers, raised arm and bucket, front blade and rubber tracks."),
@@ -112,6 +114,11 @@ def millimetres(text):
     """The first width in "900 to 1,200 mm" or "1.1 m", in millimetres, for sorting. Empty if there isn't one."""
     found = re.search(r"([\d,.]+)(?: to [\d,.]+)? ?(mm|m)\b", text)
     return round(float(found[1].replace(",", "")) * (1 if found[2] == "mm" else 1000)) if found else ""
+
+
+def all_photos(m):
+    """Our own photos, then any from the maker, which say so."""
+    return m["photos"] + [{**p, "text": f'{p["text"]} ({m["name"].split()[0]}’s picture)'} for p in m.get("maker_photos") or []]
 
 
 class Site:
@@ -232,10 +239,12 @@ class Site:
         if m["slug"] in SPINS and not album:
             photo = f'<img class="model-pic" src="img/{SPINS[m["slug"]][0]}-3d.webp" alt="" width="1200" height="900"{LAZY}>'
         if album and m["slug"] in SPINS and shot:  # the 3D picture, which opens this machine's photos
-            many, key = len(m["photos"]), SPINS[m["slug"]][0]
-            seen = e(json.dumps([{"src": p["src"], "alt": p["text"]} for p in m["photos"]]))
+            every = all_photos(m)
+            many, key = len(every), SPINS[m["slug"]][0]
+            seen = e(json.dumps([{"src": p["src"], "alt": p["text"]} for p in every]))
             icon = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5h3l1.5-2h6l1.5 2h3v10h-15zM10 13.2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>'
-            photo = f'<button type="button" class="album" data-name="{e(m["name"])}" data-to="{m["slug"]}.html" data-photos="{seen}"><img src="img/{key}-3d.webp" alt="" width="1200" height="900"{LAZY}><span>{icon}<span class="many">{many} photo{"" if many == 1 else "s"}</span><span class="vh"> of the {e(m["name"])}</span></span></button><span class="vh" role="status"></span>'
+            see = f'<button type="button" class="see-it" data-see="{key}" data-name="{e(m["name"])}">' + SEE.replace("in action", f'in action<span class="vh">: {e(m["name"])}</span>') + "</button>"
+            photo = f'<button type="button" class="album" data-name="{e(m["name"])}" data-to="{m["slug"]}.html" data-photos="{seen}"><img src="img/{key}-3d.webp" alt="" width="1200" height="900"{LAZY}><span>{icon}<span class="many">{many} photo{"" if many == 1 else "s"}</span><span class="vh"> of the {e(m["name"])}</span></span></button>{see}<span class="vh" role="status"></span>'
         return f'<li class="card"><div class="photo">{photo}</div><h3><a href="{m["slug"]}.html">{e(m["name"])}</a></h3>{self.cost(m)}{f"<dl>{facts}</dl>" if facts else ""}</li>'
 
     def cards(self, machines, album=False):
@@ -412,7 +421,7 @@ class Site:
 <div class="tools" hidden><div class="pills" role="group" aria-label="Type of machine">{pills}</div><label for="sort">Sort by <select id="sort"><option value="">Our order</option><option value="price">Lowest price</option><option value="width">Narrowest</option></select></label></div>
 {about}<p class="found" role="status"></p><ul class="cards">{cards}</ul>
 <p class="see"><a class="more-link" id="to-compare" href="compare.html"><span>Compare machines</span>{ARROW}</a></p></section>'''
-        return self.shell("machines.html", f'{self.c["machines_page"]["title"]} | {self.site}', "Every mini excavator, loader, tractor, rock bucket and forklift we sell, with prices.", body + self.viewer("Photos", '<a id="to" href="machines.html">See full details</a>'), script='<script src="js/lightbox.js"></script><script src="js/albums.js"></script><script src="js/finder.js"></script>', trail=(("Machines", ""),))
+        return self.shell("machines.html", f'{self.c["machines_page"]["title"]} | {self.site}', "Every mini excavator, loader, tractor, rock bucket and forklift we sell, with prices.", body + self.viewer("Photos", '<a id="to" href="machines.html">See full details</a>'), script='<script src="js/lightbox.js"></script><script src="js/see.js"></script><script src="js/albums.js"></script><script src="js/finder.js"></script>', trail=(("Machines", ""),))
 
     def compared(self):
         return [s for s in self.open if self.compare(s)]
@@ -430,10 +439,9 @@ class Site:
             return ""
         key, words = SPINS[m["slug"]]
         line = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
-        play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>'
         works = "".join(f'<button type="button" data-move="{i}" data-secs="{s}"{f" data-turn={chr(34)}{t}{chr(34)}" if t else ""}><span>{a}</span><span>{b}</span></button>' for i, a, b, s, t in MOVES[key])
-        works = f'<div class="turn-moves" role="group" aria-label="See it working" hidden><button type="button" data-show><span>{play}Show it working</span><span>Stop</span></button><div class="moves">{works}<button type="button" data-do="lights" hidden>Lights on</button></div></div>'
-        return f'''<div class="spin" data-spin="{key}"><div class="turn"><img src="img/{key}-3d.webp" alt="" width="1200" height="900"><canvas role="img" aria-label="3D model. {e(words)}"></canvas><p class="turn-say" role="status"></p></div>
+        works = f'<div class="turn-moves" role="group" aria-label="See it working" hidden><button type="button" data-see="{key}" data-name="{e(m["name"])}">{SEE}</button><div class="moves">{works}<button type="button" data-do="lights" hidden>Lights on</button></div></div>'
+        return f'''<div class="spin" data-spin="{key}"><div class="turn"><img src="img/{key}-3d.webp" alt="" width="1200" height="900"><canvas role="img" aria-label="3D model. {e(words)}"></canvas></div>
   {works}
   <div class="turn-bar" role="group" aria-label="3D model controls" hidden><button type="button" data-do="left" aria-label="Turn left">{line("M9 5L4 10l5 5M4 10h10a6 6 0 0 1 0 12h-2")}</button><button type="button" data-do="right" aria-label="Turn right">{line("M15 5l5 5-5 5M20 10H10a6 6 0 0 0 0 12h2")}</button><button type="button" data-do="play">Stop turning</button><button type="button" data-do="out" aria-label="Zoom out">{line("M5 12h14")}</button><button type="button" data-do="in" aria-label="Zoom in">{line("M5 12h14M12 5v14")}</button></div></div>'''
 
@@ -450,8 +458,11 @@ class Site:
     def item(self, m):
         s, photos, name, sold = m["section"], m["photos"], e(m["name"]), m["sold"]
         thumbs = "".join(f'<li><button type="button" aria-pressed="{"false" if i else "true"}"><img src="{e(p["src"])}" alt="{e(p["text"])}"></button></li>' for i, p in enumerate(photos[:5]))
-        strip = "".join(f'<li><a href="{e(p["src"])}">{e(p["text"])}</a></li>' for p in photos)
-        shots = f'''<div class="shots"><div class="big"><img id="shot" src="{e(photos[0]["src"])}" alt="{e(photos[0]["text"])}"><button class="btn line" id="open" type="button">{f"See all {len(photos)} photos" if len(photos) > 1 else "See the photo larger"}</button></div><ul aria-label="Photos"{"" if len(photos) > 1 else " hidden"}>{thumbs}</ul></div>{self.viewer(name + " photos", "", strip)}''' if photos else "<p>Photos to follow.</p>"
+        every, maker = all_photos(m), m.get("maker_photos") or []
+        strip = "".join(f'<li><a href="{e(p["src"])}">{e(p["text"])}</a></li>' for p in every)
+        theirs = "".join(f'<li><button type="button" aria-pressed="false" data-n="{len(photos) + i}"><img src="{e(p["src"])}" alt="{e(p["text"])}"{LAZY}></button></li>' for i, p in enumerate(maker))
+        theirs = f'<p class="maker" id="maker">{e(name.split()[0])}’s own pictures</p><ul class="six theirs" aria-labelledby="maker">{theirs}</ul>' if maker else ""
+        shots = f'''<div class="shots"><div class="big"><img id="shot" src="{e(photos[0]["src"])}" alt="{e(photos[0]["text"])}"><button class="btn line" id="open" type="button">{f"See all {len(every)} photos" if len(every) > 1 else "See the photo larger"}</button></div><ul aria-label="Photos"{"" if len(photos) > 1 else " hidden"}>{thumbs}</ul>{theirs}</div>{self.viewer(name + " photos", "", strip)}''' if photos else "<p>Photos to follow.</p>"
         cost = self.cost(m)
         if m["options"] and not sold:
             pin = any(o["detail"] for o in m["options"])
@@ -502,7 +513,7 @@ class Site:
     <div class="acts"><a class="btn yellow" href="enquire.html{"" if sold else "?about=" + quote(m["name"])}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a><div class="duo"><a class="btn line" href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}Call us</a><a class="btn line wa" href="{wa}">{icon("whatsapp")}WhatsApp</a></div></div>{"" if sold else f'<p class="ring-back">{self.phone}, or <a href="callback.html?about={quote(m[NAME])}">ask us to call you</a></p>{self.postcode(m[NAME])}'}{paper}
     {jobs}<p class="how"><a href="delivery.html">Delivery and how to order</a></p></div>
   <div class="more-about"><h2 class="vh">About the {name}</h2><p class="lines">{text}</p>{extra}</div></section>
-{both}{more}{dock}{follow}''', s, ('<script src="js/lightbox.js"></script><script src="js/gallery.js"></script>' if photos else "") + ('<script src="js/spin.js"></script>' if spin else ""), photos[0]["src"] if photos else "", (("Machines", "machines.html"), *([(self.name[s], f"machines.html#{s}")] if len(self.by[s]) > 1 else []), (name, "")))
+{both}{more}{dock}{follow}''', s, ('<script src="js/lightbox.js"></script><script src="js/gallery.js"></script>' if photos else "") + ('<script src="js/see.js"></script><script src="js/spin.js"></script>' if spin else ""), photos[0]["src"] if photos else "", (("Machines", "machines.html"), *([(self.name[s], f"machines.html#{s}")] if len(self.by[s]) > 1 else []), (name, "")))
 
     def enquire(self):
         live = [m for m in self.all if not m["sold"]]

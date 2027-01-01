@@ -499,6 +499,24 @@
      "text": "Blade and tracks"
     }
    ],
+   "maker_photos": [
+    {
+     "src": "img/rippa-r06-white.webp",
+     "text": "R06 Eco on a white background"
+    },
+    {
+     "src": "img/rippa-r06-swing.webp",
+     "text": "Close-up of the swing joint"
+    },
+    {
+     "src": "img/rippa-r06-rear.webp",
+     "text": "Close-up of the rear body"
+    },
+    {
+     "src": "img/rippa-z482.webp",
+     "text": "Kubota Z482 engine"
+    }
+   ],
    "specs": [
     [
      "Width",
@@ -643,6 +661,12 @@
     {
      "src": "img/d-r10eco-10.webp",
      "text": "Arm and bucket"
+    }
+   ],
+   "maker_photos": [
+    {
+     "src": "img/rippa-r10-finger.webp",
+     "text": "Hydraulic finger on the arm"
     }
    ],
    "specs": [
@@ -866,6 +890,20 @@
      "text": "Starter motor"
     }
    ],
+   "maker_photos": [
+    {
+     "src": "img/rippa-r10-white.webp",
+     "text": "R10 with lights, mesh guard and pull handles on a white background"
+    },
+    {
+     "src": "img/rippa-z482.webp",
+     "text": "Kubota Z482 engine"
+    },
+    {
+     "src": "img/rippa-r10-sizes.png",
+     "text": "Drawing with sizes"
+    }
+   ],
    "specs": [
     [
      "Width",
@@ -1019,6 +1057,16 @@
     {
      "src": "img/d-r13-7.webp",
      "text": "Track motor and steel track"
+    }
+   ],
+   "maker_photos": [
+    {
+     "src": "img/rippa-r13-joystick.webp",
+     "text": "Joystick and controls"
+    },
+    {
+     "src": "img/rippa-d722.webp",
+     "text": "Kubota D722 engine"
     }
    ],
    "specs": [

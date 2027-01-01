@@ -180,7 +180,7 @@ const top = add(new THREE.PlaneGeometry(LEN, WIDE), mat('#ffffff', 1, { map: tur
 const soil = (w, reps) => { const m = DIRT.clone(); m.map = DIRT.map.clone(); m.bumpMap = DIRT.bumpMap.clone(); for (const t of [m.map, m.bumpMap]) { t.repeat.set(reps, 0.16); t.needsUpdate = true; } return m; };
 const longSide = soil(LEN, 6), front = add(new THREE.PlaneGeometry(LEN, DEEP), longSide, slab, X0 + LEN / 2, -DEEP / 2, Z0 + WIDE), end = add(new THREE.PlaneGeometry(WIDE, DEEP), soil(WIDE, 2.6), slab, X0 + LEN, -DEEP / 2, Z0 + WIDE / 2); end.rotation.y = Math.PI / 2;
 
-let rest, hedge;
+let rest, hedge, far;
 if (OPEN) {
   front.visible = end.visible = top.visible = false;
   const n = 1024, c = Object.assign(document.createElement('canvas'), { width: n, height: n }), x = c.getContext('2d'); x.fillStyle = '#5d7a35'; x.fillRect(0, 0, n, n);
@@ -188,7 +188,7 @@ if (OPEN) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; t.repeat.set(60 / RUN, 60 / RUN); rest = t;
   const o = add(new THREE.PlaneGeometry(60, 60), mat('#ffffff', 1, { map: t }), slab, 0, -0.006, 0); o.rotation.x = -Math.PI / 2; o.castShadow = false;
   hedge = new THREE.TextureLoader().load(new URL('../img/hedge.webp', import.meta.url).href); hedge.colorSpace = THREE.SRGBColorSpace; hedge.wrapS = THREE.RepeatWrapping; hedge.anisotropy = 16; hedge.repeat.set(4, 1);
-  const h = add(new THREE.PlaneGeometry(4 * 2 * RUN, RUN), new THREE.MeshBasicMaterial({ map: hedge, transparent: true, toneMapped: false }), slab, 0, RUN / 2 - 0.05, -5.6); h.castShadow = h.receiveShadow = false;
+  const h = add(new THREE.PlaneGeometry(4 * 2 * RUN, RUN), new THREE.MeshBasicMaterial({ map: hedge, transparent: true, toneMapped: false }), slab, 0, RUN / 2 - 0.05, -5.6); h.castShadow = h.receiveShadow = false; h.visible = !canvas.own; far = [o, t, RUN];
 }
 
 const U = { dist: { value: 0 }, time: { value: 0 } };
@@ -279,5 +279,5 @@ const moving = { channels: ['lift', 'steer'], pose: ({ lift: u = 0, steer: k = 0
   sidesOf.forEach(({ s, low, rod, top }) => { low.rotation.z = -q; top.rotation.z = Math.atan2(ty - B[1], tx - B[0]) - Math.PI; rod.position.set(X, Y, s * 0.29); const p = V(X, Y, s * 0.29), t = V(tx, ty, s * 0.25); rod.quaternion.setFromUnitVectors(V(0, 1, 0), t.sub(p).normalize()); });
   steered.forEach((o) => { o.rotation.y = rad(34 * k); }); steer.rotation.y = rad(300 * k); },
   work: [['Lifting the rear linkage', { lift: 1 }, 2.4, 148], ['Lowering the rear linkage', { lift: 0 }, 2.4, 148], ['Steering left', { steer: 1 }, 1.8, -48], ['Steering right', { steer: -1 }, 2.6, -48], ['Straightening up', { steer: 0 }, 1.6, -32]] };
-return { draw, view: { cam, ground, scene, render, extra: [flail], keep: [root], follow: root, moving } };
+return { draw, view: { cam, ground, scene, render, extra: [flail], far, hitch, still: [clips], keep: [root], follow: root, moving } };
 }

@@ -194,5 +194,5 @@ const moving = { channels: ['lift', 'tilt'],
     const topY = 1.62 + inner.position.y, low = carriage.position.y + 0.55; chains.forEach((o) => { o.scale.y = Math.max(0.05, topY - low); o.position.y = (topY + low) / 2; }); root.updateWorldMatrix(true, true);
     [-1, 1].forEach((s, i) => { aim(lift[i], at(mast, -0.085, -0.1, s * 0.27), at(mast, -0.085, 1.66 + inner.position.y, s * 0.27), 1.55); aim(tilt[i], at(root, 0.32, 0.66, s * 0.3), at(mast, -0.08, 0.42, s * 0.3), 0.26); }); },
   work: [['Tilting the mast back', { tilt: 1 }, 1.4], ['Lifting the forks', { lift: 1 }, 3.4], ['Levelling the forks', { tilt: 0 }, 1.4], ['Lowering the forks', { lift: 0 }, 3]] };
-return { draw, view: { cam, ground, scene, render, load, keep: [root], follow: root, moving } };
+return { draw, root, view: { cam, ground, scene, render, load, keep: [root], follow: root, moving } };
 }

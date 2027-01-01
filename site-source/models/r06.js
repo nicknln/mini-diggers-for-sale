@@ -10,8 +10,9 @@ const still = matchMedia('(prefers-reduced-motion: reduce)'); // one jump instea
 
 const VIEW = { x: 0.82, y: 1.24, reach: 2.18 }; // what the camera looks at, and how far the machine sticks out from there
 
-export function createR06(canvas) {
-const { renderer, scene, render, mat, K, T, S, G, SEAT, LAMP, V, widen, add, poly, ext, plan, box, cyl, tube, ram, aim, at, rad, floor, patch } = createStage(canvas);
+export function createR06(canvas, atWork) {
+const stage = createStage(canvas);
+const { renderer, scene, render, mat, K, T, S, G, SEAT, LAMP, V, widen, add, poly, ext, plan, box, cyl, tube, ram, aim, at, rad, floor, patch } = stage;
 const B = mat('#0c84d8', 0.42, { clearcoat: 0.4, clearcoatRoughness: 0.1, specularIntensity: 0.4 }), IRON = mat('#4a5159', 0.46, { metalness: 0.35 }), SILVER = mat('#b9c0c6', 0.36, { metalness: 0.75 }), WORN = mat('#9aa3aa', 0.42, { metalness: 0.7 }),
   RED = mat('#d3222a', 0.4, { clean: true }), STICK = mat('#f6c200', 0.45, { clean: true }), PAPER = mat('#eef0f1', 0.5, { clean: true });
 const { onSide, print, hose } = details({ mat, add, tube }); SEAT.color.set('#1a1d21'); SEAT.roughness = 0.4; SEAT.map = null;
@@ -179,6 +180,8 @@ const moving = digging({ V, at, aim, upper, boom, dip, bucket, foot: [FX, FY], B
   links: { a: [-1, 1].map((s) => strut(0.25, s * 0.085)), b: [-1, 1].map((s) => strut(0.235, s * 0.06)), pin: [cyl(0.032, 0.2, B, dip, 0, 0), cyl(0.02, 0.225, S, dip, 0, 0, 0, 20)] } });
 link(P(mover, 0.52, 0.52), P(mover, 1.17, 0.36), 0.36, 0.045);
 
+if (atWork) { for (const o of root.children) o.position.x += VIEW.x; root.updateMatrixWorld(true); } // stand it where the other diggers stand
+if (atWork) return atWork({ ...stage, root, mover, upper, FX, FY, B: BL, D, TZ, boom, dip, bucket, set: moving.set, linkage: moving.linkage });
 let lit = false;
 
 real({ scene, frame: root, clean: true });

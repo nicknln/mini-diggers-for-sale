@@ -202,10 +202,11 @@ const jolt = (t, s, seconds, speed = 9, fade = 3.2) => { const a = ((t - s + 1) 
 
 let w = 0;
 const render = (cam) => {
+  if (canvas.own) return; // the full scene draws itself
   const cw = canvas.clientWidth; if (cw && cw !== w) { w = cw; renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.setSize(cw, cw * 0.75, false); }
   renderer.render(scene, cam);
 };
 
 render.renderer = renderer;
-return { widen, renderer, scene, sun, render, mat, Y, K, T, S, G, SEAT, DIRT, LAMP, AMBER, GLASS, muddy, V, add, poly, ext, plan, box, cyl, tube, hash, noise, fbm, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, beacon, prints, jolt };
+return canvas.kit = { widen, renderer, scene, sun, render, mat, Y, K, T, S, G, SEAT, DIRT, LAMP, AMBER, GLASS, muddy, V, add, poly, ext, plan, box, cyl, tube, hash, noise, fbm, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, beacon, prints, jolt };
 }
