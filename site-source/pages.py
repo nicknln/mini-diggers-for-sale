@@ -24,9 +24,19 @@ ICONS = {  # small pictures for the dark bar
     "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',
     "pin": '<path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
 }
-FROM, ADDRESS, CONTACT = "From ", "address", "contact.html"
+SOLID = {  # filled pictures, for the footer and the collecting section
+    "phone": '<path d="M6.3 2 9.6 7.6 7.4 9.9A13.5 13.5 0 0 0 14.1 16.6L16.4 14.4 22 17.7C21.8 20.4 20 22 17.6 22 9.5 21.4 2.6 14.5 2 6.4 2 4 3.6 2.2 6.3 2Z"/>',
+    "whatsapp": '<path fill-rule="evenodd" d="M12 1.5A10.4 10.4 0 1 1 7 21.1L1.6 22.5 3.1 17.3A10.4 10.4 0 0 1 12 1.5ZM8.3 6.7C7 7.1 6.3 8.4 6.7 10.1 7.7 13.5 10.7 16.5 14 17.2 15.8 17.5 17.2 16.7 17.5 15.2L17.4 14.5 14.7 13.2 13.4 14.6C11.6 13.9 10.1 12.4 9.3 10.7L10.5 9.5 9.4 6.8Z"/>',
+    "mail": '<path d="M3.2 4.5H20.8A1.7 1.7 0 0 1 22.5 6.2V6.9L12 13.6 1.5 6.9V6.2A1.7 1.7 0 0 1 3.2 4.5ZM1.5 9.3 12 16 22.5 9.3V17.8A1.7 1.7 0 0 1 20.8 19.5H3.2A1.7 1.7 0 0 1 1.5 17.8Z"/>',
+    "clock": '<path fill-rule="evenodd" d="M12 1.5A10.5 10.5 0 1 1 12 22.5 10.5 10.5 0 0 1 12 1.5ZM10.9 6V12.7L15.7 15.5 16.8 13.6 13.1 11.4V6Z"/>',
+    "truck": '<path d="M1 5H14.2V16.2H10.9A3.6 3.6 0 0 0 3.8 16.2H1ZM15.7 8.5H19.4L23 12.4V16.2H21.4A3.6 3.6 0 0 0 15.7 14.3Z"/><circle cx="7.35" cy="17" r="2.3"/><circle cx="17.9" cy="17" r="2.3"/>',
+    "pin": '<path fill-rule="evenodd" d="M12 1.5A7.8 7.8 0 0 1 19.8 9.3C19.8 14.8 14.3 20 12 22.5 9.7 20 4.2 14.8 4.2 9.3A7.8 7.8 0 0 1 12 1.5ZM12 6.2A3 3 0 1 0 12 12.2 3 3 0 0 0 12 6.2Z"/>',
+    "calendar": '<path fill-rule="evenodd" d="M6 1.5H8.5V3.5H15.5V1.5H18V3.5H20A1.5 1.5 0 0 1 21.5 5V8H2.5V5A1.5 1.5 0 0 1 4 3.5H6ZM2.5 9.5H21.5V20.5A1.5 1.5 0 0 1 20 22H4A1.5 1.5 0 0 1 2.5 20.5ZM5.5 12V14.3H8V12ZM10.8 12V14.3H13.3V12ZM16 12V14.3H18.5V12ZM5.5 16.8V19.1H8V16.8ZM10.8 16.8V19.1H13.3V16.8Z"/>',
+}
+FROM, ADDRESS = "From ", "address"
 AT = ' aria-current="page"'
 ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>'
+GLASS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'
 CHEVRON = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>'
 MODELS = {  # 3D model, still picture, what it shows
     "diggers": ("digger", "digging-blue-still", "Blue mini excavator scooping soil and swinging round to tip it out"),
@@ -40,7 +50,8 @@ MODELS = {  # 3D model, still picture, what it shows
 OTHERS = (("other", "forklift", "Forklift"), ("dumper", "dumper", "Tracked Dumper"), ("generator", "generator", "Generator"))  # 3D model, machine and short name. The home page heading adds an s
 FACTS = {"diggers": ["Width", "Weight", "Digs to"], "loaders": ["Bucket load", "Operating weight", "Width"], "tractors": ["Power", "Drive", "Warranty"], "other": ["Lift and tip", "Width", "Warranty"], "used": ["Year", "Hours", "Weight"]}
 OTHER_LINES = {"forklift": "Titan 2.5 ton diesel lift truck.", "dumper": "Loads itself, then lifts and tips. 700 mm wide.", "generator": "15 kW diesel in a quiet, closed cabinet."}
-SHORT = {"Operating weight": "Weight", "Lift and tip": "Lifts to", "Four-wheel drive": "4x4"}
+SHORT = {"Operating weight": "Weight", "Maximum unloading height": "Unloads at", "Lift and tip": "Lifts to", "Four-wheel drive": "4x4"}
+SEARCH_WORDS = {"diggers": "mini excavator digger", "loaders": "skid steer loader tracked", "tractors": "tractor", "buckets": "rock bucket"}  # other words people type
 LAZY, HEAD = ' loading="lazy"', '<th scope="col">Pin</th>'
 LOGO = '<svg class="mark" viewBox="2 4.4 59 41.4" aria-hidden="true" fill="currentColor"><g><path fill-rule="evenodd" d="M7.2 34.4H31.3A4.9 4.9 0 0 1 31.3 44.2H7.2A4.9 4.9 0 0 1 7.2 34.4ZM8 37.5A1.8 1.8 0 0 0 8 41.1H30.5A1.8 1.8 0 0 0 30.5 37.5Z"/><path d="M3.4 31.8V25.6Q3.4 22 7 22H9.2V9.8H7.6Q6.2 9.8 6.2 8.4V7.4Q6.2 6 7.6 6H28.2Q29.6 6 29.6 7.4V8.4Q29.6 9.8 28.2 9.8H27.4V22.6L34 27V31.8ZM12.4 9.8V22H24.2V9.8Z" fill-rule="evenodd"/><path d="M31.5 28 40.4 9.4 52.8 25" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linejoin="round"/><path d="M49.4 24.6 57.8 23.4Q61 32 54.6 36.2 48.6 39.4 43.4 35.4L46.4 33.2Q49.8 30.6 49.4 24.6Z"/></g></svg>'  # the digger beside the name
 # The two faces of the See it in action button: start and stop
@@ -78,7 +89,7 @@ BROCHURES = {  # the maker's own files, opened from the maker's site: words on t
     "rippa-r13-pro": ("Rippa’s R13 Pro brochure", "PDF, 12 pages", RIPPA + "2025/12/RIPPA_Product-Brochure_excavator_R13_English_V1.1_202601224.pdf"),
 }
 BLANK = {"sold": False, "finance": False, "price": None, "comes": [], "options": []}  # what a machine has unless content.json says otherwise
-PRICE, DETAIL, SLUG, NAME, SPECS, SNOTE = "price", "detail", "slug", "name", "specs", "specs_note"  # Python 3.9 can't have quotes inside these f-strings
+PRICE, DETAIL, SLUG, NAME, SPECS, SNOTE, KIND, GIST = "price", "detail", "slug", "name", "specs", "specs_note", "kind", "gist"  # Python 3.9 can't have quotes inside these f-strings
 
 
 # The parts every form shares
@@ -96,6 +107,10 @@ UNIT, NBSP = re.compile(r"(?<=\d) (?=(?:kW|kg|mm|m|ton)\b)"), "&nbsp;"  # keeps 
 
 def icon(k):
     return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[k]}</svg>'
+
+
+def solid(k):
+    return f'<svg class="solid" viewBox="0 0 24 24" aria-hidden="true">{SOLID[k]}</svg>'
 
 
 def pounds(n):
@@ -145,10 +160,11 @@ class Site:
         swaps = {"[phone]": f'<a href="{self.tel}">{self.phone}</a>', "[Ask us]": '<a href="enquire.html">Ask us</a>', "[ask us]": '<a href="enquire.html">ask us</a>'}
         for key, found in (("[finance]", [m for m in ready if m["finance"]]), ("[warranty]", [m for m in ready if dict(m["specs"]).get("Warranty") == "12 months"])):
             swaps[key] = together([e(m["name"]) for m in found]) if found else None
-        parts = re.split(r"(\[[^\[\]]+\])", text)
+        parts = re.split(r"(\[[^\[\]]+\](?:\([^()\s]+\))?)", text)  # [words] to fill in, or [words](address) for a link
         if any(x in swaps and swaps[x] is None for x in parts):
             return None
-        return "".join(swaps[x] if x in swaps else e(x) for x in parts)
+        link = lambda x: re.sub(r"^\[(.+)\]\((.+)\)$", lambda found: f'<a href="{e(found[2])}">{e(found[1])}</a>', x)
+        return "".join(swaps[x] if x in swaps else link(x) if x.endswith(")") and x.startswith("[") else e(x) for x in parts)
 
     def prose(self, text):
         """Paragraphs, with a blank line between each."""
@@ -183,7 +199,7 @@ class Site:
         here = AT if path == "machines.html" else ' aria-current="true"' if section or path == "compare.html" else ""
         groups = "".join(f'<section class="g-{s}"><h3><a href="{SECTIONS[s]}">{self.name[s]}</a></h3>{self.links(s)}</section>' for s in self.open)
         folds = "".join(f'<details name="types"{" open" if s == section else ""}><summary>{self.name[s]} <span>{len(self.by[s])}</span>{CHEVRON}</summary>{self.links(s)}</details>' for s in self.open)
-        return f'''<div class="strip"><div class="wrap"><ul><li>{e(self.c["badge"])}</li><li>{hours}</li><li><a href="mailto:{self.email}">{self.email}</a></li><li><a href="{self.tel}">{self.phone}</a></li></ul></div></div>
+        return f'''<div class="strip"><div class="wrap"><ul><li>{e(self.c["badge"])}</li><li>{e(self.c["uk"])}</li><li>{hours}</li><li><a href="mailto:{self.email}">{self.email}</a></li><li><a href="{self.tel}">{self.phone}</a></li></ul></div></div>
 <header class="bar"><div class="wrap">
   <a class="brand" href="index.html">{LOGO}<span>{brand}</span></a>
   <nav class="top" aria-label="Main"><ul><li class="has-panel"><button type="button" class="panel-button" aria-expanded="false" aria-controls="panel"{here}>Machines{CHEVRON}</button>
@@ -191,6 +207,7 @@ class Site:
 <li class="has-panel"><button type="button" class="panel-button" aria-expanded="false" aria-controls="buying"{bought}>{e(buy["title"])}{CHEVRON}</button>
 <div class="panel" id="buying" hidden><div class="wrap buying"><ul>{buying}</ul><div class="talk"><h3>Talk to us</h3><a href="{self.tel}">{icon("phone")}{self.phone}</a><a href="{self.wa}">{icon("whatsapp")}WhatsApp us</a><p>{hours}</p></div></div></div></li>{pages}</ul></nav>
   <div class="dial"><button type="button" class="btn line ring-us" aria-expanded="false" aria-controls="pair" aria-label="Call or WhatsApp us">{icon("phone")}</button><div class="pair" id="pair"><a href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}<i>Call<b> {self.phone}</b></i></a><a href="{self.wa}" aria-label="WhatsApp us">{icon("whatsapp")}<i>WhatsApp</i></a></div></div>
+  <button type="button" class="btn line find-open" aria-haspopup="dialog" aria-label="Search">{GLASS}</button>
   {self.go(self.c["button"], "btn quote")}
   <button class="btn" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div>
   <nav class="drop" id="menu" aria-label="Menu" hidden>{folds}<ul class="plain"><li><a href="machines.html"{AT if path == "machines.html" else ""}>See all machines</a></li><li><a href="compare.html"{AT if path == "compare.html" else ""}>Compare machines</a></li>{listed(n for n in buy["links"] if n["to"] in ("viewing", "delivery", "questions"))}{pages}</ul><div class="acts">{self.go(self.c["button"], "btn yellow")}<a class="btn line" href="callback.html">Ask us to call you</a></div><div class="two-up"><a class="btn line" href="{self.tel}">{icon("phone")}Call us</a><a class="btn line" href="{self.wa}">{icon("whatsapp")}WhatsApp</a></div></nav>
@@ -227,13 +244,16 @@ class Site:
         box = box.replace("<canvas", '<canvas data-scene="yard"') if kind in ("forklift", "dumper", "generator") else box
         return box.replace('class="dig"', f'class="dig scene {kind}"').replace("<img ", f'<img class="env" src="img/env-{kind}.webp" alt="" width="1680" height="1260"{lazy}><img ', 1)
 
-    def card(self, m, album=False):
+    def key_facts(self, m):
+        """The three or so facts on a machine's card."""
         spec, facts = dict(m["specs"]), []
         if m["section"] == "buckets" and m["options"]:
             facts = [("Sizes", str(len(m["options"])))]
         facts += [(SHORT.get(k, k), SHORT.get(spec[k], spec[k])) for k in FACTS.get(m["section"], ()) if spec.get(k, "Ask us") != "Ask us"]
-        facts = facts or [(k, v.replace("Up to ", "")) for k, v in m["specs"] if len(v) < 14][:3]
-        facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in facts)
+        return facts or [(k, v.replace("Up to ", "")) for k, v in m["specs"] if len(v) < 14][:3]
+
+    def card(self, m, album=False):
+        facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in self.key_facts(m))
         shot = m["photos"][0] if m["photos"] else None
         photo = f'<img src="{e(shot.get("thumb") or shot["src"])}" alt="{e(shot["text"])}"{LAZY}>' if shot else ""
         if m["slug"] in SPINS and not album:
@@ -276,13 +296,34 @@ class Site:
 {body}
 </main>
 <footer class="foot" id="contact">{self.footer(numbers, path)}<img class="scene" src="img/footer-scene.webp" alt="" width="2400" height="600" loading="lazy"></footer>
-<script src="js/site.js"></script><script src="js/showroom.js"></script>{chr(60) + "script src=" + chr(34) + "js/postcode.js" + chr(34) + "></script>" if "class=" + chr(34) + "post" + chr(34) in body else ""}{script}<script type="module" src="js/chat.js"></script>
+{self.search_box()}<script src="js/site.js"></script><script src="js/showroom.js"></script><script src="js/find.js"></script>{chr(60) + "script src=" + chr(34) + "js/postcode.js" + chr(34) + "></script>" if "class=" + chr(34) + "post" + chr(34) in body else ""}{script}<script type="module" src="js/chat.js"></script>
 </body></html>
 '''
 
+    def search_box(self):
+        """The search that opens from the menu. find.js fills in the results."""
+        c = self.c["search_box"]
+        tags = "".join(f'<li><button type="button" aria-pressed="false">{e(x)}</button></li>' for x in c["tags"])
+        return f'''<dialog class="find" aria-label="Search our site"><form class="find-top" role="search"><label>{GLASS}<span class="vh">Search machines and pages</span><input type="search" name="find" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Try R10 or Kubota"></label><button type="button" class="find-shut" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+<div class="find-body"><h2>{e(c["title"])}</h2><ul class="find-tags">{tags}</ul><div class="find-out" hidden></div><p class="vh" role="status"></p></div></dialog>
+'''
+
+    def search_data(self, picture):
+        """What the search looks through: every machine for sale, then the site's other pages."""
+        found = []
+        for m in self.all:
+            if m["sold"]:
+                continue
+            kind, facts, small, low = self.c["types"][m["section"]]["name"], self.key_facts(m)[:3], picture(m), prices(m)
+            lines = [x.strip() for x in re.split(r"(?<=[.])\s+(?=[A-Z])|\n+", m["description"]) if x.strip()]
+            found.append({
+                "name": m["name"], "kind": kind, "also": SEARCH_WORDS.get(m["section"], ""), "to": m["slug"] + ".html", "img": small.replace("-3d-s.", "-3d."), "small": small,
+                "cost": f'{FROM if len(low) > 1 else ""}{pounds(min(low))} + VAT' if low else "Ask for the price", "price": min(low, default=None), "specs": facts,
+                "line": kind + (f" · {facts[0][0]} {facts[0][1]}" if facts else ""), "bits": lines + [f"{k}: {v}" for k, v in m["specs"]] + [f"Comes with: {x}" for x in m["comes"]]})
+        return found + [{"name": x["name"], "kind": "", "also": x["words"], "to": x["to"], "line": x["text"], "bits": [x["text"]]} for x in self.c["search_box"]["pages"]]
+
     def footer(self, numbers, path):
         f, columns = self.c["footer"], ""
-        reach = f'<ul class="branch"><li><a href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}{self.phone}</a></li><li><a href="{self.wa}">{icon("whatsapp")}WhatsApp us</a></li></ul>'
         for x in f["columns"]:
             if x["shows"] == "types":
                 links = [(SECTIONS[s], self.name[s]) for s in self.open]
@@ -290,13 +331,15 @@ class Site:
                 links = [(m["slug"] + ".html", e(m["name"])) for m in self.by[x["shows"]]]
             else:
                 links = [(self.href(n["to"]), e(n["label"])) for n in x["links"]]
-            items = "".join(f'<li><a href="{a}">{b}</a>{reach if a == CONTACT else ""}</li>' for a, b in links)
+            items = "".join(f'<li><a href="{a}">{b}</a></li>' for a, b in links)
             if links:
                 columns += f'<div><h3>{e(x["title"])}</h3><button type="button" class="fold" aria-expanded="false">{e(x["title"])}{CHEVRON}</button><ul>{items}</ul></div>'
-        facts = "".join(f"<li>{icon(k)}{x}</li>" for k, x in (("pin", e(self.d["address"])), ("mail", f'<a href="mailto:{self.email}">{self.email}</a>'), ("clock", e(self.d["hours"].rstrip("."))), ("truck", '<a href="delivery.html">Delivery or collection</a>')) if x)
+        rows = (("phone", f'<a href="{self.tel}">{self.phone}</a>'), ("whatsapp", f'<a href="{self.wa}">WhatsApp us</a>'), ("mail", f'<a href="mailto:{self.email}">{self.email}</a>'), ("clock", e(self.d["hours"].rstrip("."))), ("pin", e(self.d["address"])), ("truck", '<a href="delivery.html">UK-wide delivery or collection</a>'))
+        reach = "".join(f"<li>{solid(k)}{x}</li>" for k, x in rows if x)
         proof = "".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>{e(x)}</li>' for x in f["proof"])
         return f'''<div class="wrap">
-  <div class="cols"><div class="who">{LOGO}<div><p class="name">{e(self.site)}</p>{self.prose(f["line"])}</div><ul class="facts">{facts}</ul>{self.go(f["button"], "btn yellow")}</div>
+  <div class="lead">{LOGO}<div><p class="name">{e(self.site)}</p>{self.prose(f["line"])}</div>{self.go(f["button"], "btn yellow")}</div>
+  <div class="cols"><div class="reach"><h3>Talk to us</h3><ul>{reach}</ul></div>
   <nav aria-label="Footer">{columns}</nav></div>
   <ul class="proof">{proof}</ul>
   <div class="small"><p>{e(f["company"])}{"".join(f"<span>{x}</span>" for x in numbers)}</p><p class="rules"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></p><p>© {time.strftime("%Y")} {e(f["company"])}</p></div></div>'''
@@ -311,20 +354,20 @@ class Site:
         return [(e(x["title"]), done) for x in block["rows"] for done in (self.words(x["text"]),) if done]
 
     def questions(self):
-        """Every question on the site, for the page that lists them all."""
-        return [x for b in self.c["home"] if b["kind"] == "questions" for x in self.rows(b)]
+        """The questions in their groups, leaving out any about machines that aren't for sale."""
+        groups = [(e(g["title"]), self.rows(g)) for g in self.c["questions_page"]["groups"]]
+        return [(title, rows) for title, rows in groups if rows]
 
     def answers(self, rows, head):
         return f'<div class="answers">{"".join(f"<div><{head}>{x}</{head}><p class={chr(34)}lines{chr(34)}>{y}</p></div>" for x, y in rows)}</div>'
 
-    def folds(self):
-        """The questions, opening one at a time, with contact details beside them."""
-        rows = "".join(f'<details name="questions"{"" if i else " open"}><summary><h2>{q}</h2></summary><p class="lines">{a}</p></details>' for i, (q, a) in enumerate(self.questions()))
-        return f'''<div class="folds">{rows}</div><div class="ask-card"><h2>Still not sure?</h2><p>Tell us about the job and we’ll suggest a machine.</p><ul><li>{icon("mail")}<a href="mailto:{self.email}">{self.email}</a></li><li>{icon("clock")}{e(self.d["hours"].rstrip("."))}</li></ul><a class="btn line" href="contact.html">Contact us</a></div>'''
-
     def all_questions(self):
-        b = next(b for b in self.c["home"] if b["kind"] == "questions")
-        return self.shell("questions.html", f'{b["title"]} | {self.site}', " ".join(re.sub(r"[\[\]]", "", b["text"]).split()), f'{self.head(b["title"], b["text"])}<section class="wrap block folding">{self.folds()}</section>', trail=((e(b["title"]), ""),))
+        """Every question, in groups, with links to jump to each."""
+        c, groups = self.c["questions_page"], self.questions()
+        jump = "".join(f'<li><a href="#q{i}">{title}</a></li>' for i, (title, _) in enumerate(groups, 1))
+        sets = "".join(f'<section id="q{i}"><h2>{title}</h2>{"".join(f"<div><h3>{x}</h3><p>{y}</p></div>" for x, y in rows)}</section>' for i, (title, rows) in enumerate(groups, 1))
+        ask = f'''<div class="ask-card"><h2>Still not sure?</h2><p>Tell us about the job and we’ll suggest a machine.</p><ul><li>{icon("mail")}<a href="mailto:{self.email}">{self.email}</a></li><li>{icon("clock")}{e(self.d["hours"].rstrip("."))}</li></ul><a class="btn line" href="contact.html">Contact us</a></div>'''
+        return self.shell("questions.html", f'{c["search"]["title"]} | {self.site}', c["search"]["text"], f'{self.head(c["title"], c["text"])}<div class="wrap block asked"><nav aria-labelledby="jump"><h2 id="jump">Jump to</h2><ul>{jump}</ul></nav><div>{sets}{ask}</div></div>', trail=((e(c["title"]), ""),))
 
     def block(self, b):
         kind, title = b["kind"], f'<h2>{e(b.get("title", ""))}</h2>'
@@ -363,11 +406,12 @@ class Site:
         if kind == "machines":
             ready = [m for m in self.all if not m["sold"]]
             few = [m for slug in b["picks"] for m in ready if m["slug"] == slug] or ready[:3]
-            return f'<section class="tint block"><div class="wrap"><div class="row">{title}<a class="more-link" href="machines.html">See all machines{ARROW}</a></div>{self.cards(few)}</div></section>' if few else ""
+            return f'<section class="tint block range"><div class="wrap"><div class="faq-top"><div>{title}{self.prose(b["text"])}</div><a class="more-link" href="machines.html">See all machines{ARROW}</a></div>{self.cards(few)}</div></section>' if few else ""
         if kind == "questions":
-            rows = self.rows(b)
-            more = f'<a class="more-link" href="questions.html">Read all questions{ARROW}</a>' if len(self.questions()) > min(len(rows), 4) else ""
-            return f'<section class="wrap block faq"><div class="faq-top"><div>{title}{self.prose(b["text"])}</div>{more}</div>{self.answers(rows[:4], "h3")}</section>' if rows else ""
+            every = [x for _, rows in self.questions() for x in rows]
+            rows = [x for pick in b["picks"] for x in every if x[0] == e(pick)]
+            more = f'<a class="more-link" href="questions.html">Read all questions{ARROW}</a>' if len(every) > len(rows) else ""
+            return f'<section class="wrap block faq"><div class="faq-top"><div>{title}{self.prose(b["text"])}</div>{more}</div>{self.answers(rows, "h3")}</section>' if rows else ""
         if kind == "jobs":
             # a picture, the machine that suits the job and its price, leaving out machines that aren't for sale
             ready, cards = {m["name"]: m for m in self.all if not m["sold"]}, ""
@@ -378,7 +422,10 @@ class Site:
                 pic = f'img/{SPINS[m["slug"]][0]}-3d.webp' if m["slug"] in SPINS else e(m["photos"][0]["src"]) if m["photos"] else ""
                 cost = f'{FROM if len(prices(m)) > 1 else ""}{pounds(min(prices(m)))} + VAT' if prices(m) else "Ask for the price"
                 cards += f'<li><a href="{m["slug"]}.html"><img src="{pic}" alt="" width="1200" height="900"{LAZY}><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p><p class="from">{e(m["name"])}<span>{cost}</span></p></a></li>'
-            return f'<section class="wrap block jobpick">{title}<ul>{cards}</ul></section>' if cards else ""
+            return f'<section class="block jobs"><div class="wrap">{title}<p class="under">{e(b["text"])}</p><ul>{cards}</ul></div></section>' if cards else ""
+        if kind == "getting":
+            ways = "".join(f'<li>{solid(k)}<div><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p><a class="btn line" href="{x["to"]}">{e(x["button"])}</a></div></li>' for k, x in zip(("pin", "truck"), b["rows"]))
+            return f'<section class="wrap block getting">{title}<p class="under">{e(b["text"])}</p><ul>{ways}</ul></section>'
         shot = f'<img src="{e(b["photo"]["src"])}" alt="{e(b["photo"]["text"])}"{LAZY}>'
         return f'<section class="yard"><div class="wrap">{shot}<div>{title}{self.prose(b["text"])}{self.go(b["button"], "btn yellow")}</div></div></section>'
 
@@ -447,7 +494,7 @@ class Site:
 
     def postcode(self, about=""):
         """Checks a postcode is complete, then carries it into the quote form."""
-        return f'''<form class="post" data-about="{e(about)}" novalidate><label for="post-f">Check delivery to your postcode</label><div class="post-row"><input id="post-f" name="postcode" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="e.g. LS1 4AP"><button class="btn" type="submit">Check</button></div><div class="post-say" role="status"></div></form>'''
+        return f'''<form class="post" data-about="{e(about)}" novalidate><label for="post-f">UK-wide delivery: check your postcode</label><div class="post-row"><input id="post-f" name="postcode" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="e.g. LS1 4AP"><button class="btn" type="submit">Check</button></div><div class="post-say" role="status"></div></form>'''
 
     def viewer(self, label, link="", strip=""):
         """The full-screen photo viewer."""
@@ -487,8 +534,9 @@ class Site:
         if grouped:
             comes = comes.replace("<section>", '<section class="comes">', 1)
         both = f'<div class="tint block"><div class="wrap{" both" if comes and specs and not grouped else ""}">{comes}{specs}</div></div>' if comes or specs else ""
-        quick = [(SHORT.get(a, a), SHORT.get(b, b)) for a, b in m["specs"] if b != "Ask us" and len(b) < 24][:3]
-        quick = f'<dl class="quick">{"".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in quick)}</dl>' if quick and not sold else ""
+        quick = [(SHORT.get(a, a), SHORT.get(b, b)) for a, b in m["specs"] if b != "Ask us" and len(b) < 24]
+        quick = (quick[:3] + [x for x in quick[3:] if x[0] == "Engine"] + quick[3:])[:4]  # the engine is the fourth when there is one
+        quick = f'<dl class="quick{" four" if len(quick) == 4 else ""}">{"".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in quick)}</dl>' if quick and not sold else ""
         ask_to = "enquire.html" + ("" if sold else "?about=" + quote(m["name"]))
         wa = self.wa + "?text=" + quote(f'Hello, I’d like to ask about {"what’s in stock" if sold else "the " + m["name"]}.')
         dock = f'<div class="dock"><a class="btn yellow" href="{ask_to}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a><a class="btn line" href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}Call</a><a class="btn line wa" href="{wa}">{icon("whatsapp")}WhatsApp</a></div>'
@@ -509,7 +557,7 @@ class Site:
         more = f'<section class="block more-machines"><div class="wrap"><h2>{"More machines" if not kin or s == "other" else "More " + self.name[s]}</h2>{self.cards(others)}</div></section>' if others else ""
         return self.shell(m["slug"] + ".html", f'{m["name"]} | {self.site}', f'{m["name"]}. {m["description"].split(chr(10))[0]}'.strip(), f'''
 <section class="wrap item" aria-labelledby="item-h">{shots}
-  <div class="buy"><h1 id="item-h">{name}</h1>{self.cost(m).replace('class="cost"', 'class="cost early"') if m["options"] and not sold else ""}{cost}{quick}
+  <div class="buy"><h1 id="item-h">{name}{f" <small>{e(m[KIND])}</small>" if m.get("kind") else ""}</h1>{f"<p class={chr(34)}gist{chr(34)}>{e(m[GIST])}</p>" if m.get("gist") else ""}{self.cost(m).replace('class="cost"', 'class="cost early"') if m["options"] and not sold else ""}{cost}{quick}
     <div class="acts"><a class="btn yellow" href="enquire.html{"" if sold else "?about=" + quote(m["name"])}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a><div class="duo"><a class="btn line" href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}Call us</a><a class="btn line wa" href="{wa}">{icon("whatsapp")}WhatsApp</a></div></div>{"" if sold else f'<p class="ring-back">{self.phone}, or <a href="callback.html?about={quote(m[NAME])}">ask us to call you</a></p>{self.postcode(m[NAME])}'}{paper}
     {jobs}<p class="how"><a href="delivery.html">Delivery and how to order</a></p></div>
   <div class="more-about"><h2 class="vh">About the {name}</h2><p class="lines">{text}</p>{extra}</div></section>
@@ -585,16 +633,21 @@ class Site:
     def delivery(self):
         """How delivery, collection and ordering work."""
         c, ask = self.c["delivery_page"], "contact.html?topic=" + quote("Delivery or collection")
-        way = lambda k, i, end: f'<li>{icon(i)}<h3>{e(c[k][0])}</h3><p>{e(c[k][1])}</p>{end}</li>'
-        need = f'<li>{icon("check")}<h3>{e(c["need"][0])}</h3><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in c["need"][1])}</ul></li>'
         steps = "".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in c["steps"])
         rows = [(m, next((v for k, v in m["specs"] if k in ("Weight", "Operating weight") and v != "Ask us"), "")) for m in self.all if not m["sold"]]
-        rows = "".join(f'<tr><th scope="row"><a href="{m["slug"]}.html">{e(m["name"])}</a></th><td>{e(w)}</td></tr>' for m, w in rows if w)
+        rows = [(m, w) for m, w in rows if w]
+        weights = "".join(f'<tr><th scope="row"><a href="{m["slug"]}.html">{e(m["name"])}</a></th><td>{e(w)}</td></tr>' for m, w in rows)
+        pick = "".join(f'<option value="{e(w)}">{e(m["name"])}</option>' for m, w in rows)
+        photo = next(b["photo"] for b in self.c["home"] if b["kind"] == "photo")
+        need, areas = ("".join(f"<li>{e(x)}</li>" for x in words) for words in (c["need"][1], c["areas"]))
         return self.shell("delivery.html", f'{c["title"]} | {self.site}', c["search"], f'''
 {self.head(c["title"], c["text"], "delivery")}
-<section class="wrap block"><h2>{e(c["ways"])}</h2><ul class="options">{way("deliver", "truck", self.postcode())}{way("collect", "pin", f'<a class="btn line" href="{ask}">{e(c["collect"][2])}</a>')}{need}</ul></section>
-<section class="tint block"><div class="wrap split"><div><h2>{e(c["order"])}</h2><p class="under">{e(c["order_text"])}</p></div><ol class="steps">{steps}</ol></div></section>
-<section class="wrap block split"><div><h2 id="weigh-h">{e(c["weights"])}</h2><p class="under">{e(c["weights_text"])}</p></div><table class="spec weigh" aria-labelledby="weigh-h"><tbody>{rows}</tbody></table></section>''', trail=((e(c["title"]), ""),))
+<section class="wrap block pick-up"><img src="{e(photo["src"])}" alt="{e(photo["text"])}"><div><h2>{e(c["collect"][0])}</h2><p>{e(c["collect"][1])}</p>
+<ul><li>{solid("calendar")}<div><h3>By appointment</h3><p>{e(self.d["hours"].rstrip("."))}</p></div></li><li>{solid("truck")}<div><h3>Bring a trailer that can carry it</h3><div class="tow"><label class="vh" for="tow">Your machine</label><select id="tow">{pick}</select><output for="tow">weighs <b>{e(rows[0][1])}</b>, plus fuel and attachments</output></div></div></li></ul>
+<div class="acts"><a class="btn yellow" href="{ask}">{e(c["collect"][2])}</a><a class="btn line" href="viewing.html">Arrange a viewing</a></div></div></section>
+<section class="uk block" id="delivery"><div class="wrap"><div class="say"><h2>{e(c["deliver"][0])}</h2><p>{e(c["deliver"][1])}</p></div><img src="img/uk-map.svg" alt="Map of the UK, with England, Scotland, Wales and Northern Ireland marked" width="567" height="960"{LAZY}><div>{self.postcode()}<ul class="areas">{areas}</ul><h3>{e(c["need"][0])}</h3><ul class="ticks">{need}</ul></div></div></section>
+<section class="block"><div class="wrap split"><div><h2>{e(c["order"])}</h2><p class="under">{e(c["order_text"])}</p></div><ol class="steps">{steps}</ol></div></section>
+<section class="tint block"><div class="wrap split"><div><h2 id="weigh-h">{e(c["weights"])}</h2><p class="under">{e(c["weights_text"])}</p></div><table class="spec weigh" aria-labelledby="weigh-h"><tbody>{weights}</tbody></table></div></section>''', trail=((e(c["title"]), ""),))
 
     def rules(self, path, title, text, search, parts):
         """The privacy and terms pages. Their words are in legal.py."""

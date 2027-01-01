@@ -32,9 +32,9 @@ facts = {
     "machines": [{**{k: m[k] for k in KEEP if m.get(k) is not None}, "pic": picture(m)} for m in data["machines"] if not m.get("sold")],
     "types": {k: {"name": t["name"], "note": t.get("note", "")} for k, t in words["types"].items()},
     "phone": details["phone"], "email": details["email"], "hours": details["hours"], "used": words["types"]["used"]["line"],
-    "deliver": words["delivery_page"]["deliver"][1], "collect": words["delivery_page"]["collect"][1],
 }
 (OUT / "js/chat.js").write_text("const FACTS = " + json.dumps(facts, ensure_ascii=False, separators=(",", ":")) + ";\n" + (HERE / "web/chat.js").read_text())
+(OUT / "js/find.js").write_text("const DATA = " + json.dumps(site.search_data(picture), ensure_ascii=False, separators=(",", ":")) + ";\n" + (HERE / "web/find.js").read_text())
 
 pages = site.pages()
 for old in OUT.glob("*.html"):

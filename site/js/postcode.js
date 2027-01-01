@@ -14,3 +14,6 @@ document.querySelectorAll('.post').forEach((form) => {
   });
   box.addEventListener('input', () => { if (box.getAttribute('aria-invalid')) { box.removeAttribute('aria-invalid'); box.removeAttribute('aria-describedby'); } say.replaceChildren(); });
 });
+// Collecting: shows the weight of the machine they pick
+const tow = document.getElementById('tow');
+if (tow) { const weigh = () => { tow.parentNode.querySelector('b').textContent = tow.value; }; tow.addEventListener('change', weigh); weigh(); }

@@ -132,6 +132,11 @@
     ]
    },
    {
+    "kind": "types",
+    "title": "What are you looking for?",
+    "text": "New machines and attachments, from narrow mini excavators to a 2.5 ton forklift."
+   },
+   {
     "kind": "jobs",
     "title": "Which one suits the job?",
     "rows": [
@@ -155,22 +160,21 @@
       "machine": "Titan 504 Tractor",
       "text": "50hp, and you can add a flail or a topper."
      }
-    ]
-   },
-   {
-    "kind": "types",
-    "title": "What are you looking for?",
-    "text": "New machines and attachments, from narrow mini excavators to a 2.5 ton forklift."
+    ],
+    "text": "Start with the work, and we’ll show you the machine for it."
    },
    {
     "kind": "machines",
     "title": "A few from the range",
     "picks": [
+     "rippa-r13-pro",
      "rippa-r10-kubota",
-     "huawai-he-10b",
+     "rippa-r06-eco",
+     "huawai-he-18b",
      "dozer-r480",
      "titan-504"
-    ]
+    ],
+    "text": "Every price is shown plus VAT and including VAT."
    },
    {
     "kind": "photo",
@@ -186,39 +190,34 @@
     }
    },
    {
-    "kind": "questions",
-    "title": "Questions people ask",
+    "kind": "getting",
+    "title": "Two ways to get your machine",
     "rows": [
      {
-      "title": "Do your prices include VAT?",
-      "text": "Every price is shown both ways: plus VAT, then including VAT."
+      "title": "Collect it straight from us",
+      "text": "See it at our yard, then take it home with you. By appointment, Monday to Friday.",
+      "button": "How collecting works",
+      "to": "delivery.html"
      },
      {
-      "title": "Can I see a machine before I buy?",
-      "text": "Yes. [Ask us] to arrange a viewing."
-     },
-     {
-      "title": "Is finance available?",
-      "text": "Yes, on the [finance]. [Ask us] about the others."
-     },
-     {
-      "title": "Is there a warranty?",
-      "text": "12 months on the [warranty]. [Ask us] about the others."
-     },
-     {
-      "title": "What comes with each machine?",
-      "text": "It varies, so each machine’s page lists what’s included, such as buckets, a quick hitch or a breaker."
-     },
-     {
-      "title": "Are the machines already in the UK?",
-      "text": "Our regular stock is kept here in the UK. [Ask us] to check a particular machine."
-     },
-     {
-      "title": "Do you sell used excavators?",
-      "text": "Yes, larger machines up to 40 tons. Stock changes, so [ask us] what’s in."
+      "title": "Have it delivered across the UK",
+      "text": "Send us your postcode and we’ll price delivery along with your machine.",
+      "button": "Check delivery",
+      "to": "delivery.html#delivery"
      }
     ],
-    "text": "VAT, viewings, finance and warranty."
+    "text": "Pick it up yourself, or have it brought to you."
+   },
+   {
+    "kind": "questions",
+    "title": "Questions people ask",
+    "text": "VAT, viewings, finance and warranty.",
+    "picks": [
+     "Do your prices include VAT?",
+     "Can I see a machine before I buy?",
+     "Is finance available?",
+     "Is there a warranty?"
+    ]
    }
   ],
   "machines_page": {
@@ -321,17 +320,16 @@
    "find": "When we’re open"
   },
   "delivery_page": {
-   "title": "Delivery",
-   "text": "Have it delivered, or collect it yourself.",
-   "search": "How delivery and collection work, what we need to give you a price, and how to order your machine.",
-   "ways": "Getting your machine",
+   "title": "Collection and delivery",
+   "text": "Collect it straight from our yard, or have it delivered across the UK.",
+   "search": "How collection and UK-wide delivery work, what we need to give you a price, and how to order your machine.",
    "deliver": [
-    "Delivered to you",
-    "Send us your postcode and we’ll price delivery along with your machine, so you know the full cost before you decide."
+    "We deliver across the UK",
+    "England, Scotland, Wales and Northern Ireland. Send us your postcode and we’ll price delivery along with your machine, so you know the full cost before you decide."
    ],
    "collect": [
-    "Collect it yourself",
-    "Arrange a time with us first. Check the machine’s weight below, so you bring a trailer that can carry it.",
+    "Collect it straight from us",
+    "Pick your machine up from our yard. Look it over with us first, then load it up and take it home with you.",
     "Arrange a collection"
    ],
    "need": [
@@ -369,7 +367,153 @@
     ]
    ],
    "weights": "Machine weights",
-   "weights_text": "Allow extra for fuel and any attachments."
+   "weights_text": "Allow extra for fuel and any attachments.",
+   "areas": [
+    "England, Scotland and Wales",
+    "Northern Ireland and the islands: we’ll check the cost of the sea crossing for you"
+   ]
+  },
+  "uk": "Delivery across the UK",
+  "search_box": {
+   "title": "Most popular searches",
+   "tags": [
+    "Mini excavators",
+    "Kubota",
+    "R10",
+    "Garden gate",
+    "Under £5,000",
+    "Skid steer",
+    "Forklift",
+    "Delivery"
+   ],
+   "pages": [
+    {
+     "name": "Delivery or collection",
+     "to": "delivery.html",
+     "text": "How your machine gets to you, and the weight of each one",
+     "words": "deliver delivery collect postcode trailer weight price uk"
+    },
+    {
+     "name": "Get a quote",
+     "to": "enquire.html",
+     "text": "Tell us the machine and where you are",
+     "words": "quote price finance attachments"
+    },
+    {
+     "name": "Arrange a viewing",
+     "to": "viewing.html",
+     "text": "Pick a day and a machine to look at",
+     "words": "viewing see yard appointment"
+    },
+    {
+     "name": "Compare machines",
+     "to": "compare.html",
+     "text": "Sizes, weights and prices side by side",
+     "words": "compare comparison width weight price size"
+    },
+    {
+     "name": "Questions",
+     "to": "questions.html",
+     "text": "Licences, towing, sizes, VAT and warranty",
+     "words": "question faq vat finance warranty used help licence license ticket cpcs npors tow towing trailer gate deep depth micro digger"
+    },
+    {
+     "name": "Ask us to call you",
+     "to": "callback.html",
+     "text": "Leave your number and a good time",
+     "words": "callback call back"
+    },
+    {
+     "name": "Contact",
+     "to": "contact.html",
+     "text": "Phone, WhatsApp and email",
+     "words": "contact call whatsapp hours open"
+    },
+    {
+     "name": "About",
+     "to": "about.html",
+     "text": "Who we are and how we check machines",
+     "words": "about company sebmm"
+    }
+   ]
+  },
+  "questions_page": {
+   "title": "Questions people ask",
+   "text": "Licences, towing, sizes, prices and warranty.",
+   "search": {
+    "title": "Mini Digger Questions: Licences, Towing, Sizes and Prices",
+    "text": "Plain answers on mini digger licences, towing, gate widths, digging depth, VAT, finance and warranty."
+   },
+   "groups": [
+    {
+     "title": "Choosing a machine",
+     "rows": [
+      {
+       "title": "Is a mini digger the same as a mini excavator?",
+       "text": "Yes. They’re two names for the same machine. Smaller ones are sometimes called micro diggers."
+      },
+      {
+       "title": "Will a mini digger fit through my gate?",
+       "text": "The [Rippa R06 Eco](rippa-r06-eco.html) is 747 mm wide and the [Huawai HE-10B](huawai-he-10b.html) is 750 mm. Measure the narrowest point and leave some room each side."
+      },
+      {
+       "title": "How deep can a mini digger dig?",
+       "text": "Ours dig from 1.2 m down to 2 m. Each machine’s page gives its depth and reach."
+      },
+      {
+       "title": "What comes with each machine?",
+       "text": "It varies, so each machine’s page lists what’s included, such as buckets, a quick hitch or a breaker."
+      },
+      {
+       "title": "Do you sell used excavators?",
+       "text": "Yes, larger machines up to 40 tons. Stock changes, so [ask us] what’s in."
+      }
+     ]
+    },
+    {
+     "title": "Driving and towing",
+     "rows": [
+      {
+       "title": "Do I need a licence to drive one?",
+       "text": "At work, you need to be trained and competent on that type of machine. Many sites also ask for a card, such as CPCS or NPORS, so check before you start. [Read HSE’s advice on excavators](https://www.hse.gov.uk/construction/safetytopics/excavators-overview.htm)."
+      },
+      {
+       "title": "Can I tow one with my car licence?",
+       "text": "If you got your licence from 1 January 1997, you can tow a trailer of up to 3,500 kg, counting the trailer and its load. Your car’s own towing limit may be lower. [Check the rules on GOV.UK](https://www.gov.uk/towing-with-car)."
+      }
+     ]
+    },
+    {
+     "title": "Prices and paying",
+     "rows": [
+      {
+       "title": "Do your prices include VAT?",
+       "text": "Every price is shown both ways: plus VAT, then including VAT."
+      },
+      {
+       "title": "Is finance available?",
+       "text": "Yes, on the [finance]. [Ask us] about the others."
+      }
+     ]
+    },
+    {
+     "title": "Seeing it, and after you buy",
+     "rows": [
+      {
+       "title": "Can I see a machine before I buy?",
+       "text": "Yes. [Ask us] to arrange a viewing."
+      },
+      {
+       "title": "Are the machines already in the UK?",
+       "text": "Our regular stock is kept here in the UK. [Ask us] to check a particular machine."
+      },
+      {
+       "title": "Is there a warranty?",
+       "text": "12 months on the [warranty]. [Ask us] about the others."
+      }
+     ]
+    }
+   ]
   }
  },
  "machines": [
@@ -378,6 +522,8 @@
    "section": "diggers",
    "in_stock": true,
    "name": "Huawai HE-10B",
+   "kind": "Mini Excavator",
+   "gist": "Our lowest-priced digger, narrow enough for most garden gates.",
    "price": 2500,
    "description": "The lowest priced. At 750 mm wide it fits through most doorways and garden gates.",
    "photos": [
@@ -458,6 +604,8 @@
    "section": "diggers",
    "in_stock": true,
    "name": "Rippa R06 Eco",
+   "kind": "Mini Excavator",
+   "gist": "Our narrowest digger, for back gardens, patios and pipe repairs.",
    "price": 5250,
    "description": "Our narrowest excavator, for back gardens, patios, drains and pipe repairs where a gate is the only way in. It’s 747 mm wide, runs on rubber tracks and digs down to 1.26 m.\n\nThe boom swings 70° to each side, so it can dig right beside a wall without you having to keep moving the machine. LED work lights help when it gets dark.\n\nThe engine is a water-cooled Kubota that uses about 0.8 to 1.2 litres of diesel an hour.",
    "photos": [
@@ -465,6 +613,14 @@
      "src": "img/d-r06-1.webp",
      "text": "Blue Rippa R06 Eco with its arm out",
      "thumb": "img/r06-side.webp"
+    },
+    {
+     "src": "img/d-r06-10.webp",
+     "text": "R06 Eco with its bucket curled in"
+    },
+    {
+     "src": "img/d-r06-11.webp",
+     "text": "Gauges on the control stand"
     },
     {
      "src": "img/d-r06-2.webp",
@@ -500,6 +656,30 @@
     }
    ],
    "maker_photos": [
+    {
+     "src": "img/rippa-r06-front.webp",
+     "text": "R06 Eco from the front"
+    },
+    {
+     "src": "img/rippa-r06-reach.webp",
+     "text": "R06 Eco with its arm out"
+    },
+    {
+     "src": "img/rippa-r06-above.webp",
+     "text": "R06 Eco from above"
+    },
+    {
+     "src": "img/rippa-r06-side.webp",
+     "text": "R06 Eco from the side"
+    },
+    {
+     "src": "img/rippa-r06-behind.webp",
+     "text": "R06 Eco from behind"
+    },
+    {
+     "src": "img/rippa-r06-seat.webp",
+     "text": "Seat and seat belt"
+    },
     {
      "src": "img/rippa-r06-white.webp",
      "text": "R06 Eco on a white background"
@@ -618,6 +798,8 @@
    "section": "diggers",
    "in_stock": true,
    "name": "Rippa R10 Eco",
+   "kind": "Mini Excavator",
+   "gist": "A 1 ton all-rounder for footings, fence posts and drainage.",
    "price": 5500,
    "description": "A 1 ton digger for footings, fence posts, drainage and garden work. It digs down to 1.83 m, over half a metre deeper than our R06 Eco.\n\nThe tracks and blade extend from 900 to 1,200 mm, so you can go in narrow, then widen them to keep steady while you dig. The hydraulic finger grips rocks, timber and rubble against the bucket, and the quick hitch makes changing buckets faster.\n\nIt comes with three buckets and a breaker. 2025 model with armrest controls and a 12 month warranty.",
    "photos": [
@@ -625,6 +807,10 @@
      "src": "img/d-r10eco-1.webp",
      "text": "Blue Rippa R10 Eco with its buckets and breaker",
      "thumb": "img/r10eco.webp"
+    },
+    {
+     "src": "img/d-r10-hitch.webp",
+     "text": "Quick hitch"
     },
     {
      "src": "img/d-r10eco-2.webp",
@@ -664,6 +850,10 @@
     }
    ],
    "maker_photos": [
+    {
+     "src": "img/rippa-r10-eco-white.webp",
+     "text": "R10 Eco on a white background"
+    },
     {
      "src": "img/rippa-r10-finger.webp",
      "text": "Hydraulic finger on the arm"
@@ -759,6 +949,8 @@
    "section": "diggers",
    "in_stock": true,
    "name": "Huawai HE-18B",
+   "kind": "Mini Excavator",
+   "gist": "The heaviest and deepest digger we sell.",
    "price": 7500,
    "description": "The heaviest. It digs to 2 m and reaches 3.3 m, with a swing boom and retractable tracks.",
    "photos": [
@@ -861,6 +1053,8 @@
    "section": "diggers",
    "in_stock": true,
    "name": "Rippa R10 Kubota",
+   "kind": "Mini Excavator",
+   "gist": "Our 1 ton all-rounder, with a Kubota engine.",
    "price": 7750,
    "description": "Our R10 with a Kubota engine, for footings, fence posts, drainage and garden work. It digs down to 1.83 m.\n\nThe Kubota is water-cooled, with glow plugs to help it start on cold mornings. You also get roof lights, a front cage and a 50 kg rear weight for balance.\n\nThe tracks extend from 900 to 1,200 mm, so you can go in narrow, then widen them to keep steady while you dig. The hydraulic finger grips rocks, timber and rubble against the bucket.\n\nIt comes with three buckets, a quick hitch and a breaker. 2026 model with a 12 month warranty.",
    "photos": [
@@ -868,6 +1062,10 @@
      "src": "img/d-r10k-2.webp",
      "text": "Seat with armrest controls",
      "thumb": "img/r10-3d.webp"
+    },
+    {
+     "src": "img/d-r10-hitch.webp",
+     "text": "Quick hitch"
     },
     {
      "src": "img/d-r10k-3.webp",
@@ -891,6 +1089,26 @@
     }
    ],
    "maker_photos": [
+    {
+     "src": "img/rippa-r10-front.webp",
+     "text": "R10 from the front"
+    },
+    {
+     "src": "img/rippa-r10-side.webp",
+     "text": "R10 from the side"
+    },
+    {
+     "src": "img/rippa-r10-angle.webp",
+     "text": "R10 from behind, at an angle"
+    },
+    {
+     "src": "img/rippa-r10-behind.webp",
+     "text": "R10 from behind"
+    },
+    {
+     "src": "img/rippa-r10-seat.webp",
+     "text": "Seat, armrests and levers"
+    },
     {
      "src": "img/rippa-r10-white.webp",
      "text": "R10 with lights, mesh guard and pull handles on a white background"
@@ -1026,6 +1244,8 @@
    "section": "diggers",
    "in_stock": true,
    "name": "Rippa R13 Pro",
+   "kind": "Mini Excavator",
+   "gist": "Our deepest-digging Rippa, for driveways, drainage and light groundworks.",
    "price": 9850,
    "description": "Our biggest and deepest-digging Rippa, for driveways, drainage and light groundworks. It digs down to 1.97 m and reaches 3.5 m, so you move the machine less often.\n\nThe three-cylinder Kubota engine gives 10.2 kW, our most powerful Rippa. Two speeds let you work slowly, then cross the site faster.\n\nThe steel tracks stand up to rough ground, and their rubber pads are kinder to paving. Put boards down first on grass or soft ground. The track motors are hidden, which helps protect them from knocks.",
    "photos": [
@@ -1033,6 +1253,26 @@
      "src": "img/d-r13-1.webp",
      "text": "Blue Rippa R13 Pro in front of the yard sign",
      "thumb": "img/r13.webp"
+    },
+    {
+     "src": "img/d-r13-8.webp",
+     "text": "R13 Pro from the side"
+    },
+    {
+     "src": "img/d-r13-9.webp",
+     "text": "Seat and joystick controls"
+    },
+    {
+     "src": "img/d-r13-10.webp",
+     "text": "R13 Pro with a breaker fitted"
+    },
+    {
+     "src": "img/d-r13-11.webp",
+     "text": "Swing boom joint"
+    },
+    {
+     "src": "img/d-r13-12.webp",
+     "text": "View from the seat"
     },
     {
      "src": "img/d-r13-2.webp",
@@ -1060,6 +1300,22 @@
     }
    ],
    "maker_photos": [
+    {
+     "src": "img/rippa-r13-front.webp",
+     "text": "R13 Pro from the front, shown on rubber tracks"
+    },
+    {
+     "src": "img/rippa-r13-side.webp",
+     "text": "R13 Pro from the side, shown on rubber tracks"
+    },
+    {
+     "src": "img/rippa-r13-behind.webp",
+     "text": "R13 Pro from behind, shown on rubber tracks"
+    },
+    {
+     "src": "img/rippa-r13-roof.webp",
+     "text": "R13 Pro roof and rear, shown on rubber tracks"
+    },
     {
      "src": "img/rippa-r13-joystick.webp",
      "text": "Joystick and controls"
@@ -1172,12 +1428,18 @@
    "section": "loaders",
    "in_stock": true,
    "name": "Huawai Dozer R480",
+   "kind": "Skid Steer Loader",
+   "gist": "Carries 450 kg of soil or rubble at a time.",
    "price": 3500,
    "description": "The bigger of the two. It has a twin-cylinder engine, electric start and a triple-stage hydraulic pump, and four attachments are available for it. Late 2024 model.",
    "photos": [
     {
      "src": "img/r480.webp",
      "text": "Black Dozer R480 with its bucket on the ground"
+    },
+    {
+     "src": "img/r480-front.webp",
+     "text": "Black Dozer R480 from the front"
     },
     {
      "src": "img/r480-kit.webp",
@@ -1252,6 +1514,8 @@
    "section": "loaders",
    "in_stock": true,
    "name": "Huawai Dozer R420",
+   "kind": "Skid Steer Loader",
+   "gist": "Lighter and simpler, carrying 250 kg at a time.",
    "price": 3250,
    "description": "Lighter and simpler, with a single-cylinder engine. It is 1.36 m high and just under 2 m long, with 150 mm of ground clearance.",
    "photos": [
@@ -1308,11 +1572,28 @@
    "section": "tractors",
    "in_stock": true,
    "name": "Titan 504 Tractor",
+   "gist": "50hp and four-wheel drive, for fields and paddocks.",
    "description": "The price is for the tractor on its own. It comes fully assembled, not in a crate, and we can arrange delivery.",
    "photos": [
     {
      "src": "img/tractor.webp",
      "text": "Green and blue Titan 504 Tractors side by side in the yard"
+    },
+    {
+     "src": "img/tractor-agri.webp",
+     "text": "Blue Titan 504 with agri tyres"
+    },
+    {
+     "src": "img/tractor-turf.webp",
+     "text": "Green Titan 504 with turf tyres"
+    },
+    {
+     "src": "img/tractor-mowing.webp",
+     "text": "Titan 504 cutting grass"
+    },
+    {
+     "src": "img/tractor-behind.webp",
+     "text": "Turf tyre model from behind"
     },
     {
      "src": "img/tractor-blue.webp",
@@ -1393,6 +1674,8 @@
    "section": "buckets",
    "in_stock": true,
    "name": "Hardox Rock Bucket",
+   "kind": "Excavator Bucket",
+   "gist": "Tough Hardox steel, for 13 to 45 ton machines.",
    "description": "Choose by the weight of your machine, then check the pin size matches.",
    "photos": [
     {
@@ -1459,6 +1742,7 @@
    "section": "other",
    "in_stock": true,
    "name": "Titan 2.5 Ton Forklift",
+   "gist": "A diesel lift truck for loads of up to 2.5 tons.",
    "price": 7500,
    "description": "A 2.5 ton lift truck with an overhead guard, front lights and a load guard behind the forks. It runs on a four-cylinder Xinchai diesel engine. Ask us for the lift height and weight.",
    "photos": [
@@ -1508,6 +1792,7 @@
    "section": "other",
    "in_stock": true,
    "name": "Titan Tracked Dumper",
+   "gist": "Loads itself, then lifts and tips. Only 700 mm wide.",
    "price": 3000,
    "description": "A stand-on barrow that loads itself with a hydraulic scoop, then lifts and tips. New 2025 model.",
    "photos": [
@@ -1515,6 +1800,30 @@
      "src": "img/dumper.webp",
      "text": "Yellow Titan Tracked Dumper with a black front scoop",
      "thumb": "img/barrow.webp"
+    },
+    {
+     "src": "img/dumper-scoop.webp",
+     "text": "Scoop lifting over the skip"
+    },
+    {
+     "src": "img/dumper-raised.webp",
+     "text": "Skip raised on its lift"
+    },
+    {
+     "src": "img/dumper-tipping.webp",
+     "text": "Skip tipping out"
+    },
+    {
+     "src": "img/dumper-engine.webp",
+     "text": "Petrol engine and standing plate"
+    },
+    {
+     "src": "img/dumper-side.webp",
+     "text": "Side view with the scoop out"
+    },
+    {
+     "src": "img/dumper-above.webp",
+     "text": "Skip and scoop from above"
     },
     {
      "src": "img/dumper-lift.webp",
@@ -1569,6 +1878,7 @@
    "section": "other",
    "in_stock": true,
    "name": "15 kW Silent Generator",
+   "gist": "Diesel power in a quiet, closed cabinet.",
    "price": 2750,
    "description": "A diesel generator in a closed, sound-lined cabinet, made by Leiteng. It starts with a key and has two 220 V sockets, an emergency stop and a connection for an automatic changeover switch.",
    "photos": [
@@ -1576,6 +1886,30 @@
      "src": "img/generator-wide.webp",
      "text": "Orange 15 kilowatt generator on a wooden pallet",
      "thumb": "img/generator.webp"
+    },
+    {
+     "src": "img/generator-panel.webp",
+     "text": "Control panel and starter key"
+    },
+    {
+     "src": "img/generator-socket.webp",
+     "text": "UK socket"
+    },
+    {
+     "src": "img/generator-open.webp",
+     "text": "Doors open, showing the engine and soundproofing"
+    },
+    {
+     "src": "img/generator-stop.webp",
+     "text": "Emergency stop side"
+    },
+    {
+     "src": "img/generator-side.webp",
+     "text": "Generator from the other side"
+    },
+    {
+     "src": "img/generator-engine.webp",
+     "text": "Engine close-up"
     }
    ],
    "specs": [
