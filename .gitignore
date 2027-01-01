@@ -1,15 +1,5 @@
-# Private files. An old database here holds a login, so never upload it.
-/set-aside/
-*.sqlite*
+# Private files
 .env*
-# Old designs, comparison copies and recordings, kept on this Mac only
-/earlier-design/
-/site-before/
-/review-source/
-/mockup/
-/logo-3d/
-/video/
-/screenshots/
 __pycache__/
 .DS_Store
 .claude/settings.local.json

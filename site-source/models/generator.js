@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { turntable } from './turn.js';
 import { real } from './real.js';
+import { outdoors } from './sky.js';
 
 export const SECONDS = 18;
 
@@ -10,8 +11,10 @@ export function createGenerator(canvas) {
 const { scene, sun, render, mat, S, G, V, add, poly, ext, plan, box, cyl, tube, hash, floor, patch, rad, ease, at, exhaust } = createStage(canvas);
 const YARD = canvas.dataset.scene === 'yard'; // YARD: running on the home page
 sun.position.set(-1.5, 7, 6.5); sun.shadow.normalBias = 0.008;
-const OR = mat('#f39200', 0.34, { clearcoat: 0.5, clearcoatRoughness: 0.22 }), K = mat('#15181c', 0.42, { clearcoat: 0.35, clearcoatRoughness: 0.3, clean: true }), DARK = mat('#0c0d0f', 0.9, { clean: true }), PANEL = mat('#111316', 0.35, { clean: true, clearcoat: 0.5 }), CHROME = mat('#c9cfd4', 0.24, { metalness: 0.85 }), ZINC = mat('#b4b9bd', 0.38, { metalness: 0.7 }), LATCH = mat('#aab0b5', 0.36, { metalness: 0.6 }),
+const OR = mat('#f39200', 0.42, { clearcoat: 0.25, clearcoatRoughness: 0.22 }), K = mat('#15181c', 0.42, { clearcoat: 0.35, clearcoatRoughness: 0.3, clean: true }), DARK = mat('#0c0d0f', 0.9, { clean: true }), PANEL = mat('#111316', 0.35, { clean: true, clearcoat: 0.5 }), CHROME = mat('#c9cfd4', 0.24, { metalness: 0.85 }), ZINC = mat('#b4b9bd', 0.38, { metalness: 0.7 }), LATCH = mat('#aab0b5', 0.36, { metalness: 0.6 }),
   WOOD = mat('#c39a63', 0.85), WOOD2 = mat('#ad8450', 0.88), WHITE = mat('#eef0f1', 0.4, { clean: true }), RED = mat('#d3222a', 0.35, { clean: true }), RUBBER = mat('#1b1d20', 0.8, { clean: true }), GLASS = mat('#9fb0bd', 0.05, { transparent: true, opacity: 0.13, clean: true, clearcoat: 1 });
+const LID = mat('#c96f00', 0.7); // faces straight up, so it would wash out in the daylight
+const shoot = outdoors({ render, scene, size: 2, mid: [-0.3, 0.8, 0], bright: 1.3 });
 const root = new THREE.Group(); scene.add(root);
 const print = (w, h, draw, p, x, y, z, o = {}) => { const c = Object.assign(document.createElement('canvas'), { width: 1024, height: Math.round(1024 * h / w) }), q = c.getContext('2d'); draw(q, c.width, c.height); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
   const m = add(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2, ...o }), p, x, y, z); m.castShadow = false; return m; };
@@ -34,9 +37,9 @@ const slice = (y0, y1, notch) => plan(poly([...back, ...sideL, ...(notch ? [[not
 const Yf = (f) => Y0 + H * f, WIN = [0.6, 0.87], SOC = [0.425, 0.565];
 slice(Y0, Yf(SOC[0])); slice(Yf(SOC[0]), Yf(SOC[1]), [-hw + 0.045, 0.1, 0.085]); slice(Yf(SOC[1]), Yf(WIN[0])); slice(Yf(WIN[0]), Yf(WIN[1]), [-0.27, 0.235, 0.05]); slice(Yf(WIN[1]), TOP);
 // roof: a thin lip, pressed trays, seams and the black plugs over the lifting points
-plan(poly([...back, ...sideL, ...sideR, ...end].map((p) => p.length === 4 ? [p[0], -p[1], p[2], -p[3]] : [p[0], -p[1]])), 0.012, OR, root, TOP + 0.005, 0.005);
+plan(poly([...back, ...sideL, ...sideR, ...end].map((p) => p.length === 4 ? [p[0], -p[1], p[2], -p[3]] : [p[0], -p[1]])), 0.012, LID, root, TOP + 0.005, 0.005);
 for (const [x0, x1, z0, z1] of [[-0.29, 0.29, -0.5, -0.1], [-0.29, 0.29, 0.0, 0.34]]) for (const [x, z, w, d] of [[(x0 + x1) / 2, z0, x1 - x0, 0.005], [(x0 + x1) / 2, z1, x1 - x0, 0.005], [x0, (z0 + z1) / 2, 0.005, z1 - z0], [x1, (z0 + z1) / 2, 0.005, z1 - z0]]) box(w, 0.003, d, DARK, root, x, TOP + 0.0105, z, 0);
-box(0.56, 0.008, 0.38, OR, root, 0, TOP + 0.013, -0.3, 0.003); box(0.56, 0.008, 0.32, OR, root, 0, TOP + 0.013, 0.17, 0.003);
+box(0.56, 0.008, 0.38, LID, root, 0, TOP + 0.013, -0.3, 0.003); box(0.56, 0.008, 0.32, LID, root, 0, TOP + 0.013, 0.17, 0.003);
 for (const [x, z] of [[-0.335, -0.55], [0.335, -0.55], [-0.335, 0.0], [0.335, 0.0], [-0.33, 0.44], [0.33, 0.44], [-0.27, 0.56], [0.27, 0.56], [0, 0.56], [0, -0.56]]) { cyl(0.025, 0.006, RUBBER, root, x, TOP + 0.013, z, 28).rotation.x = 0; cyl(0.019, 0.01, RUBBER, root, x, TOP + 0.014, z, 28).rotation.x = 0; }
 
 // ---- Square vents, cut through the sheet
@@ -119,7 +122,7 @@ floor(-0.004, 0.24); patch(root, 0, -0.002, 0, 1.25, 1.6, 0.5, 0.5);
 const moving = { channels: ['door', 'on'], pose: ({ door: u = 0, on: k = 0 }) => { door.rotation.y = -1.95 * u; key.rotation.z = -1.05 * Math.min(1, k * 2); const live = k > 0.6; awake.visible = live; sleeping.visible = !live; lit[0].emissiveIntensity = live ? 1.6 : 0; },
   work: [['Opening the control panel', { door: 1 }, 2, -52], ['Turning the key', { on: 1 }, 1.8, -62], ['Display and running light on', {}, 2, -62], ['Switching off', { on: 0 }, 1.2, -62], ['Closing the panel', { door: 0 }, 1.8, -52]] };
 if (YARD) return working();
-return turntable({ scene, render, ground: root, keep: [...root.children], under: null, face: 72, moving });
+return turntable({ scene, render, ground: root, keep: [...root.children], under: null, face: 72, moving, bright: 1.3 });
 
 // ---- At work: the panel opens, the key turns, and it powers a site light
 function working() {
@@ -142,7 +145,7 @@ function working() {
   const smoke = exhaust(scene, SECONDS, '#7b7f84');
   const draw = (t) => { t = ((t % 1) + 1) % 1; const u = ease(t, 0.04, 0.17) - ease(t, 0.86, 0.98), k = ease(t, 0.22, 0.31) - ease(t, 0.77, 0.83), run = ease(t, 0.27, 0.36) - ease(t, 0.78, 0.84), sec = t * SECONDS;
     moving.pose({ door: u, on: k }); root.position.y = 0.0006 * run * Math.sin(sec * 70); root.position.x = 0.28 + 0.0005 * run * Math.sin(sec * 57);
-    FACE.emissiveIntensity = 2.4 * run; glows.forEach((o) => { o.material.opacity = 0.9 * run; }); beam.intensity = 1.1 * run; scene.updateMatrixWorld(true); smoke(t, at(root, 0.2, TOP + 0.02, -0.5), 0.34 * run + 0.3 * (ease(t, 0.27, 0.31) - ease(t, 0.34, 0.42)), [0.04, 0.34, -0.05]); render(cam); };
+    FACE.emissiveIntensity = 2.4 * run; glows.forEach((o) => { o.material.opacity = 0.9 * run; }); beam.intensity = 1.1 * run; scene.updateMatrixWorld(true); smoke(t, at(root, 0.2, TOP + 0.02, -0.5), 0.34 * run + 0.3 * (ease(t, 0.27, 0.31) - ease(t, 0.34, 0.42)), [0.04, 0.34, -0.05]); shoot(cam); };
   real({ scene, frame: root, under: null });
   return { draw };
 }

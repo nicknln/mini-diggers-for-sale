@@ -2,13 +2,15 @@
 import * as THREE from 'three';
 import { turntable } from './turn.js';
 import { createStage } from './machine-kit.js';
+import { details, words, plate } from './labels.js';
 
 // Seconds for one load
 
 export function createR420(canvas) {
 const { scene, sun, render, mat, S, G, DIRT, LAMP, V, add, poly, ext, box, cyl, tube, hash, fbm, crumbs, put, ram, aim, at, rad, floor, patch } = createStage(canvas);
+const { onSide, print, hose } = details({ mat, add, tube });
 Object.assign(sun.shadow.camera, { left: -2.6, right: 3, top: 2.6, bottom: -2.6 }); sun.shadow.normalBias = 0.006; sun.shadow.camera.updateProjectionMatrix();
-const P = mat('#f7c600', 0.36, { clearcoat: 0.5, clearcoatRoughness: 0.18 }), BL = mat('#1f2328', 0.38, { clearcoat: 0.5, clearcoatRoughness: 0.25 }), DARKPANEL = mat('#33383e', 0.5), K = mat('#1c2024', 0.6), PANEL = mat('#6d757d', 0.4, { metalness: 0.55 }), HOSE = mat('#17191c', 0.75),
+const P = mat('#f7c600', 0.36, { clearcoat: 0.5, clearcoatRoughness: 0.18 }), BL = mat('#121518', 0.38, { clearcoat: 0.5, clearcoatRoughness: 0.25 }), DARKPANEL = mat('#33383e', 0.5), K = mat('#1c2024', 0.6), PANEL = mat('#6d757d', 0.4, { metalness: 0.55 }), HOSE = mat('#17191c', 0.75),
   RED = mat('#cf2027', 0.35), LED = mat('#d8f07a', 0.25), STICKER = mat('#f6c200', 0.5), RUB = mat('#202225', 0.95);
 
 const ground = new THREE.Group(); scene.add(ground); ground.rotation.y = rad(-30);
@@ -38,7 +40,7 @@ const LUGS = 34; for (const s of [-1, 1]) {
 box(0.9, 0.12, 0.72, K, root, -0.02, 0.24);
 
 // ---- Body
-const SILV = mat('#c4cace', 0.35, { metalness: 0.6 });
+const AZ = 0.375, SILV = mat('#c4cace', 0.35, { metalness: 0.6 });
 const HW = 0.3, NOSE = [[0.6, 0.17], [0.62, 0.46], [0.5, 0.58], [0.0, 0.92], [-0.1, 1.08], [-0.34, 1.1], [-0.62, 1.08], [-0.66, 0.62], [-0.6, 0.17]];
 ext(poly(NOSE), HW * 2, P, root, 0, 0.012);
 // A part lying on a sloped face: u runs up the slope, z across
@@ -53,16 +55,21 @@ for (const s of [-1, 1]) { box(0.075, 0.022, 0.045, LED, brow, 0, 0.008, s * 0.2
   for (let i = 0; i < 4; i++) for (const k of [-1, 1]) { const o = add(slot(0.055, 0.011), DARK, brow, k * 0.02, 0.0015, s * (0.055 + i * 0.03)); o.rotation.y = k * s * 0.6; o.castShadow = false; } }
 for (const s of [-1, 1]) { const loop = add(new THREE.TorusGeometry(0.036, 0.009, 10, 28), K, root, 0.672, 0.4, s * 0.19); loop.rotation.y = Math.PI / 2; loop.scale.y = 1.35; box(0.02, 0.05, 0.03, G, root, 0.66, 0.35, s * 0.19, 0.004); }
 // Side plates
+// the bull in a ring, looking forwards
+const bull = (side) => (x, w) => { const k = w / 100; x.save(); x.scale(k, k); if (side < 0) { x.translate(100, 0); x.scale(-1, 1); } x.strokeStyle = x.fillStyle = '#14171a'; x.lineWidth = 6; x.beginPath(); x.arc(50, 50, 45, 0, 7); x.stroke();
+  x.beginPath(); x.moveTo(12, 66); x.quadraticCurveTo(20, 40, 36, 33); x.quadraticCurveTo(28, 28, 30, 16); x.quadraticCurveTo(38, 27, 50, 28); x.quadraticCurveTo(62, 28, 70, 17); x.quadraticCurveTo(72, 29, 63, 35); x.quadraticCurveTo(72, 44, 78, 58); x.lineTo(84, 66); x.quadraticCurveTo(82, 74, 74, 74); x.quadraticCurveTo(64, 68, 56, 66); x.quadraticCurveTo(50, 80, 40, 90); x.quadraticCurveTo(20, 84, 12, 66); x.fill(); x.fillStyle = '#f7c600'; x.beginPath(); x.moveTo(56, 42); x.lineTo(65, 46); x.lineTo(57, 47); x.fill(); x.restore(); };
 const hoop = (r, a0, a1, p, x, y, z) => { const o = add(new THREE.TorusGeometry(r, 0.006, 6, 30, a1 - a0), DARK, p, x, y, z); o.rotation.z = a0; o.castShadow = false; return o; };
 for (const s of [-1, 1]) {
   ext(poly([[0.56, 0.2], [0.6, 0.44], [0.5, 0.56], [0.2, 0.76], [0.02, 0.92], [-0.06, 1.06], [-0.2, 1.17], [-0.34, 1.2], [-0.62, 1.18], [-0.72, 1.13, -0.71, 1.02], [-0.7, 0.93], [-0.62, 0.86, -0.64, 0.78], [-0.66, 0.7, -0.76, 0.64], [-0.8, 0.52, -0.72, 0.42], [-0.66, 0.38], [-0.6, 0.2]]), 0.02, P, root, s * (HW + 0.012), 0.005);
-  const z = s * (HW + 0.0235);
+  ext(poly([[-0.74, 0.6], [-0.4, 0.6], [-0.03, 0.53], [0.0, 0.74], [-0.02, 0.95, -0.14, 1.1], [-0.22, 1.2], [-0.34, 1.215], [-0.62, 1.18], [-0.72, 1.13, -0.71, 1.02], [-0.7, 0.93], [-0.62, 0.86, -0.64, 0.78], [-0.66, 0.7, -0.74, 0.66]]), 0.014, P, root, s * (AZ + 0.06), 0.004);
+  box(0.3, 0.02, AZ + 0.06 - HW, P, root, -0.45, 1.185, s * (HW + AZ + 0.06) / 2, 0.004);
+  const z = s * (AZ + 0.0675);
   ext(poly([[0.4, 0.46], [0.4, 0.53], [0.17, 0.68], [0.1, 0.66], [0.08, 0.5], [0.12, 0.45], [0.36, 0.43]]), 0.012, BL, root, s * (HW + 0.02), 0.003); for (let i = 0; i < 5; i++) { const x = 0.14 + i * 0.05, h = 0.13 - i * 0.022; box(0.022, h, 0.004, DARK, root, x, 0.47 + h / 2, s * (HW + 0.0275), 0.001); }
   { const o = box(0.36, 0.035, 0.02, RED, root, 0.26, 0.665, s * (HW + 0.03), 0.005); o.rotation.z = -0.58; }
-  for (const [x, y, w, h, a] of [[-0.12, 0.6, 0.012, 0.09, 0], [-0.23, 0.63, 0.012, 0.13, 0], [-0.21, 0.53, 0.012, 0.03, 0], [-0.46, 1.1, 0.1, 0.012, -0.25], [-0.47, 1.065, 0.07, 0.012, -0.25], [-0.48, 1.03, 0.09, 0.012, -0.25], [0.49, 0.36, 0.012, 0.09, 0], [0.46, 0.35, 0.012, 0.07, 0], [-0.55, 0.52, 0.09, 0.008, 0.75], [-0.6, 0.5, 0.09, 0.008, 0.75]]) box(w, h, 0.003, DARK, root, x, y, z, 0.0005).rotation.z = a;
+  for (const [x, y, w, h, a] of [[-0.12, 0.6, 0.012, 0.09, 0], [-0.23, 0.63, 0.012, 0.13, 0], [-0.21, 0.53, 0.012, 0.03, 0], [-0.46, 1.1, 0.1, 0.012, -0.25], [-0.47, 1.065, 0.07, 0.012, -0.25], [-0.48, 1.03, 0.09, 0.012, -0.25], [0.49, 0.36, 0.012, 0.09, 0], [0.46, 0.35, 0.012, 0.07, 0], [-0.52, 0.74, 0.09, 0.008, 0.75], [-0.56, 0.71, 0.09, 0.008, 0.75]]) box(w, h, 0.003, DARK, root, x, y, x > 0 ? s * (HW + 0.0235) : z, 0.0005).rotation.z = a;
   hoop(0.075, Math.PI, Math.PI * 1.55, root, -0.34, 0.66, z); cyl(0.03, 0.004, DARK, root, -0.42, 0.72, z, 24); cyl(0.02, 0.006, G, root, -0.42, 0.72, z, 20);
-  hoop(0.075, 0, Math.PI * 2, root, -0.27, 0.96, z).scale.setScalar(1); cyl(0.056, 0.003, BL, root, -0.27, 0.96, z, 32); box(0.1, 0.07, 0.004, SILV, root, -0.6, 0.98, z, 0.001); box(0.085, 0.055, 0.005, BL, root, -0.6, 0.98, z, 0.001);
-  for (const [x, y] of [[0.54, 0.3], [0.3, 0.32], [-0.05, 0.36], [-0.4, 0.4], [-0.56, 0.84], [-0.35, 1.13], [0.05, 0.8]]) cyl(0.008, 0.008, S, root, x, y, s * (HW + 0.024), 6);
+  onSide(print(0.17, 0.17, bull(s), root), -0.25, 1.0, AZ + 0.0682, s); onSide(print(0.19, 0.055, words('DOZER', '#14171a', 0.98), root), -0.25, 0.885, AZ + 0.0682, s); onSide(print(0.1, 0.066, plate, root), -0.58, 1.02, AZ + 0.0682, s);
+  for (const [x, y] of [[0.54, 0.3], [0.3, 0.32], [-0.05, 0.36], [-0.4, 0.4], [0.05, 0.8]]) cyl(0.008, 0.008, S, root, x, y, s * (HW + 0.024), 6);
 }
 for (let i = 0; i < 6; i++) box(0.006, 0.02, 0.36, DARK, root, -0.662 + i * 0.002, 0.62 + i * 0.05, 0, 0.002);
 // Operator's step
@@ -86,16 +93,15 @@ cyl(0.034, 0.03, K, root, -0.12, 1.135, -0.16, 24).rotation.x = 0; cyl(0.014, 0.
 tube([V(-0.46, 1.06, -0.2), V(-0.5, 1.16, -0.21), V(-0.55, 1.22, -0.21)], 0.022, G, root); cyl(0.03, 0.07, G, root, -0.47, 1.09, -0.2, 20).rotation.x = 0;
 for (const s of [-1, 1]) { box(0.07, 0.07, 0.003, STICKER, root, 0.42, 0.42, s * (HW + 0.0025), 0.0005); { const o = box(0.034, 0.034, 0.004, K, root, 0.42, 0.42, s * (HW + 0.003), 0.0005); o.rotation.z = Math.PI / 4; } box(0.1, 0.045, 0.003, PANEL, root, 0.0, 0.42, s * (HW + 0.0025), 0.0005); for (const x of [-0.045, 0.045]) cyl(0.005, 0.006, S, root, x, 0.42, s * (HW + 0.004), 6);
   for (const x of [-0.44, 0.45]) { const o = add(new THREE.TorusGeometry(0.02, 0.006, 8, 18), S, root, x, 0.245, s * (TZ + 0.095)); o.rotation.y = 0.3; } }
-{ const mud = crumbs(60, root); for (let i = 0; i < 60; i++) { const s = i % 2 ? 1 : -1; put(mud, i, -0.5 + 1.05 * hash(i, 71), 0.082 + 0.012 * hash(i, 72), s * (TZ + 0.06 * hash(i, 73)), 0.004 + 0.012 * hash(i, 74) ** 2); } }
 
 // ---- Lift arms. Drawn lowered, relative to the rear pivot
-const AX = -0.44, AY = 1.02, AZ = 0.375, TIP = [1.3, -0.83];
+const AX = -0.44, AY = 1.02, TIP = [1.3, -0.83];
 const arms = new THREE.Group(); arms.position.set(AX, AY, 0); root.add(arms);
 for (const s of [-1, 1]) {
   ext(poly([[-0.06, -0.05], [-0.075, 0.03], [0, 0.085], [0.84, -0.075], [1.12, -0.14, 1.21, -0.38], [1.355, -0.8], [1.345, -0.885], [1.255, -0.875], [1.09, -0.44], [1.03, -0.27, 0.85, -0.235], [0.03, -0.085]]), 0.05, P, arms, s * AZ, 0.008);
   ext(poly([[0.52, -0.16], [0.68, -0.19], [0.64, -0.33], [0.55, -0.32]]), 0.07, P, arms, s * AZ, 0.006);
   for (const [x, y, r] of [[0, 0, 0.05], [0.595, -0.275, 0.032], [TIP[0], TIP[1], 0.036]]) { cyl(r, 0.085, G, arms, x, y, s * AZ); cyl(r * 0.55, 0.095, S, arms, x, y, s * AZ, 20); }
-  box(0.1, 0.055, 0.003, STICKER, arms, 0.86, -0.16, s * (AZ + 0.0265), 0.001).rotation.z = -0.24;
+  onSide(print(0.36, 0.115, words('DOZER', '#14171a', 0.98), arms), 0.64, -0.12, AZ + 0.0262, s).rotation.z = s * -0.187;
   // Hard lines along the top of the arm
   for (const k of [-0.012, 0.012]) tube([V(-0.02, 0.105, s * AZ + k), V(0.1, 0.085, s * AZ + k), V(0.45, 0.018, s * AZ + k), V(0.8, -0.05, s * AZ + k), V(0.86, -0.045, s * (AZ - 0.03) + k), V(0.9, -0.05, s * (AZ - 0.1) + k)], 0.007, S, arms);
 }
@@ -138,7 +144,7 @@ const setLoad = (fill, tiltBy, gone) => {
 // ---- Rams and hoses
 const lift = [ram(0.036), ram(0.036)], tilt = ram(0.042);
 for (const s of [-1, 1]) { ext(poly([[-0.58, 0.58], [-0.42, 0.58], [-0.43, 0.68], [-0.5, 0.7], [-0.57, 0.68]]), 0.05, P, root, s * (AZ - 0.02), 0.005); cyl(0.024, 0.1, S, root, -0.5, 0.635, s * AZ, 20);
-  for (let i = 0; i < 3; i++) tube([V(-0.52, 0.76 + i * 0.05, s * 0.345), V(-0.62 - i * 0.012, 0.77 + i * 0.05, s * 0.36), V(-0.7 - i * 0.012, 0.95, s * (0.37 + i * 0.012)), V(-0.66, 1.17 + i * 0.022, s * (0.37 + i * 0.012)), V(-0.54, 1.22 + i * 0.022, s * (AZ + i * 0.01 - 0.01)), V(-0.44, 1.12, s * AZ)], 0.012, HOSE, root); }
+  for (let i = 0; i < 3; i++) hose([V(-0.52, 0.76 + i * 0.05, s * 0.345), V(-0.62 - i * 0.012, 0.77 + i * 0.05, s * 0.36), V(-0.7 - i * 0.012, 0.95, s * (0.37 + i * 0.012)), V(-0.66, 1.17 + i * 0.022, s * (0.37 + i * 0.012)), V(-0.54, 1.22 + i * 0.022, s * (AZ + i * 0.01 - 0.01)), V(-0.44, 1.12, s * AZ)], 0.0115, root); }
 
 
 setLoad(0, 0, 0); scene.updateMatrixWorld(true);
@@ -151,5 +157,5 @@ const moving = (() => {
     [-1, 1].forEach((s, i) => aim(lift[i], at(root, -0.5, 0.635, s * AZ), at(arms, 0.595, -0.275, s * AZ), 0.5)); aim(tilt, at(arms, HX, HY), at(bucket, TX, TY), 0.46); };
   return { channels: ['lift', 'tip'], pose, work: [['Rolling the bucket back', { tip: -0.55 }, 1.6], ['Lifting the load', { lift: 1, tip: -0.3 }, 2.8], ['Tipping it out', { tip: 1 }, 1.8], ['Levelling the bucket', { tip: 0 }, 1.6], ['Lowering to the ground', { lift: 0 }, 2.6]] };
 })();
-return turntable({ scene, render, ground, keep: [root], moving });
+return turntable({ scene, render, ground, keep: [root], moving, bright: 1.45 });
 }

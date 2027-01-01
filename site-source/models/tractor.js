@@ -3,6 +3,8 @@
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { real } from './real.js';
+import { outdoors } from './sky.js';
+import { details, words } from './labels.js';
 
 // Seconds to cover one length of the field
 export const SECONDS = 9;
@@ -13,6 +15,7 @@ sun.position.set(3.5, 7.5, 5); sun.shadow.normalBias = 0.01;
 const P = mat('#078a20', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.14 }), PD = mat('#078a20', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.14, side: THREE.DoubleSide }), K = mat('#1d2125', 0.5), GLOSS = mat('#121518', 0.22, { clearcoat: 0.7, side: THREE.DoubleSide }),
   RUB = mat('#23262a', 0.92), WHITE = mat('#eef1f2', 0.35, { side: THREE.DoubleSide }), IRON = mat('#3a4046', 0.55, { metalness: 0.35 }), RED = mat('#d0131b', 0.32, { clearcoat: 0.6, clearcoatRoughness: 0.2 }), YEL = mat('#f5a800', 0.38), DARK = mat('#0c0e10', 0.9);
 
+const shoot = worked ? outdoors({ render, scene, size: 2.4, mid: [0, 1, 0], skip: () => ground.children.filter((o) => o !== root && o !== flail) }) : render;
 const ground = new THREE.Group(); scene.add(ground); ground.rotation.y = rad(-31);
 const root = new THREE.Group(); ground.add(root);
 
@@ -95,6 +98,10 @@ for (const s of [-1, 1]) {
 for (let i = 0; i < 7; i++) { const y = 0.885 + i * 0.03, w = 0.15 + 0.0 * i; box(0.02, 0.01, w * 2, IRON, body, 1.512 - Math.max(0, i - 4) * 0.004, y, 0, 0.002); }
 for (let i = 0; i < 6; i++) { const x = 1.25 + i * 0.035, y = 1.338 - (x - 1.25) * 0.5; const o = box(0.014, 0.014, 0.4 - i * 0.045, IRON, body, x, y, 0, 0.003); o.rotation.z = -0.45; }
 { const v = box(0.34, 0.012, 0.34, K, body, 0.98, 1.4075, 0, 0.004); v.rotation.z = -0.2; }
+
+// Model number on the bonnet, and the strip of safety stickers on the left wing
+{ const { onSide, print } = details({ mat, add, tube }); for (const s of [-1, 1]) { const q = onSide(print(0.17, 0.066, words('504', '#1b2024', 0.98), body), 0.22, 1.275, 0.3125, s); q.rotation.x = s * -0.04; }
+  ['#f2f3f3', '#2450b8', '#f2c400', '#d0212a'].forEach((c, i) => { const g = new THREE.Group(), a = rad(21 + i * 5.6); g.position.set(RX + 0.773 * Math.cos(a), RR + 0.773 * Math.sin(a), -0.5); g.rotation.z = a; body.add(g); print(0.085, 0.07, (x, w, h) => { x.fillStyle = '#f2f3f3'; x.fillRect(0, 0, w, h); x.fillStyle = c; x.fillRect(w * 0.06, h * 0.08, w * 0.4, h * 0.84); x.fillStyle = ['#d0212a', '#f2c400', '#2450b8', '#f2c400'][i]; x.fillRect(w * 0.52, h * 0.08, w * 0.42, h * 0.84); x.fillStyle = '#14171a'; x.fillRect(w * 0.14, h * 0.3, w * 0.24, h * 0.1); x.fillRect(w * 0.14, h * 0.52, w * 0.18, h * 0.1); x.beginPath(); x.arc(w * 0.73, h * 0.5, h * 0.2, 0, 7); x.fill(); }, g).rotation.y = Math.PI / 2; }); }
 
 // Bonnet latches and seams, dials, wing bolts, belt, number plate and lifting pins
 for (const s of [-1, 1]) { box(0.05, 0.03, 0.014, K, body, 0.72, 1.12, s * 0.327, 0.004); cyl(0.007, 0.02, S, body, 0.72, 1.12, s * 0.332, 8); for (const [px, py] of [[0.02, 1.17], [0.24, 1.15], [0.46, 1.12]]) cyl(0.009, 0.012, S, body, px, py, s * 0.314, 6);
@@ -249,9 +256,9 @@ function draw(t) {
     dummy.position.set(-2.5 - (0.35 + 0.85 * hash(i, 65)) * age, Math.max(0.03, y), z + (hash(i, 66) - 0.5) * 0.3 * age); dummy.rotation.set(i + sec * 9, i * 2 + sec * 5, i); dummy.scale.setScalar(y > 0.03 ? 0.6 + hash(i, 67) : 0); dummy.updateMatrix(); clips.setMatrixAt(i, dummy.matrix); }
   clips.instanceMatrix.needsUpdate = true; fan.rotation.x = sec * 19;
   scene.updateMatrixWorld(true); smoke(((t % 1) + 1) % 1, at(ground, mouth.x, mouth.y, mouth.z), 0.62 + 0.12 * Math.sin(sec * 1.396), [-0.55, 0.42, 0]); haze(((t % 1) + 1) % 1);
-  render(cam);
+  shoot(cam);
 }
-if (worked) real({ scene, frame: root });
+if (worked) real({ scene, frame: root, clean: true });
 // The bare three-point linkage, seen when no implement is on it: two lower links, lift rods and arms, and the top link
 const hitch = new THREE.Group(); hitch.visible = false; root.add(hitch);
 const GOLD = mat('#c9b071', 0.34, { metalness: 0.75 }), A = [-1.1, 0.5], B = [-1.16, 1.0], LINK = 0.74, ROD = 0.5, TOP = 0.27, sidesOf = [-1, 1].map((s) => {

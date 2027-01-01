@@ -34,5 +34,5 @@ export function digging({ V, at, aim, upper, boom, dip, bucket, foot, BL, D, res
     ['Tipping it out', reach(0.58, 1.6, 96), 2.0],
     ['Turning back', { slew: 0, boom: 0, arm: 0, bucket: 0 }, 2.8],
   ];
-  pose({}); return { channels: ['boom', 'arm', 'bucket', 'slew'], pose, work };
+  pose({}); return { channels: ['boom', 'arm', 'bucket', 'slew'], pose, work, set, linkage: [...links.a, ...links.b, ...links.pin] };
 }

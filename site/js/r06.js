@@ -4,13 +4,17 @@ import { createStage } from './machine-kit.js';
 import { digging } from './dig.js';
 import { working } from './turn.js';
 import { real } from './real.js';
+import { sky } from './sky.js';
+import { details, danger, words, plate, fuel } from './labels.js';
+const still = matchMedia('(prefers-reduced-motion: reduce)'); // one jump instead of a movement, so the shading is redone in full
 
 const VIEW = { x: 0.82, y: 1.24, reach: 2.18 }; // what the camera looks at, and how far the machine sticks out from there
 
 export function createR06(canvas) {
-const { scene, render, mat, K, T, S, G, SEAT, LAMP, V, add, poly, ext, plan, box, cyl, tube, ram, aim, at, rad, floor, patch } = createStage(canvas);
-const B = mat('#006cc0', 0.42, { clearcoat: 0.4, clearcoatRoughness: 0.1, specularIntensity: 0.4 }), IRON = mat('#4a5159', 0.46, { metalness: 0.35 }), SILVER = mat('#b9c0c6', 0.36, { metalness: 0.75 }), WORN = mat('#9aa3aa', 0.42, { metalness: 0.7 }),
+const { renderer, scene, render, mat, K, T, S, G, SEAT, LAMP, V, add, poly, ext, plan, box, cyl, tube, ram, aim, at, rad, floor, patch } = createStage(canvas);
+const B = mat('#0a66c8', 0.42, { clearcoat: 0.4, clearcoatRoughness: 0.1, specularIntensity: 0.4 }), IRON = mat('#4a5159', 0.46, { metalness: 0.35 }), SILVER = mat('#b9c0c6', 0.36, { metalness: 0.75 }), WORN = mat('#9aa3aa', 0.42, { metalness: 0.7 }),
   RED = mat('#d3222a', 0.4, { clean: true }), STICK = mat('#f6c200', 0.45, { clean: true }), PAPER = mat('#eef0f1', 0.5, { clean: true });
+const { onSide, print, hose } = details({ mat, add, tube }); SEAT.color.set('#1a1d21'); SEAT.roughness = 0.4; SEAT.map = null;
 const root = new THREE.Group(); scene.add(root);
 const mover = new THREE.Group(); mover.position.set(-VIEW.x, 0, 0); root.add(mover);
 
@@ -20,9 +24,6 @@ const round = (shape, d, m, p, z, b) => { const g = new THREE.ExtrudeGeometry(sh
   for (let i = 0; i < flat.count; i += 3) { a.fromBufferAttribute(flat, i); b2.fromBufferAttribute(flat, i + 1).sub(a); c.fromBufferAttribute(flat, i + 2).sub(a); const f = b2.clone().cross(c); fn.push(f); for (let k = i; k < i + 3; k++) { const q = key(k); if (!seen.has(q)) seen.set(q, []); seen.get(q).push(i / 3); } }
   for (let i = 0; i < flat.count; i++) { const own = fn[Math.floor(i / 3)].clone().normalize(), s = V(); for (const j of seen.get(key(i))) if (fn[j].clone().normalize().dot(own) > 0.55) s.add(fn[j]); s.normalize(); n.set([s.x, s.y, s.z], 3 * i); }
   g.setAttribute('normal', new THREE.BufferAttribute(n, 3)); return add(g, m, p, 0, 0, z); };
-// Lettering and stickers
-const print = (w, h, draw, p, o = {}) => { const c = Object.assign(document.createElement('canvas'), { width: 512, height: Math.round(512 * h / w) }), x = c.getContext('2d'); draw(x, c.width, c.height); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
-  const q = add(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2, ...o }), p); q.castShadow = false; return q; };
 
 // ---- Tracks and frame
 const L = 0.72, R = 0.25, TW = 0.3, TZ = 0.52, N = 40, per = 4 * L + 2 * Math.PI * R;
@@ -48,7 +49,7 @@ for (let i = 0; i < 18; i++) cyl(0.013, 0.025, S, mover, 0.33 * Math.cos(i * Mat
 for (const z of [-0.24, 0.24]) ext(poly([[0.38, 0.36], [1.2, 0.17], [1.2, 0.27], [0.38, 0.48]]), 0.06, IRON, mover, z);
 box(0.05, 0.07, 0.5, IRON, mover, 0.98, 0.27); 
 ext(poly([[1.225, 0.045], [1.27, 0.04], [1.215, 0.24, 1.275, 0.46], [1.22, 0.47], [1.165, 0.25, 1.225, 0.045]]), 1.34, IRON, mover, 0, 0.007);
-ext(poly([[1.27, 0.03], [1.288, 0.03], [1.262, 0.17], [1.246, 0.17]]), 1.345, WORN, mover, 0, 0.003);
+ext(poly([[1.27, 0.03], [1.288, 0.03], [1.262, 0.17], [1.246, 0.17]]), 1.345, SILVER, mover, 0, 0.003);
 for (const z of [-0.52, 0.52]) { const o = box(0.02, 0.05, 0.13, T, mover, 1.256, 0.36, z, 0.008); o.rotation.z = -0.12; }
 for (const z of [-0.24, 0.24]) ext(poly([[1.1, 0.1], [1.2, 0.08], [1.2, 0.42], [1.17, 0.42]]), 0.025, IRON, mover, z, 0.005);
 
@@ -60,8 +61,8 @@ round(skirt, 1.14, B, upper, 0, 0.045);
 for (const s of [-1, 1]) {
   ext(poly([[-0.16, 0.95], [0.02, 0.86, 0.14, 0.86], [0.7, 0.86], [0.7, 0.9], [0.15, 0.9], [0.05, 0.9, -0.13, 0.99]]), 0.012, SILVER, upper, s * 0.572, 0.003);
   ext(poly([[-0.3, 0.75], [0.36, 0.75], [0.42, 0.83], [0.1, 0.83], [-0.0, 0.83, -0.1, 0.88], [-0.36, 0.88]]), 0.01, K, upper, s * 0.572, 0.003);
-  box(0.16, 0.055, 0.008, SILVER, upper, 0.56, 0.795, s * 0.573, 0.002); // maker's plate
-  { const o = cyl(0.03, 0.01, RED, upper, 0.34 + 0.09, 0.755 + 0.035, s * 0.573); o.scale.set(0.8, 1, 0.8); }
+  onSide(print(0.17, 0.085, plate, upper), 0.6, 0.83, 0.5735, s); onSide(print(0.08, 0.06, fuel, upper), 0.28, 0.945, 0.5735, s);
+  cyl(0.036, 0.008, RED, upper, 0.66, 0.765, s * 0.5725, 32);
   for (const x of [-0.92, 0.7]) cyl(0.012, 0.014, S, upper, x, 0.74, s * 0.568, 6);
 }
 // Rubber mat, with ribs
@@ -78,9 +79,9 @@ const GRILLE = mat('#ffffff', 0.6, { map: comb });
 for (const s of [-1, 1]) {
   ext(poly([[-0.9, 1.17], [-0.62, 1.2], [-0.66, 1.28], [-0.64, 1.34], [-0.84, 1.37], [-0.9, 1.3]]), 0.014, GRILLE, upper, s * 0.6, 0.004);
   ext(poly([[-0.9, 1.1], [-0.65, 1.12], [-0.6, 1.04], [-0.52, 0.98], [-0.74, 0.93], [-0.87, 0.96]]), 0.014, GRILLE, upper, s * 0.6, 0.004);
-  cyl(0.135, 0.02, K, upper, -0.48, 1.14, s * 0.602, 48); cyl(0.118, 0.026, SEAT, upper, -0.48, 1.14, s * 0.602, 48);
+  cyl(0.135, 0.02, K, upper, -0.48, 1.14, s * 0.602, 48); cyl(0.118, 0.026, SEAT, upper, -0.48, 1.14, s * 0.602, 48); onSide(print(0.17, 0.05, words('RIPPA', '#f2f4f5', 0.95), upper), -0.48, 1.14, 0.6158, s); { const q = add(new THREE.TorusGeometry(0.1, 0.004, 8, 48), SILVER, upper, -0.48, 1.14, s * 0.615); }
   // warning labels and cover latch
-  box(0.06, 0.09, 0.006, STICK, upper, -0.2, 1.24, s * 0.6, 0.001); box(0.06, 0.05, 0.007, PAPER, upper, -0.2, 1.165, s * 0.6, 0.001); box(0.035, 0.035, 0.009, T, upper, -0.2, 1.255, s * 0.6, 0.001).rotation.z = 0.785;
+  onSide(print(0.07, 0.15, (x, w, h) => { x.fillStyle = '#f2f3f3'; x.fillRect(0, 0, w, h); x.fillStyle = '#23272b'; for (let i = 0; i < 7; i++) x.fillRect(w * 0.14, h * (0.06 + i * 0.08), w * (i % 3 ? 0.7 : 0.45), h * 0.025); x.save(); x.translate(0, h * 0.66); danger(x, w, h * 0.34); x.restore(); }, upper), -0.2, 1.22, 0.6008, s);
   box(0.05, 0.07, 0.03, B, upper, -0.88, 0.86, s * 0.585, 0.01);
 }
 // Back: seam, reflectors, exhaust and towing eye
@@ -109,8 +110,9 @@ const pod = new THREE.Group(); pod.position.set(0.52, 1.02, 0); upper.add(pod);
 round(poly([[-0.1, 0], [0.12, 0], [0.13, 0.4], [0.12, 0.66, 0.02, 0.67], [-0.14, 0.64], [-0.2, 0.6, -0.19, 0.5], [-0.14, 0.24, -0.1, 0]]), 0.42, SEAT, pod, 0, 0.05);
 { const o = round(poly([[-0.13, -0.02], [0.13, -0.02], [0.16, 0.3], [0.25, 0.45, 0.24, 0.6], [0.22, 0.7, 0.12, 0.7], [-0.12, 0.7], [-0.22, 0.7, -0.24, 0.6], [-0.25, 0.45, -0.16, 0.3]]), 0.13, B, pod, 0, 0.05); o.rotation.y = Math.PI / 2; o.position.x = 0.145; }
 for (const [y, z] of [[0.61, -0.13], [0.61, 0.13], [0.05, 0]]) { const o = cyl(0.018, 0.012, S, pod, 0.212, y, z, 20); o.rotation.set(0, 0, Math.PI / 2); }
+{ const q = print(0.3, 0.085, words('RIPPA', '#2f86e0', 0.95, '#0a4c9c'), pod); q.position.set(0.2115, 0.44, 0); q.rotation.y = Math.PI / 2; }
 // dials, switches and labels facing the driver
-for (const [y, z, r] of [[0.4, -0.1, 0.042], [0.4, 0.1, 0.042], [0.47, 0, 0.026]]) { const o = cyl(r, 0.02, S, pod, -0.166 + (0.5 - y) * 0.18, y, z, 28); o.rotation.set(0, 0, Math.PI / 2 - 0.18); const q = cyl(r * 0.8, 0.024, r > 0.03 ? PAPER : K, pod, -0.167 + (0.5 - y) * 0.18, y, z, 28); q.rotation.set(0, 0, Math.PI / 2 - 0.18); }
+for (const [y, z, r] of [[0.4, -0.1, 0.042], [0.4, 0.1, 0.042], [0.47, 0, 0.026]]) { const o = cyl(r, 0.02, r > 0.03 ? SILVER : S, pod, -0.166 + (0.5 - y) * 0.18, y, z, 28); o.rotation.set(0, 0, Math.PI / 2 - 0.18); const q = cyl(r * 0.8, 0.024, K, pod, -0.167 + (0.5 - y) * 0.18, y, z, 28); q.rotation.set(0, 0, Math.PI / 2 - 0.18); }
 box(0.008, 0.07, 0.16, PAPER, pod, -0.133, 0.25, 0, 0.001).rotation.z = 0.18; box(0.008, 0.06, 0.06, STICK, pod, -0.187, 0.54, -0.1, 0.001);
 // levers with rubber boots
 const boot = (x, z, r, h, n) => { for (let i = 0; i < n; i++) { const o = add(new THREE.CylinderGeometry(r * (1 - 0.62 * (i + 0.9) / n), r * (1 - 0.62 * i / n), h / n * 0.96, 28), T, pod, x, 0.665 + h * (i + 0.5) / n, z); o.castShadow = true; } };
@@ -140,9 +142,10 @@ const boom = new THREE.Group(); boom.position.set(FX, FY, 0); boom.rotation.z = 
 ext(poly([[-0.05, -0.05], [0.04, -0.065], [0.4, -0.02, 0.8, 0.15], [1.25, 0.18], [BL + 0.02, -0.065], [BL + 0.07, 0], [BL + 0.02, 0.065], [1.3, 0.34], [0.95, 0.4], [0.72, 0.39], [0.35, 0.22, -0.05, 0.055]]), 0.17, B, boom, 0, 0.012);
 for (const s of [-1, 1]) ext(poly([[0.66, 0.34], [1.02, 0.36], [1.0, 0.44], [0.9, 0.52, 0.82, 0.52], [0.68, 0.5], [0.62, 0.44, 0.66, 0.34]]), 0.028, B, boom, s * 0.072, 0.006);
 for (const [x, y, w, r] of [[0, 0, 0.2, 0.06], [BL, 0, 0.24, 0.055], [0.87, 0.465, 0.2, 0.034], [0.7, 0.425, 0.2, 0.034]]) { cyl(r, w, x ? B : B, boom, x, y); cyl(r * 0.62, w + 0.025, S, boom, x, y, 0, 24); }
-for (const s of [-1, 1]) { const o = box(0.13, 0.055, 0.005, STICK, boom, 1.12, 0.27, s * 0.0865, 0.001); o.rotation.z = -0.12; const w = box(0.045, 0.055, 0.006, PAPER, boom, 1.035, 0.28, s * 0.0865, 0.001); w.rotation.z = -0.12; const tri = ext(poly([[-0.018, -0.014], [0.018, -0.014], [0, 0.018]]), 0.007, T, boom, s * 0.0865, 0.001); tri.position.set(1.15, 0.268, s * 0.0865); }
-for (const s of [-1, 1]) tube([V(0.12, 0.09, s * 0.095), V(0.5, 0.235, s * 0.1), V(0.95, 0.33, s * 0.1), V(1.4, 0.235, s * 0.1), V(1.64, 0.13, s * 0.1)], 0.012, T, boom);
-for (const [x, y, q] of [[0.5, 0.235, 0.3], [1.4, 0.235, -0.44]]) box(0.03, 0.045, 0.23, G, boom, x, y, 0, 0.005).rotation.z = q;
+for (const s of [-1, 1]) { onSide(print(0.15, 0.062, (x, w, h) => { x.fillStyle = '#f5b800'; x.fillRect(0, 0, w * 0.7, h); x.fillStyle = '#f2f3f3'; x.fillRect(w * 0.7, 0, w * 0.3, h); x.strokeStyle = x.fillStyle = '#14171a'; x.lineWidth = h * 0.06; x.beginPath(); x.moveTo(w * 0.18, h * 0.16); x.lineTo(w * 0.31, h * 0.8); x.lineTo(w * 0.05, h * 0.8); x.closePath(); x.stroke(); x.fillRect(w * 0.16, h * 0.4, w * 0.04, h * 0.26); x.fillRect(w * 0.4, h * 0.25, w * 0.24, h * 0.1); x.fillRect(w * 0.5, h * 0.5, w * 0.05, h * 0.34); x.fillRect(w * 0.75, h * 0.18, w * 0.2, h * 0.28); x.fillRect(w * 0.75, h * 0.56, w * 0.2, h * 0.28); }, boom), 1.12, 0.275, 0.0868, s).rotation.z = s * -0.12;
+  const q = onSide(print(0.4, 0.085, (x, w, h) => { const c = s > 0 ? h * 0.5 : w - h * 0.5, y = h * 0.5, a = h * 0.42; x.strokeStyle = x.fillStyle = '#fff'; x.lineWidth = h * 0.08; x.beginPath(); x.arc(c, y, a, 0, 7); x.stroke(); x.beginPath(); x.moveTo(c - a * 0.6, y + a * 0.5); x.lineTo(c, y - a * 0.68); x.lineTo(c + a * 0.6, y + a * 0.5); x.stroke(); x.font = `800 ${h * 0.8}px Archivo, Arial, sans-serif`; x.textBaseline = 'middle'; x.textAlign = s > 0 ? 'left' : 'right'; x.fillText('R06ECO', s > 0 ? h * 1.12 : w - h * 1.12, h * 0.55, w - h * 1.2); }, boom), 0.43, 0.115, 0.0868, s); q.rotation.z = s * 0.38; }
+for (const s of [-1, 1]) hose([V(0.55, 0.3, s * 0.05), V(0.78, 0.43, s * 0.1), V(1.0, 0.4, s * 0.1), V(1.4, 0.3, s * 0.1), V(1.66, 0.17, s * 0.1)], 0.012, boom);
+for (const [x, y, q] of [[1.4, 0.3, -0.36]]) box(0.03, 0.045, 0.23, G, boom, x, y, 0, 0.005).rotation.z = q;
 box(0.07, 0.06, 0.09, K, boom, 1.0, 0.115, 0, 0.01); { const o = box(0.012, 0.045, 0.07, LAMP, boom, 1.04, 0.11, 0, 0.003); } // LED work light
 
 // ---- Dipper
@@ -150,7 +153,7 @@ const dip = new THREE.Group(); dip.position.x = BL; dip.rotation.z = rad(-131); 
 ext(poly([[-0.3, 0.05], [-0.08, -0.075], [0.04, -0.075], [D, -0.05], [D + 0.05, 0], [D, 0.05], [0.14, 0.13], [-0.27, 0.14]]), 0.13, B, dip, 0, 0.012);
 for (const s of [-1, 1]) ext(poly([[0.05, 0.1], [0.22, 0.09], [0.18, 0.21], [0.09, 0.21]]), 0.022, B, dip, s * 0.055, 0.005);
 for (const [x, y, w] of [[-0.255, 0.095, 0.18], [0.135, 0.17, 0.18], [D - 0.2, 0, 0.19], [D, 0, 0.2]]) { cyl(0.034, w, B, dip, x, y); cyl(0.022, w + 0.025, S, dip, x, y, 0, 20); }
-for (const s of [-1, 1]) tube([V(-0.14, 0.0, s * 0.1), V(-0.2, 0.12, s * 0.1), V(-0.14, 0.24, s * 0.095), V(0.0, 0.28, s * 0.075), V(0.16, 0.235, s * 0.05), V(0.24, 0.2, s * 0.035)], 0.012, T, dip);
+for (const s of [-1, 1]) hose([V(-0.14, 0.0, s * 0.1), V(-0.2, 0.12, s * 0.1), V(-0.14, 0.24, s * 0.095), V(0.0, 0.28, s * 0.075), V(0.16, 0.235, s * 0.05), V(0.24, 0.2, s * 0.035)], 0.012, dip);
 
 // ---- Bucket
 const bucket = new THREE.Group(); bucket.position.x = D; dip.add(bucket);
@@ -174,13 +177,15 @@ const moving = digging({ V, at, aim, upper, boom, dip, bucket, foot: [FX, FY], B
   links: { a: [-1, 1].map((s) => strut(0.25, s * 0.085)), b: [-1, 1].map((s) => strut(0.235, s * 0.06)), pin: [cyl(0.032, 0.2, B, dip, 0, 0), cyl(0.02, 0.225, S, dip, 0, 0, 0, 20)] } });
 link(P(mover, 0.52, 0.52), P(mover, 1.17, 0.36), 0.36, 0.045);
 
-floor(-0.004, 0.24); for (const s of [-1, 1]) patch(mover, 0, -0.002, s * TZ, 2.3, 0.6, 0.6, 0.55); patch(mover, 0.1, -0.003, 0, 2.9, 2.0, 0.32, 0.3);
+let lit = false;
 
-real({ scene, frame: root });
+real({ scene, frame: root, clean: true });
+const day = sky({ renderer, scene, spin: root }); scene.environmentIntensity = 1.75; renderer.toneMappingExposure = 1.06; for (const o of scene.children) if (o.isDirectionalLight) { o.intensity *= 0.95; o.shadow.radius = 8; }
+const pose = moving.pose; moving.pose = (p) => { pose(p); if (lit) (still.matches ? day.all() : day.some(4)); };
 
 // view(turn, tilt, zoom): turn and tilt in degrees
 const cam = new THREE.PerspectiveCamera(20, 4 / 3, 0.1, 100);
-const view = (turn, tilt, zoom = 1, back = 0) => { root.rotation.y = rad(turn); const e = rad(tilt), far = 11.2 * (1 + 0.42 * back) / zoom; cam.position.set(0, VIEW.y + far * Math.sin(e), far * Math.cos(e)); cam.lookAt(0, VIEW.y - 0.13, 0); render(cam); };
+const view = (turn, tilt, zoom = 1, back = 0) => { root.rotation.y = rad(turn); const e = rad(tilt), far = 11.2 * (1 + 0.42 * back) / zoom; cam.position.set(0, VIEW.y + far * Math.sin(e), far * Math.cos(e)); cam.lookAt(0, VIEW.y - 0.13, 0); root.updateMatrixWorld(true); if (!lit) { day.all(); lit = true; } day.place(); render(cam); };
 const rim = new THREE.DirectionalLight('#dbe9ff', 1.1); rim.position.set(-5, 4.5, -5.5); scene.add(rim);
 const seen = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
 return { view, lights: working({ scene, spin: root, keep: [root], seen, face: 0, rim, carry: upper }), moving };

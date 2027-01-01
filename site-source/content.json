@@ -9,24 +9,12 @@
   "registered_office": ""
  },
  "content": {
-  "brand": {
-   "one": "Mini Diggers",
-   "two": "For Sale"
-  },
-  "colours": {
-   "main": "#0f1b2d",
-   "link": "#0c4f95",
-   "button": "#f7b500"
-  },
+  "name": "Mini Diggers For Sale",
   "search": {
    "title": "New mini excavators, loaders and tractors | Mini Diggers For Sale",
    "text": "New mini excavators, tracked loaders, tractors and rock buckets, in the UK and ready to go."
   },
   "nav": [
-   {
-    "label": "Compare",
-    "to": "compare"
-   },
    {
     "label": "Delivery",
     "to": "delivery"
@@ -51,8 +39,7 @@
   "types": {
    "diggers": {
     "name": "Mini Excavators",
-    "line": "Also called mini diggers. Up to 1.8 tons, and as narrow as 747 mm.",
-    "note": ""
+    "line": "Also called mini diggers. Up to 1.8 tons, and as narrow as 747 mm."
    },
    "loaders": {
     "name": "Skid Steer Loaders",
@@ -66,24 +53,20 @@
    },
    "buckets": {
     "name": "Rock Buckets",
-    "line": "Hardox, for 13 to 45 ton machines.",
-    "note": ""
+    "line": "Hardox, for 13 to 45 ton machines."
    },
    "other": {
     "name": "Other Machines",
-    "line": "Forklift, tracked dumper and generator.",
-    "note": ""
+    "line": "Forklift, tracked dumper and generator."
    },
    "used": {
     "name": "Used Excavators",
-    "line": "Larger machines, up to 40 tons.",
-    "note": ""
+    "line": "Larger machines, up to 40 tons."
    }
   },
   "home": [
    {
     "kind": "hero",
-    "show": true,
     "title": "Mini Excavators and machinery, in the UK and ready to go",
     "text": "New machines from Rippa, Huawai and Titan. We check them at the factory, and you can see one before you buy.",
     "button": {
@@ -97,8 +80,6 @@
    },
    {
     "kind": "bar",
-    "show": true,
-    "title": "",
     "items": [
      {
       "icon": "check",
@@ -124,7 +105,6 @@
    },
    {
     "kind": "jobs",
-    "show": true,
     "title": "Which one suits the job?",
     "rows": [
      {
@@ -151,23 +131,21 @@
    },
    {
     "kind": "types",
-    "show": true,
     "title": "What are you looking for?",
     "text": "New machines and attachments, from narrow mini excavators to a 2.5 ton forklift."
    },
    {
     "kind": "machines",
-    "show": true,
     "title": "A few from the range",
     "picks": [
      "rippa-r10-kubota",
      "huawai-he-10b",
-     "dozer-r480"
+     "dozer-r480",
+     "titan-504"
     ]
    },
    {
     "kind": "photo",
-    "show": true,
     "title": "Checked by us, kept in the UK",
     "text": "We visit the factories in person to check every product meets our standard, and our regular stock is kept here in the UK.\n\nWe’re the authorised UK supplier for Rippa.",
     "button": {
@@ -175,13 +153,12 @@
      "to": "viewing"
     },
     "photo": {
-     "src": "img/hero.webp",
+     "src": "img/d-r10eco-1.webp",
      "text": "Blue Rippa R10 Eco in the yard with its buckets and breaker"
     }
    },
    {
     "kind": "questions",
-    "show": true,
     "title": "Questions people ask",
     "rows": [
      {
@@ -242,8 +219,7 @@
    "columns": [
     {
      "title": "Machines",
-     "shows": "types",
-     "links": []
+     "shows": "types"
     },
     {
      "title": "Buying from us",
@@ -285,8 +261,7 @@
     },
     {
      "title": "Mini Excavators",
-     "shows": "diggers",
-     "links": []
+     "shows": "diggers"
     }
    ],
    "proof": [
@@ -375,7 +350,6 @@
   {
    "slug": "huawai-he-10b",
    "section": "diggers",
-   "status": "live",
    "in_stock": true,
    "name": "Huawai HE-10B",
    "price": 2500,
@@ -451,15 +425,11 @@
    ],
    "comes": [
     "One bucket"
-   ],
-   "finance": false,
-   "options": [],
-   "options_title": ""
+   ]
   },
   {
    "slug": "rippa-r06-eco",
    "section": "diggers",
-   "status": "live",
    "in_stock": true,
    "name": "Rippa R06 Eco",
    "price": 5250,
@@ -591,9 +561,6 @@
     "Anti-slip rubber floor mat",
     "LED work lights and light-up logo"
    ],
-   "finance": false,
-   "options": [],
-   "options_title": "",
    "specs_note": "Sizes, weight and performance are Rippa’s published figures for the R06 Eco. Weight includes a 75 kg driver.",
    "good_for": [
     "Back gardens and patios",
@@ -605,7 +572,6 @@
   {
    "slug": "rippa-r10-eco",
    "section": "diggers",
-   "status": "live",
    "in_stock": true,
    "name": "Rippa R10 Eco",
    "price": 5500,
@@ -730,8 +696,6 @@
     "Breaker, with nitrogen gas and regulator"
    ],
    "finance": true,
-   "options": [],
-   "options_title": "",
    "good_for": [
     "Footings and fence posts",
     "Drainage trenches",
@@ -743,7 +707,6 @@
   {
    "slug": "huawai-he-18b",
    "section": "diggers",
-   "status": "live",
    "in_stock": true,
    "name": "Huawai HE-18B",
    "price": 7500,
@@ -841,15 +804,11 @@
     "Three buckets",
     "Breaker with refill gas",
     "Tool kit"
-   ],
-   "finance": false,
-   "options": [],
-   "options_title": ""
+   ]
   },
   {
    "slug": "rippa-r10-kubota",
    "section": "diggers",
-   "status": "live",
    "in_stock": true,
    "name": "Rippa R10 Kubota",
    "price": 7750,
@@ -990,8 +949,6 @@
     "Breaker, with nitrogen gas and regulator"
    ],
    "finance": true,
-   "options": [],
-   "options_title": "",
    "good_for": [
     "Footings and fence posts",
     "Drainage trenches",
@@ -1003,7 +960,6 @@
   {
    "slug": "rippa-r13-pro",
    "section": "diggers",
-   "status": "live",
    "in_stock": true,
    "name": "Rippa R13 Pro",
    "price": 9850,
@@ -1129,9 +1085,6 @@
     "Hidden track motors",
     "Upgraded drive motors"
    ],
-   "finance": false,
-   "options": [],
-   "options_title": "",
    "good_for": [
     "Driveways and block paving",
     "Drainage repairs",
@@ -1143,7 +1096,6 @@
   {
    "slug": "dozer-r480",
    "section": "loaders",
-   "status": "live",
    "in_stock": true,
    "name": "Huawai Dozer R480",
    "price": 3500,
@@ -1155,18 +1107,15 @@
     },
     {
      "src": "img/r480-kit.webp",
-     "text": "Arms raised, with all four attachments",
-     "alt": "R480 in the yard with its arms raised and the attachments laid out in front"
+     "text": "Arms raised, with all four attachments"
     },
     {
      "src": "img/r480-controls.webp",
-     "text": "Controls and gauges",
-     "alt": "R480 control panel with two joysticks, gauges and switches"
+     "text": "Controls and gauges"
     },
     {
      "src": "img/r480-engine.webp",
-     "text": "Engine",
-     "alt": "Close view of the R480 engine and oil filter"
+     "text": "Engine"
     }
    ],
    "specs": [
@@ -1222,16 +1171,11 @@
      "Tracks",
      "Rubber"
     ]
-   ],
-   "comes": [],
-   "finance": false,
-   "options": [],
-   "options_title": ""
+   ]
   },
   {
    "slug": "dozer-r420",
    "section": "loaders",
-   "status": "live",
    "in_stock": true,
    "name": "Huawai Dozer R420",
    "price": 3250,
@@ -1283,19 +1227,13 @@
      "Tracks",
      "Rubber"
     ]
-   ],
-   "comes": [],
-   "finance": false,
-   "options": [],
-   "options_title": ""
+   ]
   },
   {
    "slug": "titan-504",
    "section": "tractors",
-   "status": "live",
    "in_stock": true,
    "name": "Titan 504 Tractor",
-   "price": null,
    "description": "The price is for the tractor on its own. It comes fully assembled, not in a crate, and we can arrange delivery.",
    "photos": [
     {
@@ -1304,18 +1242,15 @@
     },
     {
      "src": "img/tractor-blue.webp",
-     "text": "Titan 504 in blue",
-     "alt": "Blue Titan 504 seen from the front corner"
+     "text": "Titan 504 in blue"
     },
     {
      "src": "img/tractor-dash.webp",
-     "text": "Steering wheel and dials",
-     "alt": "Steering wheel, dials and ignition key"
+     "text": "Steering wheel and dials"
     },
     {
      "src": "img/tractor-rear.webp",
-     "text": "Rear linkage and hydraulic couplings",
-     "alt": "Rear linkage arms with four hydraulic couplings above"
+     "text": "Rear linkage and hydraulic couplings"
     }
    ],
    "specs": [
@@ -1364,7 +1299,6 @@
      "12 months"
     ]
    ],
-   "comes": [],
    "finance": true,
    "options": [
     {
@@ -1383,10 +1317,8 @@
   {
    "slug": "hardox-rock-bucket",
    "section": "buckets",
-   "status": "live",
    "in_stock": true,
    "name": "Hardox Rock Bucket",
-   "price": null,
    "description": "Choose by the weight of your machine, then check the pin size matches.",
    "photos": [
     {
@@ -1395,18 +1327,15 @@
     },
     {
      "src": "img/bucket-angle.webp",
-     "text": "Six teeth and bolt-on side cutters",
-     "alt": "Rock bucket from an angle, showing the open mouth, teeth and side cutters"
+     "text": "Six teeth and bolt-on side cutters"
     },
     {
      "src": "img/bucket-side.webp",
-     "text": "Wear blocks along the base",
-     "alt": "Side of a rock bucket, showing the wear blocks along its base"
+     "text": "Wear blocks along the base"
     },
     {
      "src": "img/bucket-pin.webp",
-     "text": "Pins and mounting ears",
-     "alt": "Steel pin held in the bucket’s mounting ear by a bolt"
+     "text": "Pins and mounting ears"
     }
    ],
    "specs": [
@@ -1431,8 +1360,6 @@
      "Fitted"
     ]
    ],
-   "comes": [],
-   "finance": false,
    "options": [
     {
      "label": "13 to 14 ton machines",
@@ -1456,7 +1383,6 @@
   {
    "slug": "forklift",
    "section": "other",
-   "status": "live",
    "in_stock": true,
    "name": "Titan 2.5 Ton Forklift",
    "price": 7500,
@@ -1469,13 +1395,11 @@
     },
     {
      "src": "img/forklift-front.webp",
-     "text": "Forklift mast and forks",
-     "alt": "Forklift from the front, showing the mast, load guard and forks"
+     "text": "Forklift mast and forks"
     },
     {
      "src": "img/forklift-engine.webp",
-     "text": "Forklift engine",
-     "alt": "Forklift engine with the cover open"
+     "text": "Forklift engine"
     }
    ],
    "specs": [
@@ -1503,16 +1427,11 @@
      "Lights",
      "Front work lights and indicators"
     ]
-   ],
-   "comes": [],
-   "finance": false,
-   "options": [],
-   "options_title": ""
+   ]
   },
   {
    "slug": "dumper",
    "section": "other",
-   "status": "live",
    "in_stock": true,
    "name": "Titan Tracked Dumper",
    "price": 3000,
@@ -1525,8 +1444,7 @@
     },
     {
      "src": "img/dumper-lift.webp",
-     "text": "Dumper with its lift raised",
-     "alt": "Scissor lift raised under the dumper’s skip"
+     "text": "Dumper with its lift raised"
     }
    ],
    "specs": [
@@ -1570,16 +1488,11 @@
      "Approval",
      "CE approved"
     ]
-   ],
-   "comes": [],
-   "finance": false,
-   "options": [],
-   "options_title": ""
+   ]
   },
   {
    "slug": "generator",
    "section": "other",
-   "status": "live",
    "in_stock": true,
    "name": "15 kW Silent Generator",
    "price": 2750,
@@ -1632,10 +1545,7 @@
    "comes": [
     "Tool kit",
     "Wheels"
-   ],
-   "finance": false,
-   "options": [],
-   "options_title": ""
+   ]
   }
  ]
 }

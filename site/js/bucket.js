@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { real } from './real.js';
+import { outdoors } from './sky.js';
 import { SECONDS, W, PX, RX, RZ, H, curve, place, trench, FRAMES, sizeOf } from './bucket-motion.js';
 import { ROCKS } from './bucket-rocks.js';
 export { SECONDS };
@@ -10,7 +11,8 @@ export { SECONDS };
 export function createBucket(canvas, worked = false) {
 const { scene, sun, render, mat, Y, K: KIT, S, G, DIRT, V, add, poly, ext, box, cyl, tube, hash, noise, fbm, ram, aim, at, rad, ease, heapOf, floor, dust } = createStage(canvas);
 sun.position.set(-1.5, 7.5, 6.5); sun.shadow.normalBias = 0.01;
-const K = mat('#23272c', 0.38, { clearcoat: 0.45, clearcoatRoughness: 0.35, metalness: 0.15 }), WORN = mat('#4d545b', 0.42, { metalness: 0.55 }), TOOTH = mat('#f0a400', 0.42, { clearcoat: 0.3 }), BOLT = mat('#15181b', 0.5, { metalness: 0.4 });
+const K = mat('#181b1f', 0.38, { clearcoat: 0.45, clearcoatRoughness: 0.35, metalness: 0.15 }), WORN = mat('#4d545b', 0.42, { metalness: 0.55 }), TOOTH = mat('#f0a400', 0.42, { clearcoat: 0.3 }), BOLT = mat('#15181b', 0.5, { metalness: 0.4 });
+const shoot = worked ? outdoors({ render, scene, size: 3, mid: [0, 1.4, 0], skip: () => { const rocks = [pile.group]; scene.traverse((o) => { if (o.isInstancedMesh) rocks.push(o); }); return rocks; } }) : render;
 const ground = new THREE.Group(); scene.add(ground); ground.rotation.y = rad(38); floor(-0.004, 0.2); 
 
 // ---- Bucket. The arm pin is the origin; the floor lies flat and the teeth point along -x
@@ -126,8 +128,8 @@ function draw(t, show = true) {
   const J = P.clone().add(Q).multiplyScalar(0.5).add(n.multiplyScalar(Math.sqrt(Math.max(0.002, REACH * REACH - half * half)))), w = (p, z) => ground.localToWorld(V(p.x, p.y, z));
   span(links[0], P, J, -0.25); span(links[1], P, J, 0.25); span(links[2], Q, J, 0); pin.position.set(J.x, J.y, 0);
   aim(main, at(arm, 2.7, 0.62), w(J, 0), 1.5);
-  if (show) render(cam);
+  if (show) shoot(cam);
 }
-if (worked) real({ scene, frame: ground, parts: [bucket, arm, ...links, pin], under: false });
+if (worked) real({ scene, frame: ground, parts: [bucket, arm, ...links, pin], under: false, clean: true });
 return { draw, view: { cam, ground, scene, render, keep: [bucket, arm, carried, ...links, pin], arm, joints: [...links, pin, main.g], settle: () => curve(0, 3) } };
 }

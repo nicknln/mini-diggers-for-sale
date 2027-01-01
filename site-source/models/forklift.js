@@ -4,6 +4,8 @@
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { real } from './real.js';
+import { outdoors } from './sky.js';
+import { details, words } from './labels.js';
 
 // Seconds for one lift
 export const SECONDS = 26;
@@ -12,9 +14,10 @@ export function createForklift(canvas, worked = false) {
 const { scene, sun, render, mat, muddy, S, G, SEAT, LAMP, AMBER, V, add, poly, ext, box, cyl, tube, hash, fbm, ram, aim, at, rad, ease, floor, patch, exhaust, beacon, prints, jolt } = createStage(canvas);
 const YARD = canvas.dataset.scene === 'yard'; // YARD: the home page, where the concrete is part of the picture behind
 sun.position.set(3, 7.5, 5.5); sun.shadow.normalBias = 0.008; sun.shadow.camera.updateProjectionMatrix();
-const P = mat('#d8050f', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.15 }), K = mat('#1a1d21', 0.45), GLOSS = mat('#15181c', 0.28, { clearcoat: 0.6 }), SILVER = mat('#a9afb4', 0.32, { metalness: 0.6, clearcoat: 0.4 }),
+const P = mat('#d8050f', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.15 }), K = mat('#1a1d21', 0.45), GLOSS = mat('#15181c', 0.28, { clearcoat: 0.6 }), SILVER = mat('#8b9196', 0.32, { metalness: 0.6, clearcoat: 0.4 }),
   RUB = mat('#24272b', 0.93), IRON = mat('#59616a', 0.5, { metalness: 0.4 }), DARK = mat('#0c0e10', 0.9), WOOD = mat('#c39a63', 0.85), WOOD2 = mat('#ad8450', 0.88), OR = mat('#f39200', 0.36, { clearcoat: 0.5, clearcoatRoughness: 0.25 }), YEL = mat('#f5b800', 0.7), STICK = mat('#f6c200', 0.5);
 
+const shoot = worked ? outdoors({ render, scene, size: 4.4, mid: [0, 1.6, 0] }) : render;
 const ground = new THREE.Group(); scene.add(ground); ground.rotation.y = rad(-33);
 const root = new THREE.Group(); ground.add(root);
 
@@ -51,6 +54,7 @@ box(0.9, 0.34, 0.62, K, root, 0.42, 0.5); box(0.1, 0.25, 0.5, K, root, -1.4, 0.4
 ext(poly([[-0.83, 1.05], [-0.76, 1.12, -0.62, 1.13], [-0.14, 1.11], [-0.02, 1.1, -0.0, 0.99], [-0.03, 0.74], [-0.44, 0.685], [-0.8, 1.03]]), 1.04, SILVER, root, 0, 0.026);
 box(0.62, 0.02, 0.98, K, root, 0.28, 0.775, 0, 0.004); for (let i = 0; i < 7; i++) box(0.012, 0.008, 0.9, IRON, root, 0.06 + i * 0.055, 0.788, 0, 0.002);
 ext(poly([[-0.62, 1.13], [-0.62, 1.2], [-0.2, 1.24], [-0.12, 1.21], [-0.13, 1.13]]), 0.46, SEAT, root, 0, 0.028); ext(poly([[-0.66, 1.18], [-0.77, 1.56], [-0.73, 1.64], [-0.67, 1.62], [-0.54, 1.2]]), 0.42, SEAT, root, 0, 0.028); for (const s of [-1, 1]) ext(poly([[-0.58, 1.24], [-0.58, 1.34], [-0.3, 1.36], [-0.29, 1.32], [-0.54, 1.3], [-0.54, 1.24]]), 0.04, SEAT, root, s * 0.24, 0.008);
+{ const { onSide, print } = details({ mat, add, tube }); onSide(print(0.15, 0.085, words('25', '#14171a', 0.98), root), -0.4, 0.9, 0.5222, 1); }
 // Cowl, steering wheel, levers
 ext(poly([[0.44, 0.78], [0.38, 1.2], [0.42, 1.24], [0.52, 1.18], [0.58, 0.78]]), 0.92, GLOSS, root, 0, 0.014); ext(poly([[0.4, 1.0], [0.24, 1.32], [0.3, 1.36], [0.46, 1.2]]), 0.13, K, root, 0, 0.015);
 const col = new THREE.Group(); col.position.set(0.245, 1.375, 0); col.rotation.z = rad(27); root.add(col); add(new THREE.TorusGeometry(0.155, 0.014, 12, 44), SEAT, col).rotation.x = Math.PI / 2; for (let i = 0; i < 3; i++) { const o = box(0.15, 0.01, 0.03, G, col, 0.075 * Math.cos(i * 2.094), 0, -0.075 * Math.sin(i * 2.094), 0.002); o.rotation.y = i * 2.094; } cyl(0.035, 0.03, K, col, 0, 0.004).rotation.x = 0; { const k = cyl(0.016, 0.05, K, col, -0.12, 0.04, 0.09); k.rotation.x = 0; }
@@ -86,7 +90,7 @@ for (const s of [-1, 1]) {
 }
 box(0.05, 0.1, 0.74, GLOSS, mast, -0.06, 1.72); box(0.05, 0.14, 0.74, GLOSS, mast, -0.06, -0.1); box(0.05, 0.09, 0.74, GLOSS, mast, -0.075, 0.75);
 const inner = new THREE.Group(); mast.add(inner);
-for (const s of [-1, 1]) { box(0.1, 1.86, 0.045, IRON, inner, 0, 0.79, s * 0.285, 0.005); box(0.018, 1.86, 0.075, IRON, inner, 0.04, 0.79, s * 0.262, 0.004); const w = cyl(0.045, 0.03, G, inner, 0.0, 1.62, s * 0.17); cyl(0.02, 0.05, S, inner, 0, 1.62, s * 0.17, 16); }
+for (const s of [-1, 1]) { box(0.1, 1.86, 0.045, GLOSS, inner, 0, 0.79, s * 0.285, 0.005); box(0.018, 1.86, 0.075, GLOSS, inner, 0.04, 0.79, s * 0.262, 0.004); const w = cyl(0.045, 0.03, G, inner, 0.0, 1.62, s * 0.17); cyl(0.02, 0.05, S, inner, 0, 1.62, s * 0.17, 16); }
 box(0.05, 0.08, 0.6, GLOSS, inner, -0.02, 1.68); box(0.04, 0.08, 0.6, GLOSS, inner, -0.02, -0.08);
 const lift = [ram(0.032), ram(0.032)], tilt = [ram(0.036), ram(0.036)];
 
@@ -181,9 +185,9 @@ function draw(t) {
   const topY = 1.62 + inner.position.y, low = carriage.position.y + 0.55; chains.forEach((o) => { o.scale.y = Math.max(0.05, topY - low); o.position.y = (topY + low) / 2; });
   scene.updateMatrixWorld(true); smoke(t, at(root, -1.44, 1.28, -0.36), 0.2 + 0.35 * Math.min(1, Math.abs(pace(t))) + 0.3 * Math.abs(v(height)), [-0.05, 0.34, 0]);
   [-1, 1].forEach((s, i) => { aim(lift[i], at(mast, -0.085, -0.1, s * 0.27), at(mast, -0.085, 1.66 + inner.position.y, s * 0.27), 1.55); aim(tilt[i], at(root, 0.32, 0.66, s * 0.3), at(mast, -0.08, 0.42, s * 0.3), 0.26); });
-  render(cam);
+  shoot(cam);
 }
-if (worked) real({ scene, frame: root });
+if (worked) real({ scene, frame: root, clean: true });
 // How it works: the forks climb the mast, and the mast leans back to hold the load
 const moving = { channels: ['lift', 'tilt'],
   pose: ({ lift: u = 0, tilt: k = 0 }) => { const h = height(0) + 1.85 * u; mast.rotation.z = rad(6 * k); inner.position.y = Math.max(0, h - 0.12) / 2; carriage.position.y = h - MY;

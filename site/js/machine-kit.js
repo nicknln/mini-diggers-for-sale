@@ -38,7 +38,7 @@ const smooth = (g, crease = 0.72) => {
   g.setAttribute('normal', new THREE.BufferAttribute(out, 3)); return g;
 };
 
-export function createStage(canvas) {
+export function createStage(canvas, { fine = true } = {}) {
 
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
 renderer.setClearColor(0, 0);
@@ -99,7 +99,7 @@ const muddy = (group, base, amount = 0.5, colour = '#8b6c4b') => {
 const add = (g, m, p, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = m !== GLASS; o.receiveShadow = true; p.add(o); return o; };
 const poly = (pts) => { const s = new THREE.Shape(); pts.forEach((p, i) => i ? (p.length === 4 ? s.quadraticCurveTo(...p) : s.lineTo(...p)) : s.moveTo(...p)); s.closePath(); return s; };
 // Extrude a side profile across z, centred, with a crisp chamfer
-const ext = (shape, d, m, p, z = 0, b = 0.014) => { const g = new THREE.ExtrudeGeometry(shape, { depth: d - 2 * b, bevelEnabled: b > 0, bevelSize: b, bevelThickness: b, bevelOffset: -b, bevelSegments: 2, curveSegments: 28 }); g.translate(0, 0, -(d - 2 * b) / 2); smooth(g); return add(g, m, p, 0, 0, z); };
+const ext = (shape, d, m, p, z = 0, b = 0.014) => { const g = new THREE.ExtrudeGeometry(shape, { depth: d - 2 * b, bevelEnabled: b > 0, bevelSize: b, bevelThickness: b, bevelOffset: -b, bevelSegments: fine ? b > 0.03 ? 8 : 3 : 2, curveSegments: 28 }); g.translate(0, 0, -(d - 2 * b) / 2); smooth(g); return add(g, m, p, 0, 0, z); };
 // Extrude a plan (x, z) upwards
 const plan = (shape, h, m, p, y, b = 0.02) => { const o = ext(shape, h, m, p, 0, b); o.geometry.rotateX(-Math.PI / 2); o.position.y = y + h / 2; return o; };
 const rect = (w, h) => poly([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]]);
@@ -204,5 +204,6 @@ const render = (cam) => {
   renderer.render(scene, cam);
 };
 
-return { scene, sun, render, mat, Y, K, T, S, G, SEAT, DIRT, LAMP, AMBER, GLASS, muddy, V, add, poly, ext, plan, box, cyl, tube, hash, noise, fbm, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, beacon, prints, jolt };
+render.renderer = renderer;
+return { renderer, scene, sun, render, mat, Y, K, T, S, G, SEAT, DIRT, LAMP, AMBER, GLASS, muddy, V, add, poly, ext, plan, box, cyl, tube, hash, noise, fbm, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, beacon, prints, jolt };
 }

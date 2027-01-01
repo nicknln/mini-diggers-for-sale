@@ -1,8 +1,10 @@
 // Puts any of the machines on a turntable: hides the scenery, centres the machine and works out how far back to stand.
 import * as THREE from 'three';
 import { real } from './real.js';
+import { sky } from './sky.js';
+const still = matchMedia('(prefers-reduced-motion: reduce)'); // one jump instead of a movement, so the shading is redone in full
 
-export function turntable({ scene, render, ground, keep, hide = [], face = 0, near = 1, up = 0, follow = ground, under = true, moving = null, carry = null, room = null }) {
+export function turntable({ scene, render, ground, keep, hide = [], face = 0, near = 1, up = 0, follow = ground, under = true, moving = null, carry = null, room = null, bright = 1.75, renderer = render.renderer }) {
   scene.updateMatrixWorld(true);
   // rams are placed in the scene itself, so tie them to the machine before it turns
   for (const o of [...scene.children]) if (o !== ground && o.isGroup) { ground.attach(o); keep = [...keep, o]; }
@@ -15,19 +17,22 @@ export function turntable({ scene, render, ground, keep, hide = [], face = 0, ne
   for (const b of parts) for (const x of [b.min.x, b.max.x]) for (const z of [b.min.z, b.max.z]) reach = Math.max(reach, Math.hypot(x - mid.x, z - mid.z));
   const spin = new THREE.Group(); scene.add(spin); spin.add(ground); ground.position.set(-mid.x, ground.position.y - sunk, -mid.z);
   if (!scene.children.some((o) => o.material?.isShadowMaterial)) { const f = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.24, depthWrite: false })); f.rotation.x = -Math.PI / 2; f.position.y = -0.004; f.receiveShadow = true; f.renderOrder = -2; scene.add(f); }
-  real({ scene, frame: follow, parts: keep.filter(seen), under });
-  const half = Math.tan(THREE.MathUtils.degToRad(10));
-  const cam = new THREE.PerspectiveCamera(20, 4 / 3, 0.1, 100), rad = THREE.MathUtils.degToRad;
+  real({ scene, frame: follow, parts: keep.filter(seen), under, clean: !!renderer });
+  const wide = renderer ? 15 : 10, half = Math.tan(THREE.MathUtils.degToRad(wide));
+  const cam = new THREE.PerspectiveCamera(2 * wide, 4 / 3, 0.1, 100), rad = THREE.MathUtils.degToRad;
   const big = moving ? room ?? space({ moving, scene, keep, seen, tall, reach }) : { tall, reach }, mix = (a, b, u) => a + (b - a) * u;
+  const day = renderer && sky({ renderer, scene, spin, ...(reach > 2.6 ? { size: reach * 1.25, mid: new THREE.Vector3(0, Math.max(1.3, tall / 2), 0) } : {}) }); let lit = false;
+  if (day) { for (const o of scene.children) { if (o.material?.isShadowMaterial) o.visible = false; if (o.isDirectionalLight) { o.intensity *= 0.95; o.shadow.radius = 8; } } scene.traverse((o) => { if (o.userData.shade && o.material.isMeshBasicMaterial && !o.material.map?.isRenderTargetTexture) o.visible = false; }); scene.environmentIntensity = bright; renderer.toneMappingExposure = 1.06;
+    if (moving) { const pose = moving.pose; moving = { ...moving, pose: (p) => { pose(p); if (lit) (still.matches ? day.all() : day.some(4)); } }; } }
   // back: 0 stands close, 1 stands far enough away to see every movement
-  const view = (turn, tilt, zoom = 1, back = 0) => { spin.rotation.y = rad(turn + face); const e = rad(tilt), T = mix(tall, big.tall, back), R = mix(reach, big.reach, back), Y = T * (0.5 + up), far = Math.max(R * 0.98 / (half * 4 / 3) + R * 0.4, (T * 0.5 * Math.cos(e) + R * 0.9 * Math.sin(e)) * 1.06 / half + R * 0.85) / near / zoom; cam.position.set(0, Y + far * Math.sin(e), far * Math.cos(e)); cam.lookAt(0, Y, 0); render(cam); };
+  const view = (turn, tilt, zoom = 1, back = 0) => { spin.rotation.y = rad(turn + face); const e = rad(tilt), T = mix(tall, big.tall, back), R = mix(reach, big.reach, back), Y = T * (0.5 + up), far = Math.max(R * 0.98 / (half * 4 / 3) + R * 0.4, (T * 0.5 * Math.cos(e) + R * 0.9 * Math.sin(e)) * 1.06 / half + R * 0.85) / near / zoom; cam.position.set(0, Y + far * Math.sin(e), far * Math.cos(e)); cam.lookAt(0, Y, 0); if (day) { spin.updateMatrixWorld(true); if (!lit) { day.all(); lit = true; } day.place(); } render(cam); };
   // A cool light from behind picks out the edges
   const rim = new THREE.DirectionalLight('#dbe9ff', 1.1); rim.position.set(-5, 4.5, -5.5); scene.add(rim);
   return { view, lights: working({ scene, spin, keep, seen, face, rim, carry }), moving };
 }
 
 // How much room the machine needs when it works: tries every pose it will take
-export function space({ moving, scene, keep, seen, tall, reach }) {
+function space({ moving, scene, keep, seen, tall, reach }) {
   const box = new THREE.Box3(), now = {}, rest = {}, most = { tall, reach };
   const look = (p) => { moving.pose({ ...rest, ...p }); scene.updateMatrixWorld(true); for (const k of keep) k.traverse((o) => { if (!o.isMesh || o.isInstancedMesh || o.userData.shade || !seen(o)) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); box.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); most.tall = Math.max(most.tall, box.max.y); for (const x of [box.min.x, box.max.x]) for (const z of [box.min.z, box.max.z]) most.reach = Math.max(most.reach, Math.hypot(x, z) * 0.97); }); };
   for (const id of moving.channels) rest[id] = 0;

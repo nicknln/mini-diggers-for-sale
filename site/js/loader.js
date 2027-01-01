@@ -3,16 +3,20 @@
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { real } from './real.js';
+import { outdoors } from './sky.js';
+import { details, danger, tag, words } from './labels.js';
 
 // Seconds for one load
 export const SECONDS = 11;
 
 export function createLoader(canvas, worked = false) {
 const { scene, sun, render, mat, muddy, S, G, DIRT, LAMP, V, add, poly, ext, box, cyl, tube, hash, noise, fbm, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, prints, jolt } = createStage(canvas);
+const { onSide, print, hose } = details({ mat, add, tube });
 Object.assign(sun.shadow.camera, { left: -2.6, right: 3, top: 2.6, bottom: -2.6 }); sun.shadow.normalBias = 0.006; sun.shadow.camera.updateProjectionMatrix();
-const P = mat('#24282d', 0.32, { clearcoat: 0.8, clearcoatRoughness: 0.18 }), K = mat('#1c2024', 0.6), PANEL = mat('#6d757d', 0.4, { metalness: 0.55 }), HOSE = mat('#17191c', 0.75),
+const P = mat('#0c0e10', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.18 }), K = mat('#1c2024', 0.6), PANEL = mat('#6d757d', 0.4, { metalness: 0.55 }), HOSE = mat('#17191c', 0.75),
   RED = mat('#cf2027', 0.35), LED = mat('#d8f07a', 0.25), STICKER = mat('#f6c200', 0.5), RUB = mat('#202225', 0.95);
 
+const shoot = worked ? outdoors({ render, scene, size: 2.6, mid: [0.7, 0.9, 0] }) : render;
 const ground = new THREE.Group(); scene.add(ground); ground.rotation.y = rad(-30);
 const root = new THREE.Group(); ground.add(root);
 floor(); patch(root, 0, -0.003, 0, 2.1, 1.5, 0.5, 0.4);
@@ -63,6 +67,9 @@ for (const s of [-1, 1]) {
   // Tower that carries the arm pivot
   ext(poly([[-0.6, 0.56], [-0.32, 0.56], [-0.3, 0.98], [-0.36, 1.1], [-0.47, 1.12], [-0.6, 1.0]]), 0.03, P, root, s * (HW + 0.018), 0.006);
 }
+for (const s of [-1, 1]) onSide(print(0.1, 0.04, (x, w, h) => { x.fillStyle = '#eef0f1'; x.fillRect(0, 0, w, h); x.fillStyle = '#c8202a'; x.fillRect(w * 0.05, h * 0.12, w * 0.9, h * 0.3); x.fillStyle = '#23272b'; x.fillRect(w * 0.05, h * 0.56, w * 0.7, h * 0.1); x.fillRect(w * 0.05, h * 0.76, w * 0.5, h * 0.1); }, root), -0.45, 0.86, HW + 0.0342, s);
+// Labels on the back, below the controls
+for (const [z, draw] of [[0.2, (x, w, h) => { x.fillStyle = '#f2f3f3'; x.fillRect(0, 0, w, h); x.fillStyle = '#23272b'; x.font = `600 ${h * 0.52}px Archivo, Arial, sans-serif`; x.textAlign = 'center'; x.fillText('95', w * 0.45, h * 0.88); x.font = `600 ${h * 0.2}px Archivo, Arial, sans-serif`; x.fillText('dB', w * 0.85, h * 0.88); x.fillText('LWA', w * 0.68, h * 0.3); }], [-0.2, (x, w, h) => { x.fillStyle = '#f2f3f3'; x.fillRect(0, 0, w, h); ['#c8202a', '#2a6fb0', '#2a6fb0', '#c8202a', '#e6b400', '#23272b', '#c8202a', '#23272b'].forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.arc(w * (0.15 + 0.235 * (i % 4)), h * (i < 4 ? 0.3 : 0.72), h * 0.13, 0, 7); x.fill(); }); }]]) { const q = print(0.11, 0.09, draw, root); q.position.set(-0.6, 0.93, z); q.rotation.set(0, -Math.PI / 2, 0); q.position.x = -0.5885; }
 // Operator's step
 box(0.3, 0.025, 0.56, P, root, -0.74, 0.3, 0, 0.005); for (let i = 0; i < 5; i++) for (let j = 0; j < 7; j++) { const o = add(slot(0.035, 0.05), DARK, root, -0.66 - i * 0.048 + 0.03, 0.3135, (j - 3) * 0.07); o.castShadow = false; }
 for (const s of [-1, 1]) box(0.24, 0.05, 0.03, P, root, -0.62, 0.28, s * 0.25, 0.005);
@@ -84,7 +91,7 @@ cyl(0.034, 0.03, K, root, -0.12, 1.135, -0.16, 24).rotation.x = 0; cyl(0.014, 0.
 tube([V(-0.46, 1.06, -0.2), V(-0.5, 1.16, -0.21), V(-0.55, 1.22, -0.21)], 0.022, G, root); cyl(0.03, 0.07, G, root, -0.47, 1.09, -0.2, 20).rotation.x = 0;
 for (const s of [-1, 1]) { box(0.07, 0.07, 0.003, STICKER, root, 0.42, 0.42, s * (HW + 0.0025), 0.0005); { const o = box(0.034, 0.034, 0.004, K, root, 0.42, 0.42, s * (HW + 0.003), 0.0005); o.rotation.z = Math.PI / 4; } box(0.1, 0.045, 0.003, PANEL, root, 0.0, 0.42, s * (HW + 0.0025), 0.0005); for (const x of [-0.045, 0.045]) cyl(0.005, 0.006, S, root, x, 0.42, s * (HW + 0.004), 6);
   for (const x of [-0.44, 0.45]) { const o = add(new THREE.TorusGeometry(0.02, 0.006, 8, 18), S, root, x, 0.245, s * (TZ + 0.095)); o.rotation.y = 0.3; } }
-{ const mud = crumbs(60, root); for (let i = 0; i < 60; i++) { const s = i % 2 ? 1 : -1; put(mud, i, -0.5 + 1.05 * hash(i, 71), 0.082 + 0.012 * hash(i, 72), s * (TZ + 0.06 * hash(i, 73)), 0.004 + 0.012 * hash(i, 74) ** 2); } }
+if (worked) { const mud = crumbs(60, root); for (let i = 0; i < 60; i++) { const s = i % 2 ? 1 : -1; put(mud, i, -0.5 + 1.05 * hash(i, 71), 0.082 + 0.012 * hash(i, 72), s * (TZ + 0.06 * hash(i, 73)), 0.004 + 0.012 * hash(i, 74) ** 2); } }
 
 // ---- Lift arms. Drawn lowered, relative to the rear pivot
 const AX = -0.44, AY = 1.02, AZ = 0.375, TIP = [1.3, -0.83];
@@ -93,7 +100,8 @@ for (const s of [-1, 1]) {
   ext(poly([[-0.06, -0.05], [-0.075, 0.03], [0, 0.085], [0.84, -0.075], [1.12, -0.14, 1.21, -0.38], [1.355, -0.8], [1.345, -0.885], [1.255, -0.875], [1.09, -0.44], [1.03, -0.27, 0.85, -0.235], [0.03, -0.085]]), 0.05, P, arms, s * AZ, 0.008);
   ext(poly([[0.52, -0.16], [0.68, -0.19], [0.64, -0.33], [0.55, -0.32]]), 0.07, P, arms, s * AZ, 0.006);
   for (const [x, y, r] of [[0, 0, 0.05], [0.595, -0.275, 0.032], [TIP[0], TIP[1], 0.036]]) { cyl(r, 0.085, G, arms, x, y, s * AZ); cyl(r * 0.55, 0.095, S, arms, x, y, s * AZ, 20); }
-  box(0.1, 0.055, 0.003, STICKER, arms, 0.86, -0.16, s * (AZ + 0.0265), 0.001).rotation.z = -0.24;
+  onSide(print(0.25, 0.055, (x, w, h) => { const u = w / 3; x.fillStyle = '#f0c800'; x.fillRect(0, 0, 2 * u, h); x.fillStyle = '#f2f3f3'; x.fillRect(2 * u, 0, u, h); x.strokeStyle = x.fillStyle = '#14171a'; x.lineWidth = h * 0.06; for (const c of [0.45, 1.5]) { x.beginPath(); x.moveTo(u * c, h * 0.16); x.lineTo(u * c + h * 0.4, h * 0.84); x.lineTo(u * c - h * 0.4, h * 0.84); x.closePath(); x.stroke(); x.fillRect(u * c - h * 0.04, h * 0.42, h * 0.08, h * 0.28); } x.strokeRect(2.1 * u, h * 0.1, 0.8 * u, h * 0.8); x.fillRect(2.2 * u, h * 0.28, 0.6 * u, h * 0.08); x.fillRect(2.2 * u, h * 0.48, 0.45 * u, h * 0.08); x.fillRect(2.2 * u, h * 0.68, 0.55 * u, h * 0.08); }, arms), 0.83, -0.155, AZ + 0.0262, s).rotation.z = s * -0.2;
+  onSide(print(0.36, 0.115, words('DOZER', '#f4f6f7', 0.98), arms), 0.4, -0.074, AZ + 0.0262, s).rotation.z = s * -0.187;
   // Hard lines along the top of the arm
   for (const k of [-0.012, 0.012]) tube([V(-0.02, 0.105, s * AZ + k), V(0.1, 0.085, s * AZ + k), V(0.45, 0.018, s * AZ + k), V(0.8, -0.05, s * AZ + k), V(0.86, -0.045, s * (AZ - 0.03) + k), V(0.9, -0.05, s * (AZ - 0.1) + k)], 0.007, S, arms);
 }
@@ -135,7 +143,7 @@ const setLoad = (fill, tiltBy, gone) => {
 // ---- Rams and hoses
 const lift = [ram(0.036), ram(0.036)], tilt = ram(0.042);
 for (const s of [-1, 1]) { ext(poly([[-0.58, 0.58], [-0.42, 0.58], [-0.43, 0.68], [-0.5, 0.7], [-0.57, 0.68]]), 0.05, P, root, s * (AZ - 0.02), 0.005); cyl(0.024, 0.1, S, root, -0.5, 0.635, s * AZ, 20);
-  for (let i = 0; i < 3; i++) tube([V(-0.52, 0.76 + i * 0.05, s * 0.345), V(-0.62 - i * 0.012, 0.77 + i * 0.05, s * 0.36), V(-0.7 - i * 0.012, 0.95, s * (0.37 + i * 0.012)), V(-0.66, 1.17 + i * 0.022, s * (0.37 + i * 0.012)), V(-0.54, 1.22 + i * 0.022, s * (AZ + i * 0.01 - 0.01)), V(-0.44, 1.12, s * AZ)], 0.012, HOSE, root); }
+  for (let i = 0; i < 3; i++) hose([V(-0.52, 0.76 + i * 0.05, s * 0.345), V(-0.62 - i * 0.012, 0.77 + i * 0.05, s * 0.36), V(-0.7 - i * 0.012, 0.95, s * (0.37 + i * 0.012)), V(-0.66, 1.17 + i * 0.022, s * (0.37 + i * 0.012)), V(-0.54, 1.22 + i * 0.022, s * (AZ + i * 0.01 - 0.01)), V(-0.44, 1.12, s * AZ)], 0.0115, root); }
 
 // ---- Soil
 const PX = 2.12, TURN = rad(-44), HEAPX = 1.76, pile = heapOf({ parent: ground, x: PX, z: 0, seed: 3, count: 420, rx: 0.62, rz: 0.72, h: 0.46, grain: 0.62 });
@@ -185,9 +193,9 @@ function draw(t) {
   scene.updateMatrixWorld(true); smoke(t, at(root, -0.57, 1.24, -0.21), 0.26 + 0.6 * (ease(t, 0.06, 0.14) - ease(t, 0.26, 0.34)) + 0.35 * (ease(t, 0.36, 0.44) - ease(t, 0.54, 0.62)), [-0.1, 0.42, 0]); billow(t);
   [-1, 1].forEach((s, i) => aim(lift[i], at(root, -0.5, 0.635, s * AZ), at(arms, 0.595, -0.275, s * AZ), 0.5));
   aim(tilt, at(arms, HX, HY), at(bucket, TX, TY), 0.46);
-  render(cam);
+  shoot(cam);
 }
-if (worked) real({ scene, frame: root });
+if (worked) real({ scene, frame: root, clean: true });
 // How it works: the arms lift, and the bucket rolls back to carry and forward to tip. The bucket stays level as it rises
 const moving = (() => {
   const low = (r, p) => AY + TIP[0] * Math.sin(r) + TIP[1] * Math.cos(r) + Math.min(LIP * Math.sin(p) + floorY * Math.cos(p), 0.1 * Math.sin(p) + floorY * Math.cos(p));

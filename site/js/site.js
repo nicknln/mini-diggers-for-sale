@@ -1,3 +1,7 @@
+// Movement is off for anyone whose device asks for less of it
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add(still ? 'still' : 'motion');
+
 // Phone menu
 const button = document.getElementById('menu-button'), menu = document.getElementById('menu'), bar = document.querySelector('.bar');
 const setMenu = (open) => { menu.hidden = !open; button.setAttribute('aria-expanded', open); button.textContent = open ? 'Close' : 'Menu'; };

@@ -18,6 +18,17 @@ for script in (*HERE.glob("web/*.js"), *HERE.glob("models/*.js")):
     shutil.copy(script, OUT / "js" / script.name)
 (OUT / "js/ask.js").write_text((HERE / "web/ask.js").read_text().replace("sales@sebmm.co.uk", details["email"]).replace("07901 863 646", details["phone"]))
 
+# The chat only answers from these, and leaves out anything sold
+KEEP = ("slug", "name", "section", "price", "in_stock", "specs", "comes", "runs", "finance", "options")
+words = data["content"]
+facts = {
+    "machines": [{k: m[k] for k in KEEP if m.get(k) is not None} for m in data["machines"] if not m.get("sold")],
+    "types": {k: {"name": t["name"], "note": t.get("note", "")} for k, t in words["types"].items()},
+    "phone": details["phone"], "email": details["email"], "hours": details["hours"], "used": words["types"]["used"]["line"],
+    "deliver": words["delivery_page"]["deliver"][1], "collect": words["delivery_page"]["collect"][1],
+}
+(OUT / "js/chat.js").write_text("const FACTS = " + json.dumps(facts, ensure_ascii=False, separators=(",", ":")) + ";\n" + (HERE / "web/chat.js").read_text())
+
 pages = site.pages()
 for old in OUT.glob("*.html"):
     old.unlink()

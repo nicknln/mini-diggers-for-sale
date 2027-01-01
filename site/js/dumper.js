@@ -3,13 +3,15 @@ import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { turntable } from './turn.js';
 import { real } from './real.js';
+import { outdoors } from './sky.js';
 
 export const SECONDS = 22;
 
 export function createDumper(canvas) {
 const { scene, render, mat, K, T, S, G, SEAT, DIRT, V, add, poly, ext, box, cyl, tube, ram, aim, at, rad, ease, hash, fbm, crumbs, put, heapOf, floor, patch, exhaust, dust, prints, jolt } = createStage(canvas);
 const YARD = canvas.dataset.scene === 'yard', lugs = [], hubs = []; // YARD: at work on the home page
-const Y = mat('#f7a900', 0.36, { clearcoat: 0.4, clearcoatRoughness: 0.15 }), YD = mat('#f7a900', 0.4, { clearcoat: 0.3, side: THREE.DoubleSide }), BK = mat('#1b1f24', 0.36, { clearcoat: 0.6, clearcoatRoughness: 0.2 }), TF = BK, IRON = BK, SILVER = mat('#b9c0c6', 0.36, { metalness: 0.75 }), PAPER = mat('#eef0f1', 0.5, { clean: true }), DARK = mat('#0b0d0f', 0.9, { clean: true });
+const Y = mat('#f7a900', 0.36, { clearcoat: 0.4, clearcoatRoughness: 0.15 }), YD = mat('#f7a900', 0.4, { clearcoat: 0.3, side: THREE.DoubleSide }), BK = mat('#0d0f12', 0.36, { clearcoat: 0.6, clearcoatRoughness: 0.2 }), TF = BK, IRON = BK, SILVER = mat('#b9c0c6', 0.36, { metalness: 0.75 }), PAPER = mat('#eef0f1', 0.5, { clean: true }), DARK = mat('#0b0d0f', 0.9, { clean: true });
+const shoot = outdoors({ render, scene, size: 2.6, mid: [0.6, 1, 0] });
 const root = new THREE.Group(); scene.add(root);
 const mover = new THREE.Group(); mover.scale.setScalar(0.6); root.add(mover);
 // Rounded panels, for the engine cover and control pod
@@ -92,7 +94,7 @@ cyl(0.018, 0.75, BK, top, 0.14, 0.665, 0);
 { const sh = new THREE.Group(); sh.position.set(0.8, 0.1, 0); top.add(sh); const W = 0.7;
   ext(poly([[0.0, 0.2], [0.05, 0.23], [0.06, 0.215], [0.025, 0.18], [0.03, 0.0], [0.1, -0.07], [0.42, -0.082], [0.42, -0.094], [0.09, -0.09], [0.015, -0.01]]), W, BK, sh, 0, 0.002);
   for (const s of [-1, 1]) { ext(poly([[0.0, 0.2], [0.05, 0.23], [0.14, 0.17], [0.42, -0.06], [0.42, -0.094], [0.09, -0.09], [0.015, -0.01]]), 0.01, BK, sh, s * (W / 2 - 0.005), 0.002); ext(poly([[0.03, 0.2], [0.03, 0.02], [0.13, -0.06], [0.2, 0.03]]), 0.012, BK, sh, s * 0.17, 0.002); }
-  box(0.06, 0.012, W, SILVER, sh, 0.39, -0.086, 0, 0.003); for (const z of [-0.2, 0.2]) cyl(0.012, 0.03, S, sh, 0.12, 0.02, z, 6);
+  box(0.06, 0.012, W, BK, sh, 0.39, -0.086, 0, 0.003); for (const z of [-0.2, 0.2]) cyl(0.012, 0.03, S, sh, 0.12, 0.02, z, 6);
 }
 floor(-0.004, 0.24); for (const s of [-1, 1]) patch(mover, 0, -0.002, s * TZ, 2.3, 0.6, 0.6, 0.55); patch(root, 0.1, -0.003, 0, 1.9, 1.0, 0.36, 0.3);
 // How it works: the scissor frame lifts the skip and shovel together, and the skip tips forward over its front edge
@@ -108,7 +110,7 @@ const pipes = [-0.05, -0.02, 0.05].map((z) => { const o = tube([V(0, 0, 0), V(0,
 function hoses(back, y) { for (const { o, z } of pipes) { const a = V(-0.38, 0.47 - Math.abs(z) * 0.3, z), b = V(0.2, 0.5 + y, z * 1.4), c = new THREE.CatmullRomCurve3([a, V(-0.3 + 0.06 * y, 0.455 + 0.1 * y, z), V(-0.02 + 0.1 * y, 0.455 + 0.22 * y, z * 1.2), V(0.12, 0.48 + 0.72 * y, z * 1.4), b]); o.geometry.dispose(); o.geometry = new THREE.TubeGeometry(c, 30, 0.011, 8); } }
 moving.pose({}); // put the rams and hoses in place before the machine is measured
 if (YARD) return working();
-return turntable({ scene, render, ground: root, keep: [...root.children], moving });
+return turntable({ scene, render, ground: root, keep: [...root.children], moving, bright: 1.45 });
 
 // ---- At work: it brings a skip of soil in, lifts it, tips it on the heap and goes back for more
 function working() {
@@ -139,8 +141,8 @@ function working() {
     drops.forEach((d, i) => { const age = (t - d.s) * SECONDS; let size = 0, px = 0, y = 0; if (age > 0 && age < 1) { const [lx, ly] = lip(d.s); px = lx - 0.04 + d.vx * age * Math.exp(-0.5 * age); y = ly + 0.02 + d.vy * age - 4.6 * age * age; if (y > Math.max(0, heap.height(px - PX, d.z)) * grown(t)) size = d.size; } put(falling, i, px, y, d.z, size, age * 5); }); falling.instanceMatrix.needsUpdate = true;
     for (let i = 0; i < ROLL; i++) { const u = (t - 0.47 - 0.08 * hash(i, 51)) * SECONDS / (0.6 + 0.7 * hash(i, 52)), a = hash(i, 53) * 6.283, q = 0.1 + (0.55 + 0.68 * hash(i, 54)) * (1 - (1 - clamp(u)) ** 2), hx = 0.6 * q * Math.cos(a), hz = 0.66 * q * Math.sin(a), size = (0.004 + 0.014 * hash(i, 55) ** 3) * (u > 0 ? 1 - ease(t, 0.9, 1) : 0); put(rolling, i, PX + hx * grown(t), Math.max(0, heap.height(hx, hz)) * grown(t) + size * 0.5, hz * grown(t), size, q * 14); } rolling.instanceMatrix.needsUpdate = true;
     const pace = Math.abs(go(t + 0.004) - go(t - 0.004)) * 60; smoke(t, at(root, -0.62, 0.62, 0.22), 0.16 + 0.2 * Math.min(1, pace) + 0.25 * (ease(t, 0.2, 0.24) - ease(t, 0.33, 0.36)), [-0.14, 0.3, 0]); billow(t);
-    render(cam); };
-  real({ scene, frame: root });
+    shoot(cam); };
+  real({ scene, frame: root, clean: true });
   return { draw };
 }
 }

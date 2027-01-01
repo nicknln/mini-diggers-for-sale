@@ -11,7 +11,7 @@ The website for Mini Diggers For Sale (SEBMM Limited).
   - `models/` has the 3D machines.
   - `spare-photos/` has yard photos the site doesn't use at the moment. To use one, move it to `site/img/`.
 - Each machine in `content.json` has `"in_stock": true`. Change it to `false` to take the "In stock" label off.
-- When a machine sells, change its `"status"` from `"live"` to `"sold"`.
+- When a machine sells, add `"sold": true` to it.
 - A machine can also have `"good_for"` (a list of jobs) and `"runs"` (other attachments it can use). Both show on its page.
 
 ## Rebuild the site
