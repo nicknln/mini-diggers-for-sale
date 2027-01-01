@@ -2,9 +2,13 @@
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { turntable } from './turn.js';
+import { real } from './real.js';
+
+export const SECONDS = 22;
 
 export function createDumper(canvas) {
-const { scene, render, mat, K, T, S, G, SEAT, V, add, poly, ext, box, cyl, tube, ram, aim, at, floor, patch } = createStage(canvas);
+const { scene, render, mat, K, T, S, G, SEAT, DIRT, V, add, poly, ext, box, cyl, tube, ram, aim, at, rad, ease, hash, fbm, crumbs, put, heapOf, floor, patch, exhaust, dust, prints, jolt } = createStage(canvas);
+const YARD = canvas.dataset.scene === 'yard', lugs = [], hubs = []; // YARD: at work on the home page
 const Y = mat('#f7a900', 0.36, { clearcoat: 0.4, clearcoatRoughness: 0.15 }), YD = mat('#f7a900', 0.4, { clearcoat: 0.3, side: THREE.DoubleSide }), BK = mat('#1b1f24', 0.36, { clearcoat: 0.6, clearcoatRoughness: 0.2 }), TF = BK, IRON = BK, SILVER = mat('#b9c0c6', 0.36, { metalness: 0.75 }), PAPER = mat('#eef0f1', 0.5, { clean: true }), DARK = mat('#0b0d0f', 0.9, { clean: true });
 const root = new THREE.Group(); scene.add(root);
 const mover = new THREE.Group(); mover.scale.setScalar(0.6); root.add(mover);
@@ -26,9 +30,9 @@ for (const s of [-1, 1]) {
   const band = new THREE.Shape(), hole = new THREE.Path(), r2 = R - 0.045;
   band.absarc(L, 0, R, -Math.PI / 2, Math.PI / 2); band.absarc(-L, 0, R, Math.PI / 2, Math.PI * 1.5); hole.absarc(L, 0, r2, -Math.PI / 2, Math.PI / 2); hole.absarc(-L, 0, r2, Math.PI / 2, Math.PI * 1.5); band.holes.push(hole);
   ext(band, TW, T, t, 0, 0.008);
-  for (let i = 0; i < N; i++) for (const k of [-1, 1]) { const [x, y, q] = onTrack(((i + (k > 0 ? 0.5 : 0)) % N) * per / N, R + 0.016), b = box(0.062, 0.042, TW / 2 + 0.012, T, t, x, y, k * TW / 4, 0.008); b.rotation.z = q; }
+  for (let i = 0; i < N; i++) for (const k of [-1, 1]) { const [x, y, q] = onTrack(((i + (k > 0 ? 0.5 : 0)) % N) * per / N, R + 0.016), b = box(0.062, 0.042, TW / 2 + 0.012, T, t, x, y, k * TW / 4, 0.008); b.rotation.z = q; lugs.push([b, ((i + (k > 0 ? 0.5 : 0)) % N) * per / N]); }
   ext(poly([[-0.56, -0.15], [0.6, -0.15], [0.55, 0.13], [-0.56, 0.13]]), TW - 0.05, TF, t);
-  for (const x of [-L, L]) { cyl(0.19, TW - 0.05, IRON, t, x, 0); cyl(0.12, 0.03, K, t, x, 0, s * (TW / 2 - 0.02)); cyl(0.05, 0.05, SILVER, t, x, 0, s * (TW / 2 - 0.015)); for (let i = 0; i < 6; i++) cyl(0.013, 0.02, S, t, x + 0.09 * Math.cos(i * 1.0472), 0.09 * Math.sin(i * 1.0472), s * (TW / 2 - 0.002), 6); }
+  for (const x of [-L, L]) { cyl(0.19, TW - 0.05, IRON, t, x, 0); cyl(0.12, 0.03, K, t, x, 0, s * (TW / 2 - 0.02)); cyl(0.05, 0.05, SILVER, t, x, 0, s * (TW / 2 - 0.015)); const hub = new THREE.Group(); hub.position.x = x; t.add(hub); hubs.push(hub); for (let i = 0; i < 6; i++) cyl(0.013, 0.02, S, hub, 0.09 * Math.cos(i * 1.0472), 0.09 * Math.sin(i * 1.0472), s * (TW / 2 - 0.002), 6); }
   for (const x of [-0.4, 0, 0.4]) cyl(0.065, TW - 0.03, G, t, x, -0.15);
   for (const x of [-0.42, 0.5]) cyl(0.014, 0.014, S, t, x, 0.07, s * (TW / 2 - 0.02), 6);
   box(0.1, 0.05, 0.006, PAPER, t, -0.24, 0.02, s * (TW / 2 - 0.02), 0.001);
@@ -103,5 +107,40 @@ const RISE = 0.5, moving = { channels: ['lift', 'tip'], pose: ({ lift: u = 0, ti
 const pipes = [-0.05, -0.02, 0.05].map((z) => { const o = tube([V(0, 0, 0), V(0, 0.1, 0), V(0, 0.2, 0)], 0.011, T, root); o.userData.shade = true; return { o, z }; });
 function hoses(back, y) { for (const { o, z } of pipes) { const a = V(-0.38, 0.47 - Math.abs(z) * 0.3, z), b = V(0.2, 0.5 + y, z * 1.4), c = new THREE.CatmullRomCurve3([a, V(-0.3 + 0.06 * y, 0.455 + 0.1 * y, z), V(-0.02 + 0.1 * y, 0.455 + 0.22 * y, z * 1.2), V(0.12, 0.48 + 0.72 * y, z * 1.4), b]); o.geometry.dispose(); o.geometry = new THREE.TubeGeometry(c, 30, 0.011, 8); } }
 moving.pose({}); // put the rams and hoses in place before the machine is measured
+if (YARD) return working();
 return turntable({ scene, render, ground: root, keep: [...root.children], moving });
+
+// ---- At work: it brings a skip of soil in, lifts it, tips it on the heap and goes back for more
+function working() {
+  const ground = new THREE.Group(); ground.rotation.y = rad(-30); scene.add(ground); ground.add(root);
+  const cam = new THREE.PerspectiveCamera(10.7, 4 / 3, 0.1, 100); cam.position.set(0.62, 4.05, 15.5); cam.lookAt(0.62, 0.8, 0);
+  // Soil in the skip: a sheet that follows the sloping sides, and slides out towards the front lip
+  const base = (x) => x < B0[0] ? A[1] + (B0[1] - A[1]) * (x - A[0]) / (B0[0] - A[0]) : x < B1[0] ? B0[1] + (B1[1] - B0[1]) * (x - B0[0]) / (B1[0] - B0[0]) : B1[1] + (F[1] - B1[1]) * (x - B1[0]) / (F[0] - B1[0]), half = (y) => Wb + (Wt - Wb) * Math.min(1, Math.max(0, (y - 0.59) / 0.36));
+  const NX = 40, NZ = 30, sg = new THREE.PlaneGeometry(1, 1, NZ, NX), sp = sg.attributes.position, su = sg.attributes.uv, soil = add(sg, DIRT, skip), BITS = 130, bits = crumbs(BITS, skip), X1 = A[0] + 0.02, X2 = F[0] - 0.015, grid = [];
+  for (let i = 0; i < sp.count; i++) { const x = X1 + (X2 - X1) * (0.5 - sp.getY(i)), v = -2 * sp.getX(i); grid.push([x, v, fbm(x * 8 + 5, v * 3 + 5) - 0.47]); su.setXY(i, x * 1.3, v * 0.45); }
+  const level = (x, v, lump, gone) => { const low = base(x), bow = (1 - Math.abs(v) ** 2.6) * Math.sin(Math.PI * Math.min(1, Math.max(0, (x - X1) / (X2 - X1)))) ** 0.7, full = 0.9 + 0.13 * bow + 0.1 * lump, back = X1 - 0.25 + (X2 - X1 + 0.3) * gone, u = Math.min(1, Math.max(0, (x - back + 0.25 * lump) / 0.25)); return low + Math.max(0, full - low) * (gone > 0 ? u * u * (3 - 2 * u) * (1 - 0.55 * gone) : 1); };
+  const seeds = Array.from({ length: BITS }, (_, i) => [X1 + 0.06 + (X2 - X1 - 0.12) * hash(i, 31), 1.8 * hash(i, 33) - 0.9, 0.005 + 0.019 * hash(i, 32) ** 3]); let had = -1;
+  const setSoil = (gone) => { soil.visible = bits.visible = gone < 0.999; if (!soil.visible || gone === had) return; had = gone;
+    grid.forEach(([x, v, lump], i) => { const y = level(x, v, lump, gone); sp.setXYZ(i, x, y, v * half(y) * 0.985); }); sp.needsUpdate = true; sg.computeVertexNormals();
+    seeds.forEach(([x, v, size], i) => { const y = level(x, v, 0, gone); put(bits, i, x, y + size * 0.3, v * half(y) * 0.95, y - base(x) > 0.03 ? size : 0); }); bits.instanceMatrix.needsUpdate = true; };
+  // The cycle. Driving slows to a stop and pulls away gently
+  const AWAY = -3.3, clamp = (u) => Math.min(1, Math.max(0, u)), go = (t) => AWAY * ((1 - clamp(t / 0.19)) ** 2 + clamp((t - 0.655) / 0.3) ** 2);
+  const up = (t) => ease(t, 0.2, 0.36) - ease(t, 0.64, 0.79), over = (t) => ease(t, 0.375, 0.5) - ease(t, 0.575, 0.67), out = (t) => t > 0.97 ? 0 : ease(t, 0.415, 0.545);
+  const lip = (t) => { const a = -0.96 * over(t); return [HINGE[0] + 0.34 * Math.cos(a) - 0.33 * Math.sin(a), HINGE[1] + RISE * up(t) + 0.34 * Math.sin(a) + 0.33 * Math.cos(a)]; };
+  const PX = 1.74, heap = heapOf({ parent: ground, x: PX, z: 0, seed: 9, count: 380, rx: 0.6, rz: 0.66, h: 0.44, grain: 0.7 }), grown = (t) => 0.8 + 0.13 * (ease(t, 0.45, 0.56) + (t < 0.44 ? 1 - ease(t, 0, 0.42) : 0));
+  const FALL = 520, falling = crumbs(FALL, ground), drops = Array.from({ length: FALL }, (_, i) => ({ s: 0.43 + 0.115 * (hash(i, 41) + hash(i, 46)) / 2, z: 0.6 * (hash(i, 42) - 0.5), vx: 1.25 + 0.75 * hash(i, 44), vy: -0.35 - 0.3 * hash(i, 47), size: 0.006 + 0.03 * hash(i, 45) ** 2.8 }));
+  const ROLL = 90, rolling = crumbs(ROLL, ground), smoke = exhaust(ground, SECONDS, '#74787c');
+  const billow = dust(ground, SECONDS, '#a98d6d', Array.from({ length: 30 }, (_, i) => [0.455 + 0.085 * hash(i, 81), PX + 0.4 * (hash(i, 82) - 0.5), 0.12 + 0.2 * hash(i, 83), 0.6 * (hash(i, 84) - 0.5), 0.34 + 0.25 * hash(i, 85), 0.34]));
+  for (const s of [-1, 1]) prints(ground, -3.2, 0.5, s * TZ * 0.6, 0.18, 0.068, 0.15); floor(0, 0.3);
+  const draw = (t) => { t = ((t % 1) + 1) % 1; const x = go(t), sec = t * SECONDS, k = over(t), laden = 1 - out(t);
+    root.position.set(x, 0.0008 * Math.sin(sec * 70), 0); root.rotation.z = -0.008 * k * laden + 0.012 * jolt(t, 0.185, SECONDS, 8) + 0.008 * jolt(t, 0.5, SECONDS, 9);
+    lugs.forEach(([b, d]) => { const [a, y, q] = onTrack((((d + x / 0.6) % per) + per) % per, R + 0.016); b.position.x = a; b.position.y = y; b.rotation.z = q; }); hubs.forEach((h) => { h.rotation.z = -x / 0.6 / R; });
+    scene.updateMatrixWorld(true); moving.pose({ lift: up(t), tip: k }); setSoil(out(t)); heap.group.scale.setScalar(grown(t));
+    drops.forEach((d, i) => { const age = (t - d.s) * SECONDS; let size = 0, px = 0, y = 0; if (age > 0 && age < 1) { const [lx, ly] = lip(d.s); px = lx - 0.04 + d.vx * age * Math.exp(-0.5 * age); y = ly + 0.02 + d.vy * age - 4.6 * age * age; if (y > Math.max(0, heap.height(px - PX, d.z)) * grown(t)) size = d.size; } put(falling, i, px, y, d.z, size, age * 5); }); falling.instanceMatrix.needsUpdate = true;
+    for (let i = 0; i < ROLL; i++) { const u = (t - 0.47 - 0.08 * hash(i, 51)) * SECONDS / (0.6 + 0.7 * hash(i, 52)), a = hash(i, 53) * 6.283, q = 0.1 + (0.55 + 0.68 * hash(i, 54)) * (1 - (1 - clamp(u)) ** 2), hx = 0.6 * q * Math.cos(a), hz = 0.66 * q * Math.sin(a), size = (0.004 + 0.014 * hash(i, 55) ** 3) * (u > 0 ? 1 - ease(t, 0.9, 1) : 0); put(rolling, i, PX + hx * grown(t), Math.max(0, heap.height(hx, hz)) * grown(t) + size * 0.5, hz * grown(t), size, q * 14); } rolling.instanceMatrix.needsUpdate = true;
+    const pace = Math.abs(go(t + 0.004) - go(t - 0.004)) * 60; smoke(t, at(root, -0.62, 0.62, 0.22), 0.16 + 0.2 * Math.min(1, pace) + 0.25 * (ease(t, 0.2, 0.24) - ease(t, 0.33, 0.36)), [-0.14, 0.3, 0]); billow(t);
+    render(cam); };
+  real({ scene, frame: root });
+  return { draw };
+}
 }

@@ -594,8 +594,20 @@
      "Up to 30%"
     ],
     [
+     "Hydraulic flow",
+     "18 litres a minute"
+    ],
+    [
      "Lights",
      "LED work lights"
+    ],
+    [
+     "Control lock",
+     "Yes, so the levers can’t be knocked"
+    ],
+    [
+     "Storage",
+     "Box behind the seat"
     ]
    ],
    "comes": [
@@ -669,11 +681,15 @@
    "specs": [
     [
      "Width",
-     "900 to 1,200 mm"
+     "912 mm"
+    ],
+    [
+     "Track width",
+     "Adjusts from 900 to 1,200 mm"
     ],
     [
      "Weight",
-     "1,000 kg"
+     "1,115 kg"
     ],
     [
      "Digs to",
@@ -893,11 +909,15 @@
    "specs": [
     [
      "Width",
-     "900 to 1,200 mm"
+     "912 mm"
+    ],
+    [
+     "Track width",
+     "Adjusts from 900 to 1,200 mm"
     ],
     [
      "Weight",
-     "1,000 kg"
+     "1,142 kg"
     ],
     [
      "Digs to",
@@ -917,15 +937,27 @@
     ],
     [
      "Transport height",
-     "2.17 m"
+     "2.2 m"
     ],
     [
      "Transport length",
-     "2,367 mm"
+     "2,306 mm"
+    ],
+    [
+     "Machine weight",
+     "1,060 kg without a driver"
+    ],
+    [
+     "Boom",
+     "Swings 74° left and 47° right"
     ],
     [
      "Digging force",
      "9.2 kN"
+    ],
+    [
+     "Standard bucket",
+     "300 mm wide"
     ],
     [
      "Engine",
@@ -933,7 +965,7 @@
     ],
     [
      "Fuel",
-     "Diesel"
+     "Diesel, about 0.8 to 1.2 litres an hour"
     ],
     [
      "Model year",
@@ -950,6 +982,10 @@
     [
      "Slopes",
      "Up to 30%"
+    ],
+    [
+     "Hydraulic flow",
+     "18 litres a minute"
     ],
     [
      "Roof",
@@ -987,7 +1023,7 @@
     "Landscaping and garden work"
    ],
    "runs": "An auger, a rake, or extra trenching and grading buckets.",
-   "specs_note": "Sizes and performance are Rippa’s published figures for the R10. Ask us if you need one confirmed for this machine."
+   "specs_note": "Sizes and performance are Rippa’s published figures for the R10. Weight is ready to work, with a driver. Ask us if you need one confirmed for this machine."
   },
   {
    "slug": "rippa-r13-pro",
@@ -996,7 +1032,7 @@
    "in_stock": true,
    "name": "Rippa R13 Pro",
    "price": 9850,
-   "description": "Our biggest and deepest-digging Rippa, for driveways, drainage and light groundworks. It digs down to 1.97 m and reaches 3.5 m, so you move the machine less often.\n\nThe three-cylinder Kubota engine gives 10.2 kW, our most powerful Rippa. Two speeds let you work slowly, then cross the site faster.\n\nSteel tracks stand up to rough ground. Put boards down first to protect paving or grass. The track motors are hidden, which helps protect them from knocks.",
+   "description": "Our biggest and deepest-digging Rippa, for driveways, drainage and light groundworks. It digs down to 1.97 m and reaches 3.5 m, so you move the machine less often.\n\nThe three-cylinder Kubota engine gives 10.2 kW, our most powerful Rippa. Two speeds let you work slowly, then cross the site faster.\n\nThe steel tracks stand up to rough ground, and their rubber pads are kinder to paving. Put boards down first on grass or soft ground. The track motors are hidden, which helps protect them from knocks.",
    "photos": [
     {
      "src": "img/d-r13-1.webp",
@@ -1035,7 +1071,7 @@
     ],
     [
      "Weight",
-     "1,200 kg"
+     "1,355 kg"
     ],
     [
      "Digs to",
@@ -1062,8 +1098,20 @@
      "2,250 mm"
     ],
     [
+     "Machine weight",
+     "1,280 kg without a driver"
+    ],
+    [
+     "Boom",
+     "Swings 105° in total"
+    ],
+    [
      "Digging force",
      "9.8 kN"
+    ],
+    [
+     "Standard bucket",
+     "400 mm wide"
     ],
     [
      "Engine",
@@ -1079,11 +1127,15 @@
     ],
     [
      "Tracks",
-     "Steel"
+     "Steel, with rubber pads"
     ],
     [
      "Track width",
      "Adjusts from 755 to 995 mm"
+    ],
+    [
+     "Front roll bar",
+     "Folds down"
     ],
     [
      "Speeds",
@@ -1111,7 +1163,7 @@
     "Light groundworks"
    ],
    "runs": "Buckets, a breaker, an auger, a rake or a compaction plate.",
-   "specs_note": "Sizes and performance are Rippa’s published figures for the R13. Ask us if you need one confirmed for this machine."
+   "specs_note": "Sizes and performance are Rippa’s published figures for the R13. Weight is ready to work, with a driver. Ask us if you need one confirmed for this machine."
   },
   {
    "slug": "dozer-r480",

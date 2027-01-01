@@ -8,7 +8,7 @@ document.addEventListener('click', (e) => { if (!e.target.closest('.bar')) setMe
 bar.addEventListener('focusout', (e) => { if (e.relatedTarget && !bar.contains(e.relatedTarget)) setMenu(false); });
 
 // 3D machines: loaded when nearly on screen, run only while visible, can be paused
-const MACHINES = { digger: { file: './digging-digger.js', make: 'createDigger', start: 0.4 }, loader: { file: './loader.js', make: 'createLoader', start: 0.36 }, tractor: { file: './tractor.js', make: 'createTractor', start: 0.2 }, forklift: { file: './forklift.js', make: 'createForklift', start: 0.32 }, bucket: { file: './bucket.js', make: 'createBucket', start: 0.45 } };
+const MACHINES = { digger: { file: './digging-digger.js', make: 'createDigger', start: 0.4 }, loader: { file: './loader.js', make: 'createLoader', start: 0.36 }, tractor: { file: './tractor.js', make: 'createTractor', start: 0.2 }, forklift: { file: './forklift.js', make: 'createForklift', start: 0.32 }, bucket: { file: './bucket.js', make: 'createBucket', start: 0.45 }, dumper: { file: './dumper.js', make: 'createDumper', start: 0.46 }, generator: { file: './generator.js', make: 'createGenerator', start: 0.3 } };
 document.querySelectorAll('[data-machine]').forEach((box) => {
   const { file, make, start } = MACHINES[box.dataset.machine], canvas = box.querySelector('canvas'), toggle = box.querySelector('button');
   let rig, seconds = 1, playing = !still, visible = false, clock = 0, last = 0, raf = 0;

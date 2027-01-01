@@ -164,7 +164,7 @@ for (let i = 0; i < 4; i++) { const o = cyl(0.016, 0.1, mat('#1f7fd6', 0.4), bod
 
 // ---- The field: a cut block of turf, with the grass running back under the tractor
 const OPEN = canvas.dataset.scene === 'field', RUN = 4.95; // OPEN: a whole field with a hedge, for the soft-edged background
-const LEN = OPEN ? 8 : RUN, X0 = OPEN ? -3.7 : -2.95, WIDE = OPEN ? 4.6 : 2.5, Z0 = OPEN ? -2.3 : -1.42, DEEP = 0.13, slab = new THREE.Group(); ground.add(slab);
+const LEN = OPEN ? 8 : RUN, X0 = OPEN ? -3.7 : -2.95, WIDE = OPEN ? 5.9 : 2.5, Z0 = OPEN ? -2.3 : -1.42, DEEP = 0.13, slab = new THREE.Group(); ground.add(slab);
 const turfTex = (() => { const n = 512, c = Object.assign(document.createElement('canvas'), { width: n, height: n }), x = c.getContext('2d'), d = x.createImageData(n, n);
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const u = i / n, v = j / n, a = fbm(u * 6, v * 6, 3, 6), b = fbm(u * 60, v * 60, 2, 60), l = Math.min(1, Math.max(0, 0.9 * a + 0.9 * b - 0.35)), k = 4 * (j * n + i); d.data[k] = 44 + 50 * l; d.data[k + 1] = 66 + 62 * l; d.data[k + 2] = 22 + 24 * l; d.data[k + 3] = 255; }
   x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; })();
@@ -177,7 +177,7 @@ let rest, hedge;
 if (OPEN) {
   front.visible = end.visible = top.visible = false;
   const n = 1024, c = Object.assign(document.createElement('canvas'), { width: n, height: n }), x = c.getContext('2d'); x.fillStyle = '#5d7a35'; x.fillRect(0, 0, n, n);
-  for (let i = 0; i < 60000; i++) { const u = hash(i, 21) * n, v = hash(i, 22) * n, k = fbm(u / n * 5, v / n * 5, 3, 5), l = 0.55 + 0.75 * k + 0.45 * (hash(i, 23) - 0.5); x.strokeStyle = `rgb(${86 * l},${124 * l},${46 * l})`; x.lineWidth = 1.6; x.beginPath(); x.moveTo(u, v); x.lineTo(u + (hash(i, 24) - 0.5) * 8, v - 5 - 10 * hash(i, 25)); x.stroke(); }
+  for (let i = 0; i < 60000; i++) { const u = hash(i, 21) * n, v = hash(i, 22) * n, k = fbm(u / n * 5, v / n * 5, 3, 5), q = Math.min(1, Math.max(0, (fbm(u / n * 9 + 3, v / n * 9, 3, 9) - 0.4) * 2.6)), l = 0.52 + 0.8 * k + 0.55 * (hash(i, 23) - 0.5), dry = hash(i, 26) < 0.05 + 0.16 * q ? 1 : 0; x.strokeStyle = `rgb(${(74 + 30 * q + 66 * dry) * l},${(112 + 8 * q + 18 * dry) * l},${(38 + 30 * dry) * l})`; x.lineWidth = 1.1 + 1.2 * hash(i, 27); x.beginPath(); x.moveTo(u, v); x.lineTo(u + (hash(i, 24) - 0.5) * 8, v - 5 - 10 * hash(i, 25)); x.stroke(); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; t.repeat.set(60 / RUN, 60 / RUN); rest = t;
   const o = add(new THREE.PlaneGeometry(60, 60), mat('#ffffff', 1, { map: t }), slab, 0, -0.006, 0); o.rotation.x = -Math.PI / 2; o.castShadow = false;
   hedge = new THREE.TextureLoader().load(new URL('../img/hedge.webp', import.meta.url).href); hedge.colorSpace = THREE.SRGBColorSpace; hedge.wrapS = THREE.RepeatWrapping; hedge.anisotropy = 16; hedge.repeat.set(4, 1);
@@ -204,7 +204,7 @@ const field = (count, seed0) => {
       float rolled = max(band(z, 0.58, 0.11) * smoothstep(1.04, 0.92, x), band(z, 0.60, 0.16) * smoothstep(-0.74, -0.9, x)) * (1.0 - mown);
       float edge = smoothstep(0.0, 0.12, x - (${X0.toFixed(2)})) * smoothstep(0.0, 0.12, ${(X0 + LEN).toFixed(2)} - x);
       ${OPEN ? `edge *= step(fract(aB.y * 7.31), smoothstep(0.0, 1.3, ${(Z0 + WIDE).toFixed(2)} - z)) * step(fract(aB.x * 9.17), smoothstep(0.0, 1.6, ${(X0 + LEN).toFixed(2)} - x)) * step(fract(aB.w * 5.7), smoothstep(0.0, 0.9, z - (${Z0.toFixed(2)})));` : ''}
-      float tall = 0.25 * aA.z, shortH = 0.036 + 0.018 * aB.x, h = mix(tall, shortH, mown);
+      float tall = 0.25 * aA.z, shortH = 0.036 + 0.018 * aB.x + ${OPEN ? '0.055 * smoothstep(0.42, 0.75, aB.z) * aB.x' : '0.0'}, h = mix(tall, shortH, mown);
       float lean = (0.12 + 0.62 * aB.y * aB.y) * (1.0 - 0.6 * mown), sway = 0.08 * sin(uTime * 2.1 + x * 1.7 + z * 2.3 + aA.w) * (1.0 - mown);
       float push = smoothstep(1.95, 1.6, x) * smoothstep(1.35, 1.6, x) * (1.0 - smoothstep(0.2, 0.3, abs(z))) * (1.0 - mown);
       h *= edge * (1.0 - 0.72 * rolled) * (1.0 - 0.3 * push);
@@ -223,7 +223,7 @@ const field = (count, seed0) => {
       .replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;'); };
   const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.receiveShadow = true; ground.add(o); return o;
 };
-field((canvas.clientWidth < 500 ? 17000 : 36000) * (OPEN ? 1.6 : 1), 11);
+field((canvas.clientWidth < 500 ? 17000 : 36000) * (OPEN ? 1.9 : 1), 11);
 
 // ---- Clippings thrown out behind the flail
 const CLIPS = 260, clips = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.05, 0.008), mat('#ffffff', 0.9, { side: THREE.DoubleSide }), CLIPS), dummy = new THREE.Object3D(); clips.frustumCulled = false; ground.add(clips);

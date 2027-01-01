@@ -2,9 +2,13 @@
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { turntable } from './turn.js';
+import { real } from './real.js';
+
+export const SECONDS = 18;
 
 export function createGenerator(canvas) {
-const { scene, sun, render, mat, S, G, V, add, poly, ext, plan, box, cyl, tube, hash, floor, patch } = createStage(canvas);
+const { scene, sun, render, mat, S, G, V, add, poly, ext, plan, box, cyl, tube, hash, floor, patch, rad, ease, at, exhaust } = createStage(canvas);
+const YARD = canvas.dataset.scene === 'yard'; // YARD: running on the home page
 sun.position.set(-1.5, 7, 6.5); sun.shadow.normalBias = 0.008;
 const OR = mat('#f39200', 0.34, { clearcoat: 0.5, clearcoatRoughness: 0.22 }), K = mat('#15181c', 0.42, { clearcoat: 0.35, clearcoatRoughness: 0.3, clean: true }), DARK = mat('#0c0d0f', 0.9, { clean: true }), PANEL = mat('#111316', 0.35, { clean: true, clearcoat: 0.5 }), CHROME = mat('#c9cfd4', 0.24, { metalness: 0.85 }), ZINC = mat('#b4b9bd', 0.38, { metalness: 0.7 }), LATCH = mat('#aab0b5', 0.36, { metalness: 0.6 }),
   WOOD = mat('#c39a63', 0.85), WOOD2 = mat('#ad8450', 0.88), WHITE = mat('#eef0f1', 0.4, { clean: true }), RED = mat('#d3222a', 0.35, { clean: true }), RUBBER = mat('#1b1d20', 0.8, { clean: true }), GLASS = mat('#9fb0bd', 0.05, { transparent: true, opacity: 0.13, clean: true, clearcoat: 1 });
@@ -114,5 +118,32 @@ floor(-0.004, 0.24); patch(root, 0, -0.002, 0, 1.25, 1.6, 0.5, 0.5);
 // ---- How it works: the panel door opens, and turning the key wakes the display
 const moving = { channels: ['door', 'on'], pose: ({ door: u = 0, on: k = 0 }) => { door.rotation.y = -1.95 * u; key.rotation.z = -1.05 * Math.min(1, k * 2); const live = k > 0.6; awake.visible = live; sleeping.visible = !live; lit[0].emissiveIntensity = live ? 1.6 : 0; },
   work: [['Opening the control panel', { door: 1 }, 2, -52], ['Turning the key', { on: 1 }, 1.8, -62], ['Display and running light on', {}, 2, -62], ['Switching off', { on: 0 }, 1.2, -62], ['Closing the panel', { door: 0 }, 1.8, -52]] };
+if (YARD) return working();
 return turntable({ scene, render, ground: root, keep: [...root.children], under: null, face: 72, moving });
+
+// ---- At work: the panel opens, the key turns, and it powers a site light
+function working() {
+  const cam = new THREE.PerspectiveCamera(8.6, 4 / 3, 0.1, 100); cam.position.set(-0.28, 3.5, 15.5); cam.lookAt(-0.28, 0.72, 0);
+  root.position.set(0.28, 0, 0); root.rotation.y = rad(28); floor(0, 0.3);
+  const lamp = new THREE.Group(); lamp.position.set(-1.16, 0, -0.35); lamp.rotation.y = rad(24); scene.add(lamp);
+  const YL = mat('#e9a800', 0.5), BK = mat('#1a1d21', 0.5), FACE = mat('#dfe5ea', 0.3, { clean: true, emissive: new THREE.Color('#fff6df'), emissiveIntensity: 0 }); FACE.toneMapped = true;
+  const rod = (p, q, r, m) => { const o = add(new THREE.CylinderGeometry(r, r, p.distanceTo(q), 20), m, lamp); o.position.copy(p).lerp(q, 0.5); o.quaternion.setFromUnitVectors(V(0, 1, 0), q.clone().sub(p).normalize()); return o; };
+  for (let i = 0; i < 3; i++) { const a = i * 2.094 + 0.5, f = V(0.36 * Math.cos(a), 0.012, 0.36 * Math.sin(a)), h = V(0, 0.72, 0), m = V(0, 0.3, 0); rod(f, h, 0.011, YL); rod(m, f.clone().lerp(h, 0.42), 0.006, BK); const o = rod(f, f.clone().lerp(h, 0.05), 0.016, BK); o.castShadow = true; }
+  rod(V(0, 0.24, 0), V(0, 0.95, 0), 0.015, YL); rod(V(0, 0.9, 0), V(0, 1.34, 0), 0.01, BK); rod(V(-0.27, 1.34, 0), V(0.27, 1.34, 0), 0.011, BK); rod(V(0, 0.7, 0), V(0, 0.76, 0), 0.028, BK);
+  const glow = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const q = c.getContext('2d'), g = q.createRadialGradient(64, 64, 0, 64, 64, 64); for (const [k, a] of [[0, 0.85], [0.18, 0.5], [0.45, 0.16], [0.75, 0.04], [1, 0]]) g.addColorStop(k, `rgba(255,244,214,${a})`); q.fillStyle = g; q.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })(), glows = [];
+  for (const s of [-1, 1]) { const h = new THREE.Group(); h.position.set(s * 0.17, 1.42, 0.02); h.rotation.x = 0.16; lamp.add(h); box(0.27, 0.19, 0.035, BK, h, 0, 0, 0, 0.008); box(0.28, 0.2, 0.012, YL, h, 0, 0, 0.012, 0.004); box(0.235, 0.155, 0.006, FACE, h, 0, 0, 0.02, 0.002); for (let i = 0; i < 8; i++) box(0.006, 0.17, 0.03, BK, h, -0.11 + i * 0.0315, 0, -0.03, 0.001);
+    const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, transparent: true, depthWrite: false, toneMapped: false })); o.position.z = 0.06; o.scale.setScalar(0.72); o.userData.shade = true; h.add(o); glows.push(o); }
+  const beam = new THREE.PointLight('#fff0cf', 0, 2.6, 1.6); beam.position.set(-0.95, 1.35, 0.35); scene.add(beam);
+  // The lead: out of the socket, across the ground, and up to the light
+  root.updateWorldMatrix(true, true); lamp.updateWorldMatrix(true, true);
+  const w = (o, x, y, z) => at(o, x, y, z), CORD = mat('#e2611c', 0.6), PX = -0.262, PY = Yf(0.482);
+  { const g = new THREE.Group(); g.position.set(PX, PY, hl - 0.03); root.add(g); box(0.05, 0.055, 0.05, BK, g, 0, 0, 0, 0.01); }
+  tube([w(root, PX, PY - 0.02, hl - 0.01), w(root, PX, PY - 0.05, hl + 0.05), w(root, PX - 0.02, 0.3, hl + 0.09), w(root, PX - 0.05, 0.03, hl + 0.14), V(-0.3, 0.012, 1.02), V(-0.72, 0.012, 0.86), V(-0.86, 0.012, 0.42), V(-1.08, 0.012, 0.28), V(-1.2, 0.012, 0.0), w(lamp, 0.03, 0.03, 0.03), w(lamp, 0.02, 0.4, 0.018), w(lamp, 0.018, 0.9, 0.018), w(lamp, 0.02, 1.3, -0.02)], 0.0085, CORD, scene);
+  const smoke = exhaust(scene, SECONDS, '#7b7f84');
+  const draw = (t) => { t = ((t % 1) + 1) % 1; const u = ease(t, 0.04, 0.17) - ease(t, 0.86, 0.98), k = ease(t, 0.22, 0.31) - ease(t, 0.77, 0.83), run = ease(t, 0.27, 0.36) - ease(t, 0.78, 0.84), sec = t * SECONDS;
+    moving.pose({ door: u, on: k }); root.position.y = 0.0006 * run * Math.sin(sec * 70); root.position.x = 0.28 + 0.0005 * run * Math.sin(sec * 57);
+    FACE.emissiveIntensity = 2.4 * run; glows.forEach((o) => { o.material.opacity = 0.9 * run; }); beam.intensity = 1.1 * run; scene.updateMatrixWorld(true); smoke(t, at(root, 0.2, TOP + 0.02, -0.5), 0.34 * run + 0.3 * (ease(t, 0.27, 0.31) - ease(t, 0.34, 0.42)), [0.04, 0.34, -0.05]); render(cam); };
+  real({ scene, frame: root, under: null });
+  return { draw };
+}
 }

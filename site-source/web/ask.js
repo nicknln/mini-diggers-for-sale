@@ -2,7 +2,7 @@
 const form = document.getElementById('ask'), about = new URLSearchParams(location.search).get('about');
 if ([...form.about.options].some((o) => o.value === about)) form.about.value = about;
 const topic = new URLSearchParams(location.search).get('topic');
-if (form.topic && [...form.topic.options].some((o) => o.value === topic)) form.topic.value = topic;
+if (form.topic?.options && [...form.topic.options].some((o) => o.value === topic)) form.topic.value = topic;
 const copyButton = (text) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn line', textContent: 'Copy the message' });
   b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Couldn’t copy. Please call 07901 863 646'; } }); return b; };
 // Says what's missing next to each box, and keeps it there until it's filled in
@@ -19,8 +19,9 @@ form.addEventListener('submit', (e) => {
   const wrong = boxes.filter((b) => !check(b)); if (wrong.length) { document.getElementById('sent').replaceChildren(); wrong[0].focus(); return; }
   const f = Object.fromEntries(new FormData(form)), machine = f.about || 'a machine';
   const subject = f.topic ? f.topic + (f.about ? ': ' + f.about : '') : 'Question about ' + machine;
-  const wish = f.topic === 'Arranging a viewing' ? `I’d like to come and see ${machine}.` : `Please send me a quote for ${machine}.`;
-  const body = [f.message || wish, '', ...(f.topic && !f.about ? [] : [`Machine: ${f.about || 'Not sure yet'}`]), `Name: ${f.name}`, `Phone: ${f.tel}`, ...(f.email ? [`Email: ${f.email}`] : [])].join('\r\n');
+  const wish = f.topic === 'Arranging a viewing' ? `I’d like to come and see ${!f.about ? machine : f.about === 'Used excavator' ? 'a used excavator' : 'the ' + f.about}.` : `Please send me a quote for ${machine}.`;
+  const visit = 'day' in f ? [wish, '', `Day: ${f.day || 'Not sure yet'}`, ...(f.day ? [`Time: ${f.time}`] : []), ...(f.message ? ['', f.message] : [])] : [f.message || wish];
+  const body = [...visit, '', ...(f.topic && !f.about ? [] : [`Machine: ${f.about || 'Not sure yet'}`]), `Name: ${f.name}`, `Phone: ${f.tel}`, ...(f.email ? [`Email: ${f.email}`] : [])].join('\r\n');
   const link = document.createElement('a');
   link.href = `mailto:sales@sebmm.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; link.id = 'mail-link'; link.textContent = 'open it here';
   document.getElementById('sent').replaceChildren('Your email is ready. Press send in your email app to finish.', document.createElement('br'), 'Nothing opened? ', link, ', or copy the message and send it to sales@sebmm.co.uk.', copyButton(body));

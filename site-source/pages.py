@@ -31,8 +31,12 @@ MODELS = {  # 3D model, still picture, paint colour, what it shows
     "tractors": ("tractor", "tractor-still", "", "Green tractor mowing long grass with a red flail"),
     "buckets": ("bucket", "bucket-still", "", "Black rock bucket scooping up rock and tipping it out"),
     "other": ("forklift", "forklift-still", "", "Red forklift lifting an orange generator on a pallet"),
+    "dumper": ("dumper", "dumper-still", "", "Yellow tracked dumper lifting its skip and tipping out soil"),
+    "generator": ("generator", "generator-still", "", "Orange generator opening its control panel, starting up and lighting a site light"),
 }
+OTHERS = (("other", "forklift", "Forklift"), ("dumper", "dumper", "Tracked Dumper"), ("generator", "generator", "Generator"))  # 3D model, machine and short name
 FACTS = {"diggers": ["Width", "Weight", "Digs to"], "loaders": ["Bucket load", "Operating weight", "Width"], "tractors": ["Power", "Drive", "Warranty"], "other": ["Lift and tip", "Width", "Warranty"], "used": ["Year", "Hours", "Weight"]}
+OTHER_LINES = {"forklift": "Titan 2.5 ton diesel lift truck.", "dumper": "Loads itself, then lifts and tips. 700 mm wide.", "generator": "15 kW diesel in a quiet, closed cabinet."}
 SHORT = {"Operating weight": "Weight", "Lift and tip": "Lifts to", "Four-wheel drive": "4x4"}
 PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1z"/></svg>'
 LAZY, HEAD = ' loading="lazy"', '<th scope="col">Pin</th>'
@@ -191,6 +195,7 @@ class Site:
         box, kind, lazy = self.model(section, first), MODELS[section][0], "" if first else LAZY
         if section == "tractors":  # the field moves, so it is part of the 3D scene
             return box.replace('class="dig"', 'class="dig scene field"').replace("img/tractor-still.webp", "img/tractor-field-still.webp").replace("<canvas", '<canvas data-scene="field"')
+        box = box.replace("<canvas", '<canvas data-scene="yard"') if kind in ("forklift", "dumper", "generator") else box
         return box.replace('class="dig"', f'class="dig scene {kind}"').replace("<img ", f'<img class="env" src="img/env-{kind}.webp" alt="" width="1680" height="1260"{lazy}><img ', 1)
 
     def card(self, m, album=False):
@@ -321,8 +326,9 @@ class Site:
     def block(self, b):
         kind, title = b["kind"], f'<h2>{e(b["title"])}</h2>' if b["title"] else ""
         if kind == "hero":
-            shown = [s for s in self.open if s in MODELS] or ["diggers"]
-            tabs = "".join(f'<button type="button" aria-pressed="{"false" if i else "true"}" data-show="{s}">{self.name[s] if s != "other" else "Forklift"}</button>' for i, s in enumerate(shown))
+            names, here = {**self.name, **{k: n for k, _, n in OTHERS}}, {m["slug"] for m in self.by["other"]}
+            shown = [x for s in self.open if s in MODELS for x in ([k for k, slug, _ in OTHERS if slug in here] if s == "other" else [s])] or ["diggers"]
+            tabs = "".join(f'<button type="button" aria-pressed="{"false" if i else "true"}" data-show="{s}">{names[s]}</button>' for i, s in enumerate(shown))
             stage = "".join(f'<div class="slot" data-slot="{s}"{" hidden" if i else ""}>{self.scene(s, not i)}</div>' for i, s in enumerate(shown))
             return f'''<section class="hero"><div class="wrap"><div class="words"><h1>{e(b["title"])}</h1>
   {self.prose(b["text"])}
@@ -336,6 +342,12 @@ class Site:
             tiles, up = "", '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>'
             for s in SECTIONS:
                 if not self.by[s] and s != "used":
+                    continue
+                if s == "other":  # each of these is its own kind of machine, so each gets its own box
+                    for k, slug, n in OTHERS:
+                        m = next((m for m in self.by[s] if m["slug"] == slug), None)
+                        if m:
+                            tiles += f'<li><a href="{slug}.html"><div class="name"><h3>{n}</h3>{up}</div><img src="img/{MODELS[k][1]}.webp" alt=""{LAZY}><p class="from">{pounds(min(prices(m)))} + VAT</p><p>{OTHER_LINES[slug]}</p></a></li>'
                     continue
                 low, to = self.lowest(s), SECTIONS[s] if self.by[s] else "enquire.html?about=Used%20excavator"
                 picture = f'<img src="img/{MODELS[s][1]}.webp" alt=""{LAZY}>' if s in MODELS else f'<img class="fill" src="img/used.webp" alt=""{LAZY}>'
@@ -518,19 +530,26 @@ class Site:
         scene = "yard" if viewing else "contact"
         c = self.c["contact_page"]
         if viewing:
-            c = {**c, "title": "Arrange a viewing", "search": "Choose a machine and tell us when suits you, and we’ll reply to agree a time.", "text": "Tell us which machine and when suits you.", "form": "Book your visit", "topics": ["Arranging a viewing", *[t for t in c["topics"] if t != "Arranging a viewing"]]}
+            c = {**c, "title": "Arrange a viewing", "search": "Choose a machine and tell us when suits you, and we’ll reply to agree a time.", "text": "Tell us which machine and when suits you.", "form": "Book your visit"}
         topics = "".join(f"<option>{e(x)}</option>" for x in c["topics"])
         machines = "".join(f'<option>{e(m["name"])}</option>' for m in self.all if m["status"] == "live")
+        which = f'<label for="about-f">Machine (optional)</label><select id="about-f" name="about"><option value="">{"Not sure yet" if viewing else "Not sure, or not about a machine"}</option>{machines}<option>Used excavator</option></select>'
+        about = "" if viewing else f'<div class="two"><div><label for="topic-f">What’s it about?</label><select id="topic-f" name="topic">{topics}</select></div><div>{which}</div></div>'
+        diary = f'''<input type="hidden" name="topic" value="Arranging a viewing"><input type="hidden" name="day">{which}
+<div id="pick" role="group" aria-labelledby="pick-h" hidden><p class="ask-for" id="pick-h">Which day? (optional)</p><div class="cal-top"><button type="button" aria-label="Earlier month"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4"/></svg></button><h3 aria-live="polite"></h3><button type="button" aria-label="Later month"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></div>
+<div class="week" aria-hidden="true">{"".join(f"<span>{d}</span>" for d in ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"))}</div><div class="days"></div>
+<fieldset class="times"><legend>What time?</legend><label><input type="radio" name="time" value="Morning" checked>Morning</label><label><input type="radio" name="time" value="Afternoon">Afternoon</label></fieldset>
+<p class="picked"><span id="picked" role="status"></span><button type="button" id="clear-day" hidden>Clear the day</button></p><p class="hint">{e(self.d["hours"])} We’ll reply to confirm your time.</p></div>''' if viewing else ""
         return self.shell("viewing.html" if viewing else "contact.html", f'{c["title"]} | {self.site}', c["search"], f'''
 {self.head(c["title"], c["text"], scene)}
 <section class="contact"><div class="wrap"><div><h2>{e(c["ways"])}</h2>{self.ways()}</div>
 <form id="ask" class="sheet"><h2>{e(c["form"])}</h2><p>This opens as an email to us, ready to send. Fill in every box unless it says optional.</p>
 <div class="vh" aria-hidden="true"><label for="website-f">Leave this empty</label><input id="website-f" name="website" tabindex="-1" autocomplete="off"></div>
-<div class="two"><div><label for="name-f">Your name</label><input id="name-f" name="name" autocomplete="name" maxlength="100" required></div><div><label for="tel-f">Phone number</label><input id="tel-f" name="tel" type="tel" autocomplete="tel" maxlength="40" required></div></div>
+{diary}<div class="two"><div><label for="name-f">Your name</label><input id="name-f" name="name" autocomplete="name" maxlength="100" required></div><div><label for="tel-f">Phone number</label><input id="tel-f" name="tel" type="tel" autocomplete="tel" maxlength="40" required></div></div>
 <label for="mail-f">Email (optional)</label><input id="mail-f" name="email" type="email" autocomplete="email" maxlength="200">
-<div class="two"><div><label for="topic-f">What’s it about?</label><select id="topic-f" name="topic">{topics}</select></div><div><label for="about-f">Machine (optional)</label><select id="about-f" name="about"><option value="">{"Not sure yet" if viewing else "Not sure, or not about a machine"}</option>{machines}<option>Used excavator</option></select></div></div>
-<label for="msg-f">{"When suits you? (optional)" if viewing else "Your message"}</label><textarea id="msg-f" name="message" rows="5" maxlength="3000"{"" if viewing else " required"}></textarea>
-<button class="btn yellow" type="submit">Write my email</button><p id="sent" role="status"></p></form></div></section>''', script='<script src="js/ask.js"></script>', trail=((e(c["title"]), ""),))
+{about}
+<label for="msg-f">{"Anything else? (optional)" if viewing else "Your message"}</label><textarea id="msg-f" name="message" rows="{3 if viewing else 5}" maxlength="3000"{"" if viewing else " required"}></textarea>
+<button class="btn yellow" type="submit">Write my email</button><p id="sent" role="status"></p></form></div></section>''', script='<script src="js/ask.js"></script>' + ('<script type="module" src="js/calendar.js"></script>' if viewing else ""), trail=((e(c["title"]), ""),))
 
     def delivery(self):
         """How delivery, collection and ordering work."""

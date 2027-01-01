@@ -9,7 +9,8 @@ import { real } from './real.js';
 export const SECONDS = 26;
 
 export function createForklift(canvas, worked = false) {
-const { scene, sun, render, mat, muddy, S, G, SEAT, LAMP, AMBER, V, add, poly, ext, box, cyl, tube, hash, fbm, ram, aim, at, rad, ease, patch, exhaust, beacon, prints, jolt } = createStage(canvas);
+const { scene, sun, render, mat, muddy, S, G, SEAT, LAMP, AMBER, V, add, poly, ext, box, cyl, tube, hash, fbm, ram, aim, at, rad, ease, floor, patch, exhaust, beacon, prints, jolt } = createStage(canvas);
+const YARD = canvas.dataset.scene === 'yard'; // YARD: the home page, where the concrete is part of the picture behind
 sun.position.set(3, 7.5, 5.5); sun.shadow.normalBias = 0.008; sun.shadow.camera.updateProjectionMatrix();
 const P = mat('#d8050f', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.15 }), K = mat('#1a1d21', 0.45), GLOSS = mat('#15181c', 0.28, { clearcoat: 0.6 }), SILVER = mat('#a9afb4', 0.32, { metalness: 0.6, clearcoat: 0.4 }),
   RUB = mat('#24272b', 0.93), IRON = mat('#59616a', 0.5, { metalness: 0.4 }), DARK = mat('#0c0e10', 0.9), WOOD = mat('#c39a63', 0.85), WOOD2 = mat('#ad8450', 0.88), OR = mat('#f39200', 0.36, { clearcoat: 0.5, clearcoatRoughness: 0.25 }), YEL = mat('#f5b800', 0.7), STICK = mat('#f6c200', 0.5);
@@ -116,9 +117,9 @@ const X0 = -3.95, X1 = 3.3, Z0 = -3.0, Z1 = 2.4, MIDX = (X0 + X1) / 2, MIDZ = (Z
 { const n = 512, c = Object.assign(document.createElement('canvas'), { width: n, height: n }), x = c.getContext('2d'), d = x.createImageData(n, n);
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const u = i / n, v = j / n, l = 146 + 46 * (fbm(u * 5, v * 5, 4, 5) - 0.47) + 30 * (fbm(u * 70, v * 70, 2, 70) - 0.37) + 12 * (hash(i, j) - 0.5), k = 4 * (j * n + i); d.data[k] = l; d.data[k + 1] = l - 2; d.data[k + 2] = l - 8; d.data[k + 3] = 255; }
   x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(0.4, 0.4); t.anisotropy = 8;
-  box(X1 - X0, 0.11, Z1 - Z0, mat('#ffffff', 0.95, { map: t }), slab, MIDX, -0.055, MIDZ, 0.012);
+  if (YARD) floor(0, 0.34); else box(X1 - X0, 0.11, Z1 - Z0, mat('#ffffff', 0.95, { map: t }), slab, MIDX, -0.055, MIDZ, 0.012);
   const line = (x, z, w, d, m = YEL) => { const o = add(new THREE.PlaneGeometry(w, d), m, slab, x, 0.002, z); o.rotation.x = -Math.PI / 2; o.castShadow = false; }, joint = mat('#77767a', 1);
-  for (const x of [-1.95, 0.7]) line(x, MIDZ, 0.014, Z1 - Z0, joint); line(MIDX, -0.2, X1 - X0, 0.014, joint); // joints between the pours
+  if (!YARD) { for (const x of [-1.95, 0.7]) line(x, MIDZ, 0.014, Z1 - Z0, joint); line(MIDX, -0.2, X1 - X0, 0.014, joint); } // joints between the pours
   line(MIDX, Z1 - 0.12, X1 - X0 - 0.24, 0.05); line(X0 + 0.12, MIDZ, 0.05, Z1 - Z0 - 0.24);
   for (const z of [0.72, 2.2]) line(2.38, z, 1.5, 0.05); line(3.1, 1.46, 0.05, 1.53); } // the bay the generator starts in
 
