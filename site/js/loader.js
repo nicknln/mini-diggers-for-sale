@@ -2,12 +2,13 @@
 // x is forward, y is up. It drives into the pile, scoops, turns on its tracks and tips.
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
+import { real } from './real.js';
 
 // Seconds for one load
 export const SECONDS = 11;
 
 export function createLoader(canvas, worked = false) {
-const { scene, sun, render, mat, muddy, T, S, G, DIRT, LAMP, V, add, poly, ext, box, cyl, tube, hash, noise, fbm, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, prints, jolt } = createStage(canvas);
+const { scene, sun, render, mat, muddy, S, G, DIRT, LAMP, V, add, poly, ext, box, cyl, tube, hash, noise, fbm, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, prints, jolt } = createStage(canvas);
 Object.assign(sun.shadow.camera, { left: -2.6, right: 3, top: 2.6, bottom: -2.6 }); sun.shadow.normalBias = 0.006; sun.shadow.camera.updateProjectionMatrix();
 const P = mat('#24282d', 0.32, { clearcoat: 0.8, clearcoatRoughness: 0.18 }), K = mat('#1c2024', 0.6), PANEL = mat('#6d757d', 0.4, { metalness: 0.55 }), HOSE = mat('#17191c', 0.75),
   RED = mat('#cf2027', 0.35), LED = mat('#d8f07a', 0.25), STICKER = mat('#f6c200', 0.5), RUB = mat('#202225', 0.95);
@@ -186,5 +187,6 @@ function draw(t) {
   aim(tilt, at(arms, HX, HY), at(bucket, TX, TY), 0.46);
   render(cam);
 }
+if (worked) real({ scene, frame: root });
 return { draw, view: { cam, ground, scene, render, keep: [root], follow: root } };
 }

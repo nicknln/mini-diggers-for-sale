@@ -3,6 +3,7 @@
 // then fetches it back, so the loop never jumps.
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
+import { real } from './real.js';
 
 // Seconds for one lift
 export const SECONDS = 26;
@@ -11,7 +12,7 @@ export function createForklift(canvas, worked = false) {
 const { scene, sun, render, mat, muddy, S, G, SEAT, LAMP, AMBER, V, add, poly, ext, box, cyl, tube, hash, fbm, ram, aim, at, rad, ease, patch, exhaust, beacon, prints, jolt } = createStage(canvas);
 sun.position.set(3, 7.5, 5.5); sun.shadow.normalBias = 0.008; sun.shadow.camera.updateProjectionMatrix();
 const P = mat('#d8050f', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.15 }), K = mat('#1a1d21', 0.45), GLOSS = mat('#15181c', 0.28, { clearcoat: 0.6 }), SILVER = mat('#a9afb4', 0.32, { metalness: 0.6, clearcoat: 0.4 }),
-  RUB = mat('#24272b', 0.93), IRON = mat('#59616a', 0.5, { metalness: 0.4 }), DARK = mat('#0c0e10', 0.9), WOOD = mat('#c39a63', 0.85), WOOD2 = mat('#ad8450', 0.88), OR = mat('#f39200', 0.36, { clearcoat: 0.5, clearcoatRoughness: 0.25 }), ORD = mat('#c97600', 0.5), YEL = mat('#f5b800', 0.7), STICK = mat('#f6c200', 0.5);
+  RUB = mat('#24272b', 0.93), IRON = mat('#59616a', 0.5, { metalness: 0.4 }), DARK = mat('#0c0e10', 0.9), WOOD = mat('#c39a63', 0.85), WOOD2 = mat('#ad8450', 0.88), OR = mat('#f39200', 0.36, { clearcoat: 0.5, clearcoatRoughness: 0.25 }), YEL = mat('#f5b800', 0.7), STICK = mat('#f6c200', 0.5);
 
 const ground = new THREE.Group(); scene.add(ground); ground.rotation.y = rad(-33);
 const root = new THREE.Group(); ground.add(root);
@@ -76,7 +77,6 @@ tube([V(-1.3, 1.1, -0.35), V(-1.33, 1.22, -0.36), V(-1.42, 1.27, -0.36)], 0.028,
 
 // ---- Mast. Tilts about its foot; the inner frame rises at half the speed of the carriage
 const MX = 0.86, MY = 0.3, mast = new THREE.Group(); mast.position.set(MX, MY, 0); root.add(mast);
-const channel = (h, w, d, m, p, y, z, s) => { const c = poly([[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, -d / 2 + 0.018], [-w / 2 + 0.02, -d / 2 + 0.018], [-w / 2 + 0.02, d / 2 - 0.018], [w / 2, d / 2 - 0.018], [w / 2, d / 2], [-w / 2, d / 2]]); const o = ext(c, h, m, p, z, 0.004); o.rotation.set(-Math.PI / 2, 0, 0); o.position.set(0, y + h / 2, z); return o; };
 for (const s of [-1, 1]) {
   box(0.125, 1.92, 0.05, GLOSS, mast, 0, 0.8, s * 0.35, 0.006); box(0.02, 1.92, 0.085, GLOSS, mast, -0.055, 0.8, s * 0.325, 0.004); box(0.02, 1.92, 0.085, GLOSS, mast, 0.053, 0.8, s * 0.325, 0.004);
   box(0.002, 0.13, 0.07, STICK, mast, 0.0645, 1.25, s * 0.325, 0.0005);
@@ -182,5 +182,6 @@ function draw(t) {
   [-1, 1].forEach((s, i) => { aim(lift[i], at(mast, -0.085, -0.1, s * 0.27), at(mast, -0.085, 1.66 + inner.position.y, s * 0.27), 1.55); aim(tilt[i], at(root, 0.32, 0.66, s * 0.3), at(mast, -0.08, 0.42, s * 0.3), 0.26); });
   render(cam);
 }
+if (worked) real({ scene, frame: root });
 return { draw, view: { cam, ground, scene, render, load, keep: [root], follow: root } };
 }

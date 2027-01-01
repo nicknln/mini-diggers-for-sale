@@ -1,4 +1,4 @@
-"""Local preview: the mockups at http://localhost:4173, or with "site" the finished site at http://localhost:4175"""
+"""Shows the finished site on this computer at http://localhost:4175"""
 import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -26,5 +26,4 @@ class Server(ThreadingHTTPServer):
     request_queue_size = 128  # the default of 5 drops requests on image-heavy pages
 
 
-PORT, FOLDER = (4178, "critique-mock/site") if "critique" in sys.argv else (4175, "site") if "site" in sys.argv else (4173, "mockup")
-Server(("127.0.0.1", PORT), partial(Handler, directory=str(Path(__file__).parent / FOLDER))).serve_forever()
+Server(("127.0.0.1", 4175), partial(Handler, directory=str(Path(__file__).parent / "site"))).serve_forever()

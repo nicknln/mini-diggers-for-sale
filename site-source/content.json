@@ -240,7 +240,6 @@
     "text": "VAT, viewings, finance and warranty."
    }
   ],
-  "pages": [],
   "machines_page": {
    "title": "All machines",
    "text": "Prices shown with and without VAT."
@@ -252,7 +251,6 @@
   "item_page": {
    "comes": "What comes with it",
    "specs": "Specification",
-   "move": "See it move",
    "button": "Get a quote",
    "note_3d": "3D model for guidance only. The real machine may look different, so please check the photos."
   },
@@ -265,8 +263,6 @@
    },
    "company": "SEBMM Limited",
    "line": "The authorised UK supplier for Rippa.",
-   "small": "",
-   "social": [],
    "columns": [
     {
      "title": "Machines",
@@ -329,7 +325,6 @@
    "text": "Ask a question or arrange a viewing.",
    "search": "Call, email or send a message to ask about a machine, get a price or arrange a viewing.",
    "ways": "Get in touch",
-   "note": "",
    "form": "Send us a message",
    "topics": [
     "Price or availability",
@@ -403,13 +398,11 @@
  },
  "machines": [
   {
-   "id": 1,
    "slug": "huawai-he-10b",
    "section": "diggers",
    "status": "live",
    "in_stock": true,
    "name": "Huawai HE-10B",
-   "short": "HE-10B",
    "price": 2500,
    "description": "The lowest priced. At 750 mm wide it fits through most doorways and garden gates.",
    "photos": [
@@ -468,21 +461,18 @@
    "comes": [
     "One bucket"
    ],
-   "kit": "1 bucket",
    "finance": false,
    "options": [],
    "options_title": ""
   },
   {
-   "id": 2,
    "slug": "rippa-r06-eco",
    "section": "diggers",
    "status": "live",
    "in_stock": true,
    "name": "Rippa R06 Eco",
-   "short": "R06 Eco",
    "price": 5250,
-   "description": "Our narrowest excavator, for back gardens, patios, drains and pipe repairs where a gate is the only way in. It’s 747 mm wide, runs on rubber tracks and digs down to 1,258 mm.\n\nThe boom swings 70° to each side, so it can dig right beside a wall without you having to keep moving the machine. LED work lights help when it gets dark.\n\nThe engine is a water-cooled Kubota that uses about 0.8 to 1.2 litres of diesel an hour.",
+   "description": "Our narrowest excavator, for back gardens, patios, drains and pipe repairs where a gate is the only way in. It’s 747 mm wide, runs on rubber tracks and digs down to 1.26 m.\n\nThe boom swings 70° to each side, so it can dig right beside a wall without you having to keep moving the machine. LED work lights help when it gets dark.\n\nThe engine is a water-cooled Kubota that uses about 0.8 to 1.2 litres of diesel an hour.",
    "photos": [
     {
      "src": "img/d-r06-1.webp",
@@ -533,23 +523,23 @@
     ],
     [
      "Digs to",
-     "1,258 mm"
+     "1.26 m"
     ],
     [
      "Reach",
-     "2,565 mm"
+     "2.57 m"
     ],
     [
      "Reaches up to",
-     "2,236 mm"
+     "2.24 m"
     ],
     [
      "Tips at",
-     "1,569 mm high"
+     "1.57 m high"
     ],
     [
      "Transport height",
-     "1,594 mm"
+     "1.59 m"
     ],
     [
      "Machine weight",
@@ -598,7 +588,6 @@
     "Anti-slip rubber floor mat",
     "LED work lights and light-up logo"
    ],
-   "kit": "3 buckets",
    "finance": false,
    "options": [],
    "options_title": "",
@@ -611,15 +600,13 @@
    "runs": "Trenching and grading buckets, a breaker or a rake."
   },
   {
-   "id": 3,
    "slug": "rippa-r10-eco",
    "section": "diggers",
    "status": "live",
    "in_stock": true,
    "name": "Rippa R10 Eco",
-   "short": "R10 Eco",
    "price": 5500,
-   "description": "A 1 ton digger for footings, fence posts, drainage and garden work. It digs down to 1,833 mm, over half a metre deeper than our R06 Eco.\n\nThe tracks and blade extend from 900 mm to 1.2 m, so you can go in narrow, then widen them to keep steady while you dig. The hydraulic finger grips rocks, timber and rubble against the bucket, and the quick hitch makes changing buckets faster.\n\nIt comes with three buckets and a breaker. 2025 model with armrest controls and a 12 month warranty.",
+   "description": "A 1 ton digger for footings, fence posts, drainage and garden work. It digs down to 1.83 m, over half a metre deeper than our R06 Eco.\n\nThe tracks and blade extend from 900 to 1,200 mm, so you can go in narrow, then widen them to keep steady while you dig. The hydraulic finger grips rocks, timber and rubble against the bucket, and the quick hitch makes changing buckets faster.\n\nIt comes with three buckets and a breaker. 2025 model with armrest controls and a 12 month warranty.",
    "photos": [
     {
      "src": "img/d-r10eco-1.webp",
@@ -666,31 +653,31 @@
    "specs": [
     [
      "Width",
-     "900 mm to 1.2 m"
+     "900 to 1,200 mm"
     ],
     [
      "Weight",
-     "1 ton"
+     "1,000 kg"
     ],
     [
      "Digs to",
-     "1,833 mm"
+     "1.83 m"
     ],
     [
      "Reach",
-     "3,233 mm"
+     "3.23 m"
     ],
     [
      "Reaches up to",
-     "3,021 mm"
+     "3.02 m"
     ],
     [
      "Tips at",
-     "2,247 mm high"
+     "2.25 m high"
     ],
     [
      "Transport height",
-     "2,169 mm"
+     "2.17 m"
     ],
     [
      "Transport length",
@@ -735,7 +722,6 @@
     "Quick hitch",
     "Breaker, with nitrogen gas and regulator"
    ],
-   "kit": "3 buckets, quick hitch, breaker",
    "finance": true,
    "options": [],
    "options_title": "",
@@ -748,13 +734,11 @@
    "specs_note": "Sizes and performance are Rippa’s published figures for the R10. Ask us if you need one confirmed for this machine."
   },
   {
-   "id": 4,
    "slug": "huawai-hb-18e",
    "section": "diggers",
    "status": "live",
    "in_stock": true,
    "name": "Huawai HB-18E",
-   "short": "HB-18E",
    "price": 7500,
    "description": "The heaviest. It digs to 2 m and reaches 3.3 m, with a swing boom and retractable tracks.",
    "photos": [
@@ -787,11 +771,11 @@
    "specs": [
     [
      "Width",
-     "950 mm to 1.1 m"
+     "950 to 1,100 mm"
     ],
     [
      "Weight",
-     "1.8 ton"
+     "1,800 kg"
     ],
     [
      "Digs to",
@@ -835,21 +819,18 @@
     "Breaker with refill gas",
     "Tool kit"
    ],
-   "kit": "3 buckets, breaker, tool kit",
    "finance": false,
    "options": [],
    "options_title": ""
   },
   {
-   "id": 5,
    "slug": "rippa-r10-kubota",
    "section": "diggers",
    "status": "live",
    "in_stock": true,
    "name": "Rippa R10 Kubota",
-   "short": "R10 Kubota",
    "price": 7750,
-   "description": "Our R10 with a Kubota engine, for footings, fence posts, drainage and garden work. It digs down to 1,833 mm.\n\nThe Kubota is water-cooled, with glow plugs to help it start on cold mornings. You also get roof lights, a front cage and a 50 kg rear weight for balance.\n\nThe tracks extend from 900 mm to 1.2 m, so you can go in narrow, then widen them to keep steady while you dig. The hydraulic finger grips rocks, timber and rubble against the bucket.\n\nIt comes with three buckets, a quick hitch and a breaker. 2026 model with a 12 month warranty.",
+   "description": "Our R10 with a Kubota engine, for footings, fence posts, drainage and garden work. It digs down to 1.83 m.\n\nThe Kubota is water-cooled, with glow plugs to help it start on cold mornings. You also get roof lights, a front cage and a 50 kg rear weight for balance.\n\nThe tracks extend from 900 to 1,200 mm, so you can go in narrow, then widen them to keep steady while you dig. The hydraulic finger grips rocks, timber and rubble against the bucket.\n\nIt comes with three buckets, a quick hitch and a breaker. 2026 model with a 12 month warranty.",
    "photos": [
     {
      "src": "img/d-r10k-2.webp",
@@ -880,31 +861,31 @@
    "specs": [
     [
      "Width",
-     "900 mm to 1.2 m"
+     "900 to 1,200 mm"
     ],
     [
      "Weight",
-     "1 ton"
+     "1,000 kg"
     ],
     [
      "Digs to",
-     "1,833 mm"
+     "1.83 m"
     ],
     [
      "Reach",
-     "3,233 mm"
+     "3.23 m"
     ],
     [
      "Reaches up to",
-     "3,021 mm"
+     "3.02 m"
     ],
     [
      "Tips at",
-     "2,247 mm high"
+     "2.25 m high"
     ],
     [
      "Transport height",
-     "2,169 mm"
+     "2.17 m"
     ],
     [
      "Transport length",
@@ -965,7 +946,6 @@
     "Quick hitch",
     "Breaker, with nitrogen gas and regulator"
    ],
-   "kit": "3 buckets, quick hitch, breaker",
    "finance": true,
    "options": [],
    "options_title": "",
@@ -978,15 +958,13 @@
    "specs_note": "Sizes and performance are Rippa’s published figures for the R10. Ask us if you need one confirmed for this machine."
   },
   {
-   "id": 6,
    "slug": "rippa-r13-pro",
    "section": "diggers",
    "status": "live",
    "in_stock": true,
    "name": "Rippa R13 Pro",
-   "short": "R13 Pro",
    "price": 9850,
-   "description": "Our biggest and deepest-digging Rippa, for driveways, drainage and light groundworks. It digs down to 1,970 mm and reaches 3,500 mm, so you move the machine less often.\n\nThe three-cylinder Kubota engine gives 10.2 kW, our most powerful Rippa. Two speeds let you work slowly, then cross the site faster.\n\nSteel tracks stand up to rough ground. Put boards down first to protect paving or grass. The track motors are hidden, which helps protect them from knocks.",
+   "description": "Our biggest and deepest-digging Rippa, for driveways, drainage and light groundworks. It digs down to 1.97 m and reaches 3.5 m, so you move the machine less often.\n\nThe three-cylinder Kubota engine gives 10.2 kW, our most powerful Rippa. Two speeds let you work slowly, then cross the site faster.\n\nSteel tracks stand up to rough ground. Put boards down first to protect paving or grass. The track motors are hidden, which helps protect them from knocks.",
    "photos": [
     {
      "src": "img/d-r13-1.webp",
@@ -1025,27 +1003,27 @@
     ],
     [
      "Weight",
-     "1.2 ton"
+     "1,200 kg"
     ],
     [
      "Digs to",
-     "1,970 mm"
+     "1.97 m"
     ],
     [
      "Reach",
-     "3,500 mm"
+     "3.5 m"
     ],
     [
      "Reaches up to",
-     "3,065 mm"
+     "3.07 m"
     ],
     [
      "Tips at",
-     "1,955 mm high"
+     "1.96 m high"
     ],
     [
      "Transport height",
-     "2,376 mm"
+     "2.38 m"
     ],
     [
      "Transport length",
@@ -1092,7 +1070,6 @@
     "Hidden track motors",
     "Upgraded drive motors"
    ],
-   "kit": "",
    "finance": false,
    "options": [],
    "options_title": "",
@@ -1105,13 +1082,11 @@
    "specs_note": "Sizes and performance are Rippa’s published figures for the R13. Ask us if you need one confirmed for this machine."
   },
   {
-   "id": 7,
    "slug": "dozer-r480",
    "section": "loaders",
    "status": "live",
    "in_stock": true,
    "name": "Huawai Dozer R480",
-   "short": "R480",
    "price": 3500,
    "description": "The bigger of the two. It has a twin-cylinder engine, electric start and a triple-stage hydraulic pump, and four attachments are available for it. Late 2024 model.",
    "photos": [
@@ -1150,7 +1125,7 @@
     ],
     [
      "Width",
-     "1.1 m"
+     "1,100 mm"
     ],
     [
      "Engine",
@@ -1162,19 +1137,16 @@
     ]
    ],
    "comes": [],
-   "kit": "",
    "finance": false,
    "options": [],
    "options_title": ""
   },
   {
-   "id": 8,
    "slug": "dozer-r420",
    "section": "loaders",
    "status": "live",
    "in_stock": true,
    "name": "Huawai Dozer R420",
-   "short": "R420",
    "price": 3250,
    "description": "Lighter and simpler, with a single-cylinder engine. It is 1.36 m high and just under 2 m long, with 150 mm of ground clearance.",
    "photos": [
@@ -1198,7 +1170,7 @@
     ],
     [
      "Width",
-     "1.15 m"
+     "1,150 mm"
     ],
     [
      "Engine",
@@ -1210,19 +1182,16 @@
     ]
    ],
    "comes": [],
-   "kit": "",
    "finance": false,
    "options": [],
    "options_title": ""
   },
   {
-   "id": 9,
    "slug": "titan-504",
    "section": "tractors",
    "status": "live",
    "in_stock": true,
    "name": "Titan 504 Tractor",
-   "short": "tractor",
    "price": null,
    "description": "The price is for the tractor on its own.",
    "photos": [
@@ -1281,7 +1250,6 @@
     ]
    ],
    "comes": [],
-   "kit": "",
    "finance": true,
    "options": [
     {
@@ -1298,13 +1266,11 @@
    "options_title": "Choose your tyres"
   },
   {
-   "id": 10,
    "slug": "hardox-rock-bucket",
    "section": "buckets",
    "status": "live",
    "in_stock": true,
    "name": "Hardox Rock Bucket",
-   "short": "bucket",
    "price": null,
    "description": "Choose by the weight of your machine, then check the pin size matches.",
    "photos": [
@@ -1330,7 +1296,6 @@
    ],
    "specs": [],
    "comes": [],
-   "kit": "",
    "finance": false,
    "options": [
     {
@@ -1352,13 +1317,11 @@
    "options_title": "Three sizes"
   },
   {
-   "id": 11,
    "slug": "forklift",
    "section": "other",
    "status": "live",
    "in_stock": true,
    "name": "Titan 2.5 Ton Forklift",
-   "short": "forklift",
    "price": 7500,
    "description": "A 2.5 ton lift truck with an overhead guard, front lights and a load guard behind the forks. Ask us for the lift height and full specification.",
    "photos": [
@@ -1380,19 +1343,16 @@
    ],
    "specs": [],
    "comes": [],
-   "kit": "",
    "finance": false,
    "options": [],
    "options_title": ""
   },
   {
-   "id": 12,
    "slug": "dumper",
    "section": "other",
    "status": "live",
    "in_stock": true,
    "name": "Titan Tracked Dumper",
-   "short": "tracked dumper",
    "price": 3000,
    "description": "A stand-on barrow that loads itself with a hydraulic scoop, then lifts and tips. New 2025 model.",
    "photos": [
@@ -1430,19 +1390,16 @@
     ]
    ],
    "comes": [],
-   "kit": "",
    "finance": false,
    "options": [],
    "options_title": ""
   },
   {
-   "id": 13,
    "slug": "generator",
    "section": "other",
    "status": "live",
    "in_stock": true,
    "name": "15 kW Silent Generator",
-   "short": "generator",
    "price": 2750,
    "description": "A 15 kW generator in a closed cabinet. Ask us for the full specification.",
    "photos": [
@@ -1454,7 +1411,6 @@
    ],
    "specs": [],
    "comes": [],
-   "kit": "",
    "finance": false,
    "options": [],
    "options_title": ""

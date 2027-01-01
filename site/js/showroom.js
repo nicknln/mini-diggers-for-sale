@@ -37,9 +37,14 @@ if (stage && tabs.length > 1) {
 }
 // If the menu has more links than fit across the screen, use the Machines button instead
 const strip = document.querySelector('.bar > .wrap'), fit = () => { strip.classList.remove('tight'); strip.classList.toggle('tight', strip.scrollWidth > strip.clientWidth + 1); };
-fit(); addEventListener('resize', fit); document.fonts.ready.then(fit);
+fit(); addEventListener('resize', fit); document.fonts.ready.then(fit); new ResizeObserver(fit).observe(strip.querySelector('.brand')); // also when the letter spacing changes
 }
 { // Machine pages: the name, price and quote button follow down the page once the main button has gone
 const bar = document.querySelector('.follow'), button = document.querySelector('.buy .btn');
 if (bar && button) new IntersectionObserver(([e]) => { const past = !e.isIntersecting && e.boundingClientRect.top < 100 && e.boundingClientRect.height > 0; bar.classList.toggle('on', past); bar.inert = !past; document.documentElement.classList.toggle('past', past); }, { rootMargin: '-80px 0px 0px' }).observe(button);
+}
+
+{ // Comparison tables: a keyboard stop only when there's something to slide sideways
+const tables = [...document.querySelectorAll('.compare')], fit = () => tables.forEach((t) => { if (t.scrollWidth > t.clientWidth + 1) t.tabIndex = 0; else t.removeAttribute('tabindex'); });
+fit(); addEventListener('resize', fit); document.fonts.ready.then(fit);
 }

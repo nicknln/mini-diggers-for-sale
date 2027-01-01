@@ -1,6 +1,7 @@
 // Live 3D excavator that digs on a loop. Same model as logo-3d/digger.js.
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
+import { real } from './real.js';
 
 // Seconds for one scoop
 export const SECONDS = 9;
@@ -224,5 +225,6 @@ function draw(t) {
   [-0.11, 0.11].forEach((z, i) => { const p = at(dip, pin.x, pin.y, z); const a0 = at(dip, piv.x, piv.y, z), a1 = at(dip, ear.x, ear.y, z); aim(links[i], a0, p, a0.distanceTo(p)); aim(links[i + 2], a1, p, a1.distanceTo(p)); });
   render(cam);
 }
-return { draw, view: { cam, ground: digger, keep: digger.children.filter((o) => ![pile.group, tipped.group, falling].includes(o) && !o.userData.shade) } };
+if (worked) real({ scene, frame: digger, parts: digger.children.filter((o) => ![pile.group, tipped.group, falling].includes(o)) });
+return { draw };
 }

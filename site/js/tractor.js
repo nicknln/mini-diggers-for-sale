@@ -2,12 +2,13 @@
 // x is forward, y is up, +z is the tractor's right side. It drives on the spot while the field moves under it.
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
+import { real } from './real.js';
 
 // Seconds to cover one length of the field
 export const SECONDS = 9;
 
 export function createTractor(canvas, worked = false) {
-const { scene, sun, render, mat, muddy, S, G, SEAT, DIRT, LAMP, AMBER, V, add, poly, ext, plan, box, cyl, tube, hash, noise, fbm, ram, aim, at, rad, exhaust, dust } = createStage(canvas);
+const { scene, sun, render, mat, muddy, S, G, SEAT, DIRT, LAMP, AMBER, V, add, poly, ext, plan, box, cyl, tube, hash, fbm, at, rad, exhaust, dust } = createStage(canvas);
 sun.position.set(3.5, 7.5, 5); sun.shadow.normalBias = 0.01;
 const P = mat('#078a20', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.14 }), PD = mat('#078a20', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.14, side: THREE.DoubleSide }), K = mat('#1d2125', 0.5), GLOSS = mat('#121518', 0.22, { clearcoat: 0.7, side: THREE.DoubleSide }),
   RUB = mat('#23262a', 0.92), WHITE = mat('#eef1f2', 0.35, { side: THREE.DoubleSide }), IRON = mat('#3a4046', 0.55, { metalness: 0.35 }), RED = mat('#d0131b', 0.32, { clearcoat: 0.6, clearcoatRoughness: 0.2 }), YEL = mat('#f5a800', 0.38), DARK = mat('#0c0e10', 0.9);
@@ -250,5 +251,6 @@ function draw(t) {
   scene.updateMatrixWorld(true); smoke(((t % 1) + 1) % 1, at(ground, mouth.x, mouth.y, mouth.z), 0.62 + 0.12 * Math.sin(sec * 1.396), [-0.55, 0.42, 0]); haze(((t % 1) + 1) % 1);
   render(cam);
 }
+if (worked) real({ scene, frame: root });
 return { draw, view: { cam, ground, scene, render, extra: [flail], keep: [root], follow: root } };
 }

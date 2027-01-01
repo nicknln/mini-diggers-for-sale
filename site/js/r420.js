@@ -6,7 +6,7 @@ import { createStage } from './machine-kit.js';
 // Seconds for one load
 
 export function createR420(canvas) {
-const { scene, sun, render, mat, T, S, G, DIRT, LAMP, V, add, poly, ext, box, cyl, tube, hash, noise, fbm, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, prints, jolt } = createStage(canvas);
+const { scene, sun, render, mat, S, G, DIRT, LAMP, V, add, poly, ext, box, cyl, tube, hash, fbm, crumbs, put, ram, aim, at, rad, floor, patch } = createStage(canvas);
 Object.assign(sun.shadow.camera, { left: -2.6, right: 3, top: 2.6, bottom: -2.6 }); sun.shadow.normalBias = 0.006; sun.shadow.camera.updateProjectionMatrix();
 const P = mat('#f7c600', 0.36, { clearcoat: 0.5, clearcoatRoughness: 0.18 }), BL = mat('#1f2328', 0.38, { clearcoat: 0.5, clearcoatRoughness: 0.25 }), DARKPANEL = mat('#33383e', 0.5), K = mat('#1c2024', 0.6), PANEL = mat('#6d757d', 0.4, { metalness: 0.55 }), HOSE = mat('#17191c', 0.75),
   RED = mat('#cf2027', 0.35), LED = mat('#d8f07a', 0.25), STICKER = mat('#f6c200', 0.5), RUB = mat('#202225', 0.95);
@@ -23,10 +23,10 @@ const outline = (grow) => { // convex hull of the wheels
   return [...half(pts), ...half(pts.reverse())]; };
 const belt = outline(0.012), lens = belt.map((p, i) => { const q = belt[(i + 1) % belt.length]; return Math.hypot(q[0] - p[0], q[1] - p[1]); }), around = lens.reduce((a, b) => a + b, 0);
 const onBelt = (d) => { d = ((d % around) + around) % around; let i = 0; while (d > lens[i]) d -= lens[i++]; const p = belt[i], q = belt[(i + 1) % belt.length], u = d / lens[i]; return [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, Math.atan2(q[1] - p[1], q[0] - p[0])]; };
-const LUGS = 34, sides = [-1, 1].map((s) => {
+const LUGS = 34; for (const s of [-1, 1]) {
   const t = new THREE.Group(); t.position.z = s * TZ; root.add(t);
   const b = poly(belt); b.holes.push(poly(outline(-0.03))); ext(b, TW, RUB, t, 0, 0.006);
-  const lugs = []; for (let i = 0; i < LUGS * 2; i++) { const o = box(0.052, 0.034, TW * 0.54, RUB, t, 0, 0, (i % 2 ? 1 : -1) * TW * 0.235, 0.006); lugs.push([o, (i + 0.0) * around / (LUGS * 2)]); }
+  for (let i = 0; i < LUGS * 2; i++) { const o = box(0.052, 0.034, TW * 0.54, RUB, t, 0, 0, (i % 2 ? 1 : -1) * TW * 0.235, 0.006), [x, y, q] = onBelt(i * around / (LUGS * 2)); o.position.x = x + 0.012 * Math.sin(q); o.position.y = y - 0.012 * Math.cos(q); o.rotation.z = q; }
   // Side frame, open at the back where the sprocket shows
   const f = poly([[0.6, 0.1], [0.63, 0.2], [0.5, 0.275], [-0.24, 0.435], [-0.33, 0.27, -0.52, 0.225], [-0.62, 0.2], [-0.62, 0.1], [-0.5, 0.075], [0.5, 0.075]]);
   f.holes.push(poly([[-0.12, 0.2], [-0.03, 0.2], [-0.03, 0.29], [-0.12, 0.29]])); ext(f, TW - 0.05, BL, t, 0, 0.008); ext(poly([[-0.14, 0.18], [0, 0.18], [0, 0.31], [-0.14, 0.31]]), 0.08, K, t, 0, 0);
@@ -34,8 +34,7 @@ const LUGS = 34, sides = [-1, 1].map((s) => {
   cyl(0.122, TW - 0.07, K, sprocket, 0, 0); cyl(0.05, TW - 0.03, G, sprocket, 0, 0); cyl(0.022, TW - 0.01, S, sprocket, 0, 0, 0, 6);
   for (let i = 0; i < 6; i++) cyl(0.019, TW - 0.065, G, sprocket, 0.085 * Math.cos(i * Math.PI / 3), 0.085 * Math.sin(i * Math.PI / 3), 0, 16);
   for (const x of [-0.58, -0.3, 0.02, 0.32]) { cyl(0.05, TW - 0.06, K, t, x, 0.095); cyl(0.013, TW - 0.03, S, t, x, 0.115, 0, 6); }
-  return { lugs, sprocket, s };
-});
+}
 box(0.9, 0.12, 0.72, K, root, -0.02, 0.24);
 
 // ---- Body

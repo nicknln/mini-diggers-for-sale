@@ -1,7 +1,8 @@
 // Puts any of the machines on a turntable: hides the scenery, centres the machine and works out how far back to stand.
 import * as THREE from 'three';
+import { real } from './real.js';
 
-export function turntable({ scene, render, ground, keep, hide = [], face = 0, near = 1, up = 0 }) {
+export function turntable({ scene, render, ground, keep, hide = [], face = 0, near = 1, up = 0, follow = ground, under = true }) {
   scene.updateMatrixWorld(true);
   // rams are placed in the scene itself, so tie them to the machine before it turns
   for (const o of [...scene.children]) if (o !== ground && o.isGroup) { ground.attach(o); keep = [...keep, o]; }
@@ -14,16 +15,17 @@ export function turntable({ scene, render, ground, keep, hide = [], face = 0, ne
   for (const b of parts) for (const x of [b.min.x, b.max.x]) for (const z of [b.min.z, b.max.z]) reach = Math.max(reach, Math.hypot(x - mid.x, z - mid.z));
   const spin = new THREE.Group(); scene.add(spin); spin.add(ground); ground.position.set(-mid.x, ground.position.y - sunk, -mid.z);
   if (!scene.children.some((o) => o.material?.isShadowMaterial)) { const f = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.24, depthWrite: false })); f.rotation.x = -Math.PI / 2; f.position.y = -0.004; f.receiveShadow = true; f.renderOrder = -2; scene.add(f); }
+  real({ scene, frame: follow, parts: keep.filter(seen), under });
   const half = Math.tan(THREE.MathUtils.degToRad(10)), look = tall * (0.5 + up), wide = reach * 0.98 / (half * 4 / 3);
   const cam = new THREE.PerspectiveCamera(20, 4 / 3, 0.1, 100), rad = THREE.MathUtils.degToRad;
   const view = (turn, tilt, zoom = 1) => { spin.rotation.y = rad(turn + face); const e = rad(tilt), far = Math.max(wide + reach * 0.4, (tall * 0.5 * Math.cos(e) + reach * 0.9 * Math.sin(e)) * 1.06 / half + reach * 0.85) / near / zoom; cam.position.set(0, look + far * Math.sin(e), far * Math.cos(e)); cam.lookAt(0, look, 0); render(cam); };
   // A cool light from behind picks out the edges
   const rim = new THREE.DirectionalLight('#dbe9ff', 1.1); rim.position.set(-5, 4.5, -5.5); scene.add(rim);
-  return { view, lights: working({ scene, ground, spin, keep, seen, face, rim }) };
+  return { view, lights: working({ scene, spin, keep, seen, face, rim }) };
 }
 
 // Working lights: finds the lamps on a machine, then gives each a glow and a beam, with the daylight turned down. Null if it has none.
-export function working({ scene, ground, spin, keep, seen, face, rim }) {
+export function working({ scene, spin, keep, seen, face, rim }) {
   spin.rotation.y = 0; scene.updateMatrixWorld(true);
   const found = [], one = new THREE.Box3(), size = new THREE.Vector3(), th = THREE.MathUtils.degToRad(-face), ahead = new THREE.Vector3(Math.cos(th), 0, -Math.sin(th));
   for (const k of keep) k.traverse((o) => {

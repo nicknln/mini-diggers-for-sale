@@ -4,7 +4,7 @@ import { createStage } from './machine-kit.js';
 import { turntable } from './turn.js';
 
 export function createDumper(canvas) {
-const { scene, render, mat, K, T, S, G, SEAT, V, add, poly, ext, box, cyl, tube, ram, aim, at, rad, floor, patch } = createStage(canvas);
+const { scene, render, mat, K, T, S, G, SEAT, V, add, poly, ext, box, cyl, tube, ram, aim, floor, patch } = createStage(canvas);
 const Y = mat('#f7a900', 0.36, { clearcoat: 0.4, clearcoatRoughness: 0.15 }), YD = mat('#f7a900', 0.4, { clearcoat: 0.3, side: THREE.DoubleSide }), BK = mat('#1b1f24', 0.36, { clearcoat: 0.6, clearcoatRoughness: 0.2 }), TF = BK, IRON = BK, SILVER = mat('#b9c0c6', 0.36, { metalness: 0.75 }), PAPER = mat('#eef0f1', 0.5, { clean: true }), DARK = mat('#0b0d0f', 0.9, { clean: true });
 const root = new THREE.Group(); scene.add(root);
 const mover = new THREE.Group(); mover.scale.setScalar(0.6); root.add(mover);
@@ -17,7 +17,6 @@ const round = (shape, d, m, p, z, b) => { const g = new THREE.ExtrudeGeometry(sh
 // Lettering and stickers
 const print = (w, h, draw, p, o = {}) => { const c = Object.assign(document.createElement('canvas'), { width: 512, height: Math.round(512 * h / w) }), x = c.getContext('2d'); draw(x, c.width, c.height); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
   const q = add(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2, ...o }), p); q.castShadow = false; return q; };
-const word = (text, colour, size = 0.8) => (x, w, h) => { x.fillStyle = colour; x.font = `800 ${h * size}px Archivo, Arial, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, w / 2, h * 0.54, w * 0.96); };
 
 // ---- Tracks and frame
 const L = 0.72, R = 0.25, TW = 0.3, TZ = 0.43, N = 40, per = 4 * L + 2 * Math.PI * R;

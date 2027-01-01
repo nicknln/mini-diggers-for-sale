@@ -249,7 +249,7 @@ return turntable({ scene, render, ground: root, keep: [mover] });
 }
 
 // ---- The machines
-const RIPPA = { paint: '#0061b2', body: 'rippa', tz: 0.6, seat: [-0.5, 1.5], swing: true, boom: 'banana', reach: 2.0, lift: 54, dip: -131, dipper: 1.22, thumb: true, ramFrom: [1.02, 1.235], ramTo: [0.7, 0.435], crowd: [0.87, 0.48], pods: 'low' };
+const RIPPA = { paint: '#006cc0', body: 'rippa', tz: 0.6, seat: [-0.5, 1.5], swing: true, boom: 'banana', reach: 2.0, lift: 54, dip: -131, dipper: 1.22, thumb: true, ramFrom: [1.02, 1.235], ramTo: [0.7, 0.435], crowd: [0.87, 0.48], pods: 'low' };
 const FOUR = { x: [-1.12, 0.72], y: 3.02, posts: [[[0.55, 1.0, 0.5], [0.52, 2.0], [0.42, 3.02]], [[-0.92, 1.45, 0.42], [-0.98, 1.7, 0.5], [-0.96, 2.4], [-0.86, 3.02]]] };
 export const createR10Eco = (c) => excavator(c, { ...RIPPA, roof: { ...FOUR, beacon: [-0.9, 2.72, 0.6] } });
 export const createR10Kubota = (c) => excavator(c, { ...RIPPA, headrest: true, roof: { ...FOUR, lights: true, beacon: [-0.9, 2.72, 0.6] } });

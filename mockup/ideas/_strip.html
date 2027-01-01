@@ -1,7 +1,0 @@
-<!doctype html><title>wait</title><style>canvas{width:640px;height:480px}</style>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script><canvas id="c"></canvas><script type="module">
-const q=new URLSearchParams(location.search),c=document.getElementById('c');Object.defineProperty(window,'devicePixelRatio',{value:1});
-const post=async(cv,n)=>{const b=await new Promise(r=>cv.toBlob(r,'image/png'));await fetch('http://localhost:4174/save/'+q.get('n')+n+'.png',{method:'POST',mode:'no-cors',body:new Blob([b],{type:'text/plain'})})};
-try{await document.fonts.load('800 20px Archivo');const M=await import('./'+q.get('m')+'.js'),rig=await M[q.get('f')](c),o=Object.assign(document.createElement('canvas'),{width:1920,height:1440}),x=o.getContext('2d');x.imageSmoothingQuality='high';
-for(let i=0;i<36;i++){rig.view(-32+i*10,14,1);x.drawImage(c,(i%6)*320,Math.floor(i/6)*240,320,240)}await post(o,'-01');
-c.style.width='1200px';c.style.height='900px';rig.view(-32,14,1);await post(c,'-00');document.title='done'}catch(e){document.body.append(e.stack);document.title='fail'}</script>

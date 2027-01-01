@@ -1,6 +1,0 @@
-<!doctype html><title>wait</title><body style="margin:0;background:#cfd8e2"><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script><canvas id=k width=2400 height=1800 style="width:1200px;height:900px;display:block"></canvas><script type="module">
-const q=new URLSearchParams(location.search),M=await import('./'+q.get('m')+'.js'),ts=q.get('t').split(',').map(Number),n=+(q.get('n')||3);
-const c=document.createElement('canvas');c.style.cssText=`position:absolute;left:-5000px;width:${1200/n}px;height:${900/n}px`;document.body.append(c);
-const r=await Object.values(M).find(v=>typeof v==='function'&&/^create/.test(v.name))(c),x=document.getElementById('k').getContext('2d');
-ts.forEach((t,i)=>{r.draw(t);x.drawImage(c,(i%n)*2400/n,Math.floor(i/n)*1800/n,2400/n,1800/n)});document.title='done';
-</script>

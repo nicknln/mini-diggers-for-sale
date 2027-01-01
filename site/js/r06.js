@@ -2,12 +2,13 @@
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { working } from './turn.js';
+import { real } from './real.js';
 
-export const VIEW = { x: 0.82, y: 1.24, reach: 2.18 }; // what the camera looks at, and how far the machine sticks out from there
+const VIEW = { x: 0.82, y: 1.24, reach: 2.18 }; // what the camera looks at, and how far the machine sticks out from there
 
 export function createR06(canvas) {
 const { scene, render, mat, K, T, S, G, SEAT, LAMP, V, add, poly, ext, plan, box, cyl, tube, ram, aim, at, rad, floor, patch } = createStage(canvas);
-const B = mat('#0061b2', 0.42, { clearcoat: 0.4, clearcoatRoughness: 0.1, specularIntensity: 0.4 }), IRON = mat('#4a5159', 0.46, { metalness: 0.35 }), SILVER = mat('#b9c0c6', 0.36, { metalness: 0.75 }), WORN = mat('#9aa3aa', 0.42, { metalness: 0.7 }),
+const B = mat('#006cc0', 0.42, { clearcoat: 0.4, clearcoatRoughness: 0.1, specularIntensity: 0.4 }), IRON = mat('#4a5159', 0.46, { metalness: 0.35 }), SILVER = mat('#b9c0c6', 0.36, { metalness: 0.75 }), WORN = mat('#9aa3aa', 0.42, { metalness: 0.7 }),
   RED = mat('#d3222a', 0.4, { clean: true }), STICK = mat('#f6c200', 0.45, { clean: true }), PAPER = mat('#eef0f1', 0.5, { clean: true });
 const root = new THREE.Group(); scene.add(root);
 const mover = new THREE.Group(); mover.position.set(-VIEW.x, 0, 0); root.add(mover);
@@ -177,6 +178,8 @@ link(P(boom, 0.87, 0.465), P(dip, -0.255, 0.095), 0.62, 0.047);
 link(P(mover, 0.52, 0.52), P(mover, 1.17, 0.36), 0.36, 0.045);
 
 floor(-0.004, 0.24); for (const s of [-1, 1]) patch(mover, 0, -0.002, s * TZ, 2.3, 0.6, 0.6, 0.55); patch(mover, 0.1, -0.003, 0, 2.9, 2.0, 0.32, 0.3);
+
+real({ scene, frame: root });
 
 // view(turn, tilt, zoom): turn and tilt in degrees
 const cam = new THREE.PerspectiveCamera(20, 4 / 3, 0.1, 100);

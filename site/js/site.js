@@ -1,6 +1,6 @@
-// Photo menu
+// Phone menu
 const button = document.getElementById('menu-button'), menu = document.getElementById('menu'), bar = document.querySelector('.bar');
-const setMenu = (open) => { menu.hidden = !open; button.setAttribute('aria-expanded', open); button.textContent = open ? 'Close' : 'Machines'; };
+const setMenu = (open) => { menu.hidden = !open; button.setAttribute('aria-expanded', open); button.textContent = open ? 'Close' : 'Menu'; };
 button.addEventListener('click', () => setMenu(menu.hidden));
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); button.focus(); } });

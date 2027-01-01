@@ -3,21 +3,25 @@
 The website for Mini Diggers For Sale (SEBMM Limited).
 
 - `site/` is the finished website, ready to upload to a host.
-- `site-source/` is what it is built from. Change words, prices and machines in `content.json`, page layouts in `pages.py`, and styles and scripts in `web/`.
+- `site-source/` is what it is built from:
+  - `content.json` has the words, prices and machines.
+  - `pages.py` has the page layouts.
+  - `web/` has the styles and scripts.
+  - `models/` has the 3D machines.
+  - `spare-photos/` has yard photos the site doesn't use at the moment. To use one, move it to `site/img/`.
 - Each machine in `content.json` has `"in_stock": true`. Change it to `false` to take the "In stock" label off.
+- When a machine sells, change its `"status"` from `"live"` to `"sold"`.
 - A machine can also have `"good_for"` (a list of jobs) and `"runs"` (other attachments it can use). Both show on its page.
-- `mockup/ideas/` holds the 3D models, which the build copies into the site, and early designs.
-- `logo-3d/` holds the tools used to draw the small header machines.
 
 ## Rebuild the site
 
     python3 site-source/build.py
 
-It needs Python 3 and nothing else. Photos live in `site/img/`, so don't delete that folder.
+It needs Python 3 and nothing else. Photos live in `site/img/`, so don't delete that folder. Change scripts and styles in `site-source/`, not in `site/`, because the build copies over them.
 
 ## See it on your computer
 
-    python3 -m http.server 4175 --directory site
+    python3 serve.py
 
 Then open http://localhost:4175
 
