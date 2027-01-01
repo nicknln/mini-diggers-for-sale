@@ -429,11 +429,17 @@ select { appearance: none; -webkit-appearance: none; padding-right: 2.75rem !imp
   .foot nav { display: block; } .foot nav > div { border-bottom: 1px solid rgb(255 255 255 / 0.25); } .foot nav h3 { display: none; } .fold { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 3.25rem; padding: 0; border: 0; background: none; color: #fff; font: 600 1rem "Archivo", Arial, sans-serif; cursor: pointer; } .fold svg { width: 0.875rem; fill: none; stroke: currentColor; stroke-width: 1.75; } .fold[aria-expanded=true] svg { rotate: 180deg; } .fold[aria-expanded=false] + ul { display: none; } .fold + ul { padding-bottom: 0.75rem; }
 }
 
+/* ==== Privacy and terms ==== */
+.legal { display: grid; grid-template-columns: 16rem minmax(0, 46rem); gap: var(--col) 3rem; align-items: start; } .legal nav { position: sticky; top: 6.5rem; } .legal nav h2 { font-size: 1rem; } .legal nav ul { margin-top: 0.5rem; } .legal nav a { display: flex; align-items: center; min-height: 2.25rem; }
+.legal section { margin-top: 2.25rem; } .legal .hint + section { margin-top: 1rem; } .legal section > * + * { margin-top: 0.875rem; } .legal section ul { padding-left: 1.25rem; list-style: disc; } .legal section li + li { margin-top: 0.25rem; } .legal .spec :is(th, td) { width: 50%; font-size: 1rem; color: inherit; } .legal .spec thead th { font-weight: 600; }
+.private { margin-top: 0.875rem; } .rules { display: flex; gap: 1.25rem; } .rules a:not(.btn) { display: inline-flex; align-items: center; min-height: 2.75rem; }
+@media (max-width: 56rem) { .legal { grid-template-columns: minmax(0, 1fr); } .legal nav { position: static; padding: 1rem 1.125rem; background: var(--tint); border-radius: 3px; } .legal nav a { min-height: 2.75rem; } }
+
 /* ==== Very large text, or a very zoomed-in screen: nothing runs off the side, and the header stops covering the page ==== */
-h1, h2, h3, .lines, .foot a, .ways a, .ask-card a { overflow-wrap: anywhere; } .wrap > *, .sheet > *, .cols > *, .who > *, .ways li > div, .facts li > * { min-width: 0; }
+h1, h2, h3, .lines, .legal :is(th, td), .foot a, .ways a, .ask-card a { overflow-wrap: anywhere; } .wrap > *, .sheet > *, .cols > *, .who > *, .ways li > div, .facts li > * { min-width: 0; }
 @media (max-width: 15rem) {
   .btn, .bar-facts li, .more-link { white-space: normal; } .tools, .tools label, .two, .tiles, .quick, .foot .who, .acts, .post-row, .ways li, :root .cards > .card, :root .cards > .card dl, .jobpick a { display: block; } .tools select, .sheet .btn, .acts .btn, .post .btn { width: 100%; min-width: 0; }
   .acts .btn + .btn, .post-row .btn { margin-top: 0.5rem; } .tiles li + li { margin-top: 0.75rem; } .times { grid-template-columns: minmax(0, 1fr); } .dock { position: static; }
 }
 @media (max-width: 22rem) { .sheet { padding-inline: 0.75rem; } } @media (max-width: 40rem) { .bar .brand { min-height: 2.75rem; } }
-@media (max-height: 26rem) { html, .past, html:has(.dock) { scroll-padding: 1rem 0; } .bar { position: static; } .dock, .follow { display: none; } .past .bar .quote { visibility: visible; } .item .buy .acts { display: flex; } }
+@media (max-height: 26rem) { .legal nav { position: static; } html, .past, html:has(.dock) { scroll-padding: 1rem 0; } .bar { position: static; } .dock, .follow { display: none; } .past .bar .quote { visibility: visible; } .item .buy .acts { display: flex; } }

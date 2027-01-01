@@ -6,6 +6,7 @@ The website for Mini Diggers For Sale (SEBMM Limited).
 - `site-source/` is what it is built from:
   - `content.json` has the words, prices and machines.
   - `pages.py` has the page layouts.
+  - `legal.py` has the words for the privacy and terms pages.
   - `web/` has the styles and scripts.
   - `models/` has the 3D machines.
   - `spare-photos/` has yard photos the site doesn't use at the moment. To use one, move it to `site/img/`.

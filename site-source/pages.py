@@ -6,6 +6,8 @@ from html import escape as e
 from pathlib import Path
 from urllib.parse import quote
 
+import legal
+
 SITE = Path(__file__).resolve().parent.parent / "site"  # photos, fonts and 3D machines
 URL = "https://www.minidiggersforsale.co.uk/"
 SECTIONS = {k: f"machines.html#{k}" for k in ("diggers", "loaders", "tractors", "buckets", "other", "used")}
@@ -247,7 +249,7 @@ class Site:
         body = (self.crumbs(*trail) if trail else "") + body
         look = "".join(f"--{a}:{self.c['colours'][b]};" for a, b in (("navy", "main"), ("blue", "link"), ("yellow", "button")))
         logo = {"loaders": "loader", "tractors": "tractor", "buckets": "bucket", "other": "forklift"}.get(section, "logo")
-        legal = [f"{n} {e(self.d[k])}" for n, k in (("Company no.", "company_no"), ("VAT no.", "vat_no")) if self.d[k]]
+        numbers = [f"{n} {e(self.d[k])}" for n, k in (("Company no.", "company_no"), ("VAT no.", "vat_no"), ("Registered office:", "registered_office")) if self.d[k]]
         url, share = URL + ("" if path == "index.html" else path), e(URL + (image or "img/share-hero.jpg"))
         found = '<meta name="robots" content="noindex">' if path == "404.html" else f'<link rel="canonical" href="{url}">'
         return f'''<!doctype html>
@@ -264,12 +266,12 @@ class Site:
 <main id="main" tabindex="-1" data-logo="{logo}">
 {body}
 </main>
-<footer class="foot" id="contact">{self.footer(legal, path)}<img class="scene" src="img/footer-scene.webp" alt="" width="2400" height="570" loading="lazy"></footer>
+<footer class="foot" id="contact">{self.footer(numbers, path)}<img class="scene" src="img/footer-scene.webp" alt="" width="2400" height="570" loading="lazy"></footer>
 <script src="js/logo.js"></script><script src="js/site.js"></script><script src="js/showroom.js"></script>{chr(60) + "script src=" + chr(34) + "js/postcode.js" + chr(34) + "></script>" if "class=" + chr(34) + "post" + chr(34) in body else ""}{script}
 </body></html>
 '''
 
-    def footer(self, legal, path):
+    def footer(self, numbers, path):
         f, brand, columns = self.c["footer"], self.c["brand"], ""
         for x in f["columns"]:
             if x["shows"] == "types":
@@ -288,7 +290,7 @@ class Site:
   <div class="cols"><div class="who"><img src="img/footer-digger.webp" alt="" width="560" height="332" loading="lazy"><div><p class="name">{e(brand["one"])} {e(brand["two"])}</p>{self.prose(f["line"])}</div><ul class="facts">{facts}</ul></div>
   <nav aria-label="Footer">{columns}</nav></div>
   <ul class="proof">{proof}</ul>
-  <div class="small"><p>{e(f["company"])}{"".join(f"<span>{x}</span>" for x in legal)}</p><p>© {time.strftime("%Y")} {e(f["company"])}</p></div></div>'''
+  <div class="small"><p>{e(f["company"])}{"".join(f"<span>{x}</span>" for x in numbers)}</p><p class="rules"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></p><p>© {time.strftime("%Y")} {e(f["company"])}</p></div></div>'''
 
     def head(self, title, text="", scene="yard"):
         """The heading band at the top of every page except the home page and the machine pages."""
@@ -517,7 +519,7 @@ class Site:
 <div class="two"><div><label for="name-f">Your name</label><input id="name-f" name="name" autocomplete="name" maxlength="100" required></div><div><label for="tel-f">Phone number</label><input id="tel-f" name="tel" type="tel" autocomplete="tel" maxlength="40" required></div></div>
 <div class="two"><div><label for="mail-f">Email (optional)</label><input id="mail-f" name="email" type="email" autocomplete="email" maxlength="200"></div><div><label for="post-f">Delivery postcode (optional)</label><input id="post-f" name="postcode" autocomplete="postal-code" autocapitalize="characters" maxlength="10"></div></div>
 <label for="msg-f">Anything we should know? (optional)</label><p class="hint" id="msg-h">For example, the job, your access width or where it’s going.</p><textarea id="msg-f" name="message" rows="4" maxlength="3000" aria-describedby="msg-h"></textarea>
-<button class="btn yellow" type="submit">Write my email</button><p id="sent" role="status"></p></form><div><h2>Get in touch</h2>{self.ways()}</div></div></section>''', script='<script src="js/ask.js"></script>', trail=((e(self.c["quote_page"]["title"]), ""),))
+<button class="btn yellow" type="submit">Write my email</button><p class="hint private">We only use your details to help you. Read our <a href="privacy.html">privacy page</a>.</p><p id="sent" role="status"></p></form><div><h2>Get in touch</h2>{self.ways()}</div></div></section>''', script='<script src="js/ask.js"></script>', trail=((e(self.c["quote_page"]["title"]), ""),))
 
     def our_story(self):
         """The About page."""
@@ -557,7 +559,7 @@ class Site:
 <label for="mail-f">Email (optional)</label><input id="mail-f" name="email" type="email" autocomplete="email" maxlength="200">
 {about}
 <label for="msg-f">{"Anything else? (optional)" if viewing else "Your message"}</label><textarea id="msg-f" name="message" rows="{3 if viewing else 5}" maxlength="3000"{"" if viewing else " required"}></textarea>
-<button class="btn yellow" type="submit">Write my email</button><p id="sent" role="status"></p></form><div><h2>{e(c["ways"])}</h2>{self.ways()}</div></div></section>''', script='<script src="js/ask.js"></script>' + ('<script type="module" src="js/calendar.js"></script>' if viewing else ""), trail=((e(c["title"]), ""),))
+<button class="btn yellow" type="submit">Write my email</button><p class="hint private">We only use your details to help you. Read our <a href="privacy.html">privacy page</a>.</p><p id="sent" role="status"></p></form><div><h2>{e(c["ways"])}</h2>{self.ways()}</div></div></section>''', script='<script src="js/ask.js"></script>' + ('<script type="module" src="js/calendar.js"></script>' if viewing else ""), trail=((e(c["title"]), ""),))
 
     def callback(self):
         """A short form for people who'd rather be rung."""
@@ -570,7 +572,7 @@ class Site:
 <input type="hidden" name="topic" value="Callback request"><div class="two"><div><label for="name-f">Your name</label><input id="name-f" name="name" autocomplete="name" maxlength="100" required></div><div><label for="tel-f">Phone number</label><input id="tel-f" name="tel" type="tel" autocomplete="tel" maxlength="40" required></div></div>
 <fieldset class="times when"><legend>When should we call?</legend>{times}</fieldset><p class="hint">We call Monday to Friday.</p>
 <label for="about-f">Machine (optional)</label><select id="about-f" name="about"><option value="">Not sure, or not about a machine</option>{machines}<option>Used excavator</option></select>
-<button class="btn yellow" type="submit">Write my email</button><p id="sent" role="status"></p></form><div><h2>Get in touch</h2>{self.ways(callback=False)}</div></div></section>''', script='<script src="js/ask.js"></script>', trail=(("Ask us to call you", ""),))
+<button class="btn yellow" type="submit">Write my email</button><p class="hint private">We only use your details to help you. Read our <a href="privacy.html">privacy page</a>.</p><p id="sent" role="status"></p></form><div><h2>Get in touch</h2>{self.ways(callback=False)}</div></div></section>''', script='<script src="js/ask.js"></script>', trail=(("Ask us to call you", ""),))
 
     def delivery(self):
         """How delivery, collection and ordering work."""
@@ -587,13 +589,24 @@ class Site:
 <section class="tint block"><div class="wrap split"><div><h2>{e(c["order"])}</h2><p class="under">{e(c["order_text"])}</p></div><ol class="steps">{steps}</ol></div></section>
 <section class="wrap block split"><div><h2 id="weigh-h">{e(c["weights"])}</h2><p class="under">{e(c["weights_text"])}</p></div><table class="spec weigh" aria-labelledby="weigh-h"><tbody>{rows}</tbody></table></section>''', trail=((e(c["title"]), ""),))
 
+    def rules(self, path, title, text, search, parts):
+        """The privacy and terms pages. Their words are in legal.py."""
+        office, covered = e(self.d["registered_office"]), [e(m["name"]) for m in self.all if m["status"] == "live" and dict(m["specs"]).get("Warranty") == "12 months"]
+        swaps = {"{mail}": f'<a href="mailto:{self.email}">{self.email}</a>', "{tel}": f'<a href="{self.tel}">{self.phone}</a>', "{company}": e(self.d["company_no"]), "{office}": f" at {office}" if office else "", "{write}": f" You can also write to {office}." if office else "", "{warranty}": together(covered)}
+        ids = [re.sub(r"[^a-z]+", "-", h.lower()).strip("-") for h, _ in parts]
+        jump = "".join(f'<li><a href="#{i}">{h}</a></li>' for i, (h, _) in zip(ids, parts))
+        body = "".join(f'<section aria-labelledby="{i}"><h2 id="{i}">{h}</h2>{re.sub(r"{[a-z]+}", lambda x: swaps[x.group()], words)}</section>' for i, (h, words) in zip(ids, parts))
+        return self.shell(path, f"{title} | {self.site}", search, f'{self.head(title, text, "contact")}<div class="wrap block legal"><nav aria-labelledby="jump-h"><h2 id="jump-h">On this page</h2><ul>{jump}</ul></nav><div><p class="hint">Last updated {legal.UPDATED}</p>{body}</div></div>', trail=((title, ""),))
+
     def missing(self):
         page = self.shell("404.html", "Page not found | " + self.site, "", f'{self.head("We can’t find that page", "It may have moved. Choose a machine from the menu, or [ask us].")}<section class="wrap block"><div class="acts"><a class="btn" href="machines.html">See all machines</a></div></section>')
         return re.sub(r'(href|src)="(?![#/]|\w+:)', r'\1="/', page).replace('"./js/', '"/js/')  # works however deep the wrong address was
 
     def pages(self):
         """Every page on the site, by address."""
-        out = {"index.html": self.home(), "machines.html": self.machines(), "enquire.html": self.enquire(), "contact.html": self.contact(), "viewing.html": self.contact(True), "callback.html": self.callback(), "delivery.html": self.delivery(), "about.html": self.our_story(), "404.html": self.missing()}
+        out = {"index.html": self.home(), "machines.html": self.machines(), "enquire.html": self.enquire(), "contact.html": self.contact(), "viewing.html": self.contact(True), "callback.html": self.callback(), "delivery.html": self.delivery(), "about.html": self.our_story(),
+               "privacy.html": self.rules("privacy.html", "Privacy", "What we do with your details.", "How SEBMM Limited uses and looks after your details.", legal.PRIVACY),
+               "terms.html": self.rules("terms.html", "Terms", "How buying from us works, and your rights.", "Terms for using this website and buying machines from SEBMM Limited.", legal.TERMS), "404.html": self.missing()}
         if self.compared():
             out["compare.html"] = self.comparison()
         if self.questions():
@@ -601,5 +614,5 @@ class Site:
         return {**out, **{m["slug"] + ".html": self.item(m) for m in self.all}}
 
     def sitemap(self):
-        names = ["", "machines.html", *(["compare.html"] if self.compared() else []), *(m["slug"] + ".html" for m in self.all), *(["questions.html"] if self.questions() else []), "enquire.html", "contact.html", "viewing.html", "callback.html", "delivery.html", "about.html"]
+        names = ["", "machines.html", *(["compare.html"] if self.compared() else []), *(m["slug"] + ".html" for m in self.all), *(["questions.html"] if self.questions() else []), "enquire.html", "contact.html", "viewing.html", "callback.html", "delivery.html", "about.html", "privacy.html", "terms.html"]
         return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{URL}{n}</loc></url>\n" for n in names) + "</urlset>\n"
