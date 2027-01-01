@@ -1,6 +1,7 @@
 // Rippa R06 Eco, modelled from the yard photos so it can be turned right round. 1 unit is about 0.58 m.
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
+import { digging } from './dig.js';
 import { working } from './turn.js';
 import { real } from './real.js';
 
@@ -162,19 +163,15 @@ for (const s of [-1, 1]) ext(poly([[-0.06, 0.03], [0.0, 0.07], [0.17, 0.05], [0.
 for (const x of [0, 0.165]) { cyl(0.034, 0.26, B, bucket, x, 0); cyl(0.022, 0.29, S, bucket, x, 0, 0, 20); }
 for (const y of [-0.24, -0.3]) box(0.02, 0.014, W - 0.06, B, bucket, 0.085 - (y + 0.24) * -0.6, y, 0, 0.004);
 
-// ---- Rams and bucket links, set once for this pose
+// ---- Rams and bucket links. dig.js moves them
 bucket.rotation.z = rad(16);
 mover.updateMatrixWorld(true);
-const P = (o, x, y, z = 0) => at(o, x, y, z), dipP = (v) => dip.worldToLocal(v.clone());
-const link = (a, b, fixed, r) => { const o = ram(r); aim(o, a, b, fixed); root.attach(o.g); return o; };
-link(P(upper, 1.02, 1.235), P(boom, 0.7, 0.425), 0.36, 0.055);
-link(P(boom, 0.87, 0.465), P(dip, -0.255, 0.095), 0.62, 0.047);
-{ // where the two links meet: a fixed distance from the dipper pin and from the bucket ear
-  const a = V(D - 0.2, 0), b = dipP(P(bucket, 0.165, 0)), ra = 0.25, rb = 0.235, d = a.distanceTo(b), u = (ra * ra - rb * rb + d * d) / (2 * d), h = Math.sqrt(Math.max(0, ra * ra - u * u)), n = b.clone().sub(a).normalize(), j = [1, -1].map((s) => V(a.x + n.x * u - s * n.y * h, a.y + n.y * u + s * n.x * h)).sort((p, q) => q.y - p.y)[0];
-  const J = P(dip, j.x, j.y); link(P(dip, 0.135, 0.17), J, 0.44, 0.04);
-  const strut = (p, q, z, m) => { const len = p.distanceTo(q), o = ext(poly([[-0.035, -0.032], [len + 0.035, -0.032], [len + 0.035, 0.032], [-0.035, 0.032]]), 0.03, m, dip, z, 0.008); o.position.set(p.x, p.y, z); o.rotation.z = Math.atan2(q.y - p.y, q.x - p.x); };
-  for (const s of [-1, 1]) { strut(a, j, s * 0.085, B); strut(b, j, s * 0.06, B); } cyl(0.032, 0.2, B, dip, j.x, j.y); cyl(0.02, 0.225, S, dip, j.x, j.y, 0, 20);
-}
+const P = (o, x, y, z = 0) => at(o, x, y, z);
+const link = (a, b, fixed, r) => { const o = ram(r); aim(o, a, b, fixed); root.attach(o.g); return o; }, loose = (r) => { const o = ram(r); root.attach(o.g); return o; };
+const strut = (len, z) => { const o = ext(poly([[-0.035, -0.032], [len + 0.035, -0.032], [len + 0.035, 0.032], [-0.035, 0.032]]), 0.03, B, dip, z, 0.008); o.position.z = z; return o; };
+const moving = digging({ V, at, aim, upper, boom, dip, bucket, foot: [FX, FY], BL, D, rest: [57, -131, 16], low: 27, out: -84,
+  rams: { liftRam: loose(0.055), crowdRam: loose(0.047), tiltRam: loose(0.04), from: [1.02, 1.235], to: [0.7, 0.425], crowd: [0.87, 0.465] },
+  links: { a: [-1, 1].map((s) => strut(0.25, s * 0.085)), b: [-1, 1].map((s) => strut(0.235, s * 0.06)), pin: [cyl(0.032, 0.2, B, dip, 0, 0), cyl(0.02, 0.225, S, dip, 0, 0, 0, 20)] } });
 link(P(mover, 0.52, 0.52), P(mover, 1.17, 0.36), 0.36, 0.045);
 
 floor(-0.004, 0.24); for (const s of [-1, 1]) patch(mover, 0, -0.002, s * TZ, 2.3, 0.6, 0.6, 0.55); patch(mover, 0.1, -0.003, 0, 2.9, 2.0, 0.32, 0.3);
@@ -183,8 +180,8 @@ real({ scene, frame: root });
 
 // view(turn, tilt, zoom): turn and tilt in degrees
 const cam = new THREE.PerspectiveCamera(20, 4 / 3, 0.1, 100);
-const view = (turn, tilt, zoom = 1) => { root.rotation.y = rad(turn); const e = rad(tilt), far = 11.2 / zoom; cam.position.set(0, VIEW.y + far * Math.sin(e), far * Math.cos(e)); cam.lookAt(0, VIEW.y - 0.13, 0); render(cam); };
+const view = (turn, tilt, zoom = 1, back = 0) => { root.rotation.y = rad(turn); const e = rad(tilt), far = 11.2 * (1 + 0.42 * back) / zoom; cam.position.set(0, VIEW.y + far * Math.sin(e), far * Math.cos(e)); cam.lookAt(0, VIEW.y - 0.13, 0); render(cam); };
 const rim = new THREE.DirectionalLight('#dbe9ff', 1.1); rim.position.set(-5, 4.5, -5.5); scene.add(rim);
 const seen = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
-return { view, lights: working({ scene, spin: root, keep: [root], seen, face: 0, rim }) };
+return { view, lights: working({ scene, spin: root, keep: [root], seen, face: 0, rim, carry: upper }), moving };
 }

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { real } from './real.js';
 
-export function turntable({ scene, render, ground, keep, hide = [], face = 0, near = 1, up = 0, follow = ground, under = true }) {
+export function turntable({ scene, render, ground, keep, hide = [], face = 0, near = 1, up = 0, follow = ground, under = true, moving = null, carry = null, room = null }) {
   scene.updateMatrixWorld(true);
   // rams are placed in the scene itself, so tie them to the machine before it turns
   for (const o of [...scene.children]) if (o !== ground && o.isGroup) { ground.attach(o); keep = [...keep, o]; }
@@ -16,16 +16,28 @@ export function turntable({ scene, render, ground, keep, hide = [], face = 0, ne
   const spin = new THREE.Group(); scene.add(spin); spin.add(ground); ground.position.set(-mid.x, ground.position.y - sunk, -mid.z);
   if (!scene.children.some((o) => o.material?.isShadowMaterial)) { const f = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.24, depthWrite: false })); f.rotation.x = -Math.PI / 2; f.position.y = -0.004; f.receiveShadow = true; f.renderOrder = -2; scene.add(f); }
   real({ scene, frame: follow, parts: keep.filter(seen), under });
-  const half = Math.tan(THREE.MathUtils.degToRad(10)), look = tall * (0.5 + up), wide = reach * 0.98 / (half * 4 / 3);
+  const half = Math.tan(THREE.MathUtils.degToRad(10));
   const cam = new THREE.PerspectiveCamera(20, 4 / 3, 0.1, 100), rad = THREE.MathUtils.degToRad;
-  const view = (turn, tilt, zoom = 1) => { spin.rotation.y = rad(turn + face); const e = rad(tilt), far = Math.max(wide + reach * 0.4, (tall * 0.5 * Math.cos(e) + reach * 0.9 * Math.sin(e)) * 1.06 / half + reach * 0.85) / near / zoom; cam.position.set(0, look + far * Math.sin(e), far * Math.cos(e)); cam.lookAt(0, look, 0); render(cam); };
+  const big = moving ? room ?? space({ moving, scene, keep, seen, tall, reach }) : { tall, reach }, mix = (a, b, u) => a + (b - a) * u;
+  // back: 0 stands close, 1 stands far enough away to see every movement
+  const view = (turn, tilt, zoom = 1, back = 0) => { spin.rotation.y = rad(turn + face); const e = rad(tilt), T = mix(tall, big.tall, back), R = mix(reach, big.reach, back), Y = T * (0.5 + up), far = Math.max(R * 0.98 / (half * 4 / 3) + R * 0.4, (T * 0.5 * Math.cos(e) + R * 0.9 * Math.sin(e)) * 1.06 / half + R * 0.85) / near / zoom; cam.position.set(0, Y + far * Math.sin(e), far * Math.cos(e)); cam.lookAt(0, Y, 0); render(cam); };
   // A cool light from behind picks out the edges
   const rim = new THREE.DirectionalLight('#dbe9ff', 1.1); rim.position.set(-5, 4.5, -5.5); scene.add(rim);
-  return { view, lights: working({ scene, spin, keep, seen, face, rim }) };
+  return { view, lights: working({ scene, spin, keep, seen, face, rim, carry }), moving };
+}
+
+// How much room the machine needs when it works: tries every pose it will take
+export function space({ moving, scene, keep, seen, tall, reach }) {
+  const box = new THREE.Box3(), now = {}, rest = {}, most = { tall, reach };
+  const look = (p) => { moving.pose({ ...rest, ...p }); scene.updateMatrixWorld(true); for (const k of keep) k.traverse((o) => { if (!o.isMesh || o.isInstancedMesh || o.userData.shade || !seen(o)) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); box.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); most.tall = Math.max(most.tall, box.max.y); for (const x of [box.min.x, box.max.x]) for (const z of [box.min.z, box.max.z]) most.reach = Math.max(most.reach, Math.hypot(x, z) * 0.97); }); };
+  for (const id of moving.channels) rest[id] = 0;
+  for (const [, to] of moving.work) { Object.assign(now, to); look(now); }
+  for (const id of moving.channels) look({ [id]: 1 });
+  moving.pose(rest); scene.updateMatrixWorld(true); return most;
 }
 
 // Working lights: finds the lamps on a machine, then gives each a glow and a beam, with the daylight turned down. Null if it has none.
-export function working({ scene, spin, keep, seen, face, rim }) {
+export function working({ scene, spin, keep, seen, face, rim, carry = null }) {
   spin.rotation.y = 0; scene.updateMatrixWorld(true);
   const found = [], one = new THREE.Box3(), size = new THREE.Vector3(), th = THREE.MathUtils.degToRad(-face), ahead = new THREE.Vector3(Math.cos(th), 0, -Math.sin(th));
   for (const k of keep) k.traverse((o) => {
@@ -41,17 +53,19 @@ export function working({ scene, spin, keep, seen, face, rim }) {
   const halo = new THREE.CanvasTexture(c), rig = new THREE.Group(), add = { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }; rig.visible = false; spin.add(rig);
   // the beam is brightest at the lamp and melts away at its sides and end
   const beam = new THREE.ShaderMaterial({ ...add, side: THREE.DoubleSide, vertexShader: 'varying vec3 n, v; varying float a; void main() { vec4 p = modelViewMatrix * vec4(position, 1.); n = normalMatrix * normal; v = -p.xyz; a = uv.y; gl_Position = projectionMatrix * p; }', fragmentShader: 'varying vec3 n, v; varying float a; void main() { float s = abs(dot(normalize(n), normalize(v))); gl_FragColor = vec4(1., .9, .68, .3 * s * s * a * a); }' });
-  const from = new THREE.Vector3(), way = new THREE.Vector3(), whites = found.filter((f) => f.white);
-  for (const { at, dir, white } of found) {
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, color: white ? '#fff1cf' : '#ff8a2a', ...add })); s.position.copy(at).addScaledVector(dir, 0.06); s.scale.setScalar(white ? 0.5 : 0.3); rig.add(s);
+  const from = new THREE.Vector3(), way = new THREE.Vector3(), whites = found.filter((f) => f.white), ride = [];
+  for (const { o, at, dir, white } of found) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, color: white ? '#fff1cf' : '#ff8a2a', ...add })); s.position.copy(at).addScaledVector(dir, 0.06); s.scale.setScalar(white ? 0.5 : 0.3); rig.add(s); ride.push([s, o.parent]);
     if (!white) continue;
     from.add(at); way.add(dir);
     const len = 2.1, aim = dir.clone().add(new THREE.Vector3(0, -0.42, 0)).normalize(), cone = new THREE.Mesh(new THREE.ConeGeometry(0.62, len, 48, 1, true), beam);
-    cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), aim); cone.position.copy(at).addScaledVector(aim, len / 2 + 0.02); rig.add(cone);
+    cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), aim); cone.position.copy(at).addScaledVector(aim, len / 2 + 0.02); rig.add(cone); ride.push([cone, o.parent]);
   }
   from.divideScalar(whites.length); way.normalize();
   const lamp = new THREE.SpotLight('#ffe6b0', 0, 9, 0.75, 0.8, 1.4); lamp.position.copy(from).addScaledVector(way, 0.05); lamp.target.position.copy(from).addScaledVector(way, 2.2).setY(0); spin.add(lamp, lamp.target);
   const far = 0.9 + from.y * 0.5, pool = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.8), new THREE.MeshBasicMaterial({ map: halo, color: '#ffe2a6', opacity: 0.34, ...add })); pool.rotation.set(-Math.PI / 2, 0, Math.atan2(-way.z, way.x)); pool.position.set(from.x + way.x * far, 0.006, from.z + way.z * far); pool.renderOrder = -1; rig.add(pool);
+  if (carry) { scene.updateMatrixWorld(true); for (const [o, p] of ride) { p.attach(o); o.visible = false; } for (const o of [pool, lamp, lamp.target]) carry.attach(o); pool.visible = false; } // the glow moves with its lamp
+  const shown = carry ? [...ride.map(([o]) => o), pool] : [];
   const suns = scene.children.filter((o) => o.isLight).map((o) => [o, o.intensity]), sky = scene.environmentIntensity, was = new Map(found.map((f) => [f.o.material, f.o.material.emissiveIntensity]));
-  return (on) => { rig.visible = on; lamp.intensity = on ? 26 : 0; for (const [l, i] of suns) l.intensity = l === rim ? i * (on ? 0.8 : 1) : i * (on ? 0.24 : 1); scene.environmentIntensity = sky * (on ? 0.42 : 1); for (const [m, i] of was) m.emissiveIntensity = on ? 3 : i; };
+  return (on) => { rig.visible = on; for (const o of shown) o.visible = on; lamp.intensity = on ? 26 : 0; for (const [l, i] of suns) l.intensity = l === rim ? i * (on ? 0.8 : 1) : i * (on ? 0.24 : 1); scene.environmentIntensity = sky * (on ? 0.42 : 1); for (const [m, i] of was) m.emissiveIntensity = on ? 3 : i; };
 }

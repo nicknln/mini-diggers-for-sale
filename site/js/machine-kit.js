@@ -135,7 +135,7 @@ const ease = (t, a, b) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))
 
 // ---- Hydraulic rams: a barrel, rod and cap stretched between two points
 const ram = (r) => { const g = new THREE.Group(); scene.add(g); const mk = (rr, m) => add(new THREE.CylinderGeometry(rr, rr, 1, 28), m, g); return { g, r, barrel: mk(r, K), rod: mk(r * 0.5, S), cap: mk(r * 1.18, G) }; };
-const aim = (o, p, q, fixed) => { const d = q.clone().sub(p), len = d.length(); o.g.position.copy(p); o.g.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); o.barrel.scale.y = fixed; o.barrel.position.y = fixed / 2; o.rod.scale.y = len; o.rod.position.y = len / 2; o.cap.scale.y = 0.06; o.cap.position.y = fixed; };
+const aim = (o, p, q, fixed) => { if (o.g.parent !== scene) { p = o.g.parent.worldToLocal(p.clone()); q = o.g.parent.worldToLocal(q.clone()); } const d = q.clone().sub(p), len = d.length(); o.g.position.copy(p); o.g.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); o.barrel.scale.y = fixed; o.barrel.position.y = fixed / 2; o.rod.scale.y = len; o.rod.position.y = len / 2; o.cap.scale.y = 0.06; o.cap.position.y = fixed; };
 
 // ---- Ground: real shadows on a clear floor, plus a soft dark patch where things touch down
 const floor = (y = -0.004, strength = 0.26) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: strength, depthWrite: false })); o.rotation.x = -Math.PI / 2; o.position.y = y; o.receiveShadow = true; o.renderOrder = -2; o.userData.shade = true; scene.add(o); return o; };

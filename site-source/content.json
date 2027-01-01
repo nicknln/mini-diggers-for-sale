@@ -158,7 +158,7 @@
      },
      {
       "title": "Digging deeper",
-      "machine": "Huawai HB-18E",
+      "machine": "Huawai HE-18B",
       "text": "Digs to 2 m and reaches 3.3 m."
      },
      {
@@ -450,12 +450,28 @@
      "Koop 192F, 7.5 kW"
     ],
     [
+     "Fuel",
+     "Diesel"
+    ],
+    [
      "Reach",
      "2.45 m"
     ],
     [
      "Blade digs to",
      "200 mm"
+    ],
+    [
+     "Tracks",
+     "Rubber"
+    ],
+    [
+     "Roof",
+     "Canopy"
+    ],
+    [
+     "Approval",
+     "CE marked"
     ]
    ],
    "comes": [
@@ -734,37 +750,37 @@
    "specs_note": "Sizes and performance are Rippa’s published figures for the R10. Ask us if you need one confirmed for this machine."
   },
   {
-   "slug": "huawai-hb-18e",
+   "slug": "huawai-he-18b",
    "section": "diggers",
    "status": "live",
    "in_stock": true,
-   "name": "Huawai HB-18E",
+   "name": "Huawai HE-18B",
    "price": 7500,
    "description": "The heaviest. It digs to 2 m and reaches 3.3 m, with a swing boom and retractable tracks.",
    "photos": [
     {
-     "src": "img/d-hb18e-1.webp",
-     "text": "Light blue Huawai HB-18E with its arm raised",
-     "thumb": "img/hb18e.webp"
+     "src": "img/d-he18b-1.webp",
+     "text": "Light blue Huawai HE-18B with its arm raised",
+     "thumb": "img/he18b.webp"
     },
     {
-     "src": "img/d-hb18e-2.webp",
+     "src": "img/d-he18b-2.webp",
      "text": "Black bucket"
     },
     {
-     "src": "img/d-hb18e-3.webp",
+     "src": "img/d-he18b-3.webp",
      "text": "Breaker and tool kit"
     },
     {
-     "src": "img/d-hb18e-4.webp",
+     "src": "img/d-he18b-4.webp",
      "text": "Kubota engine"
     },
     {
-     "src": "img/d-hb18e-5.webp",
+     "src": "img/d-he18b-5.webp",
      "text": "Swing boom joint"
     },
     {
-     "src": "img/d-hb18e-6.webp",
+     "src": "img/d-he18b-6.webp",
      "text": "Rubber track"
     }
    ],
@@ -784,6 +800,14 @@
     [
      "Engine",
      "Kubota D722, 10.2 kW"
+    ],
+    [
+     "Engine type",
+     "Three-cylinder diesel, 719cc, water-cooled"
+    ],
+    [
+     "Boom",
+     "Swings to each side"
     ],
     [
      "Reach",
@@ -806,12 +830,20 @@
      "180 mm"
     ],
     [
+     "Tracks",
+     "Rubber"
+    ],
+    [
      "Ground clearance",
      "385 mm"
     ],
     [
      "Climbs",
      "Up to 40 degrees"
+    ],
+    [
+     "Roof",
+     "Canopy"
     ]
    ],
    "comes": [
@@ -1134,6 +1166,34 @@
     [
      "Maximum power",
      "17 kW"
+    ],
+    [
+     "Start",
+     "Electric, with a 12 V battery"
+    ],
+    [
+     "Hydraulics",
+     "Triple-stage pump"
+    ],
+    [
+     "Dials",
+     "Fuel, oil temperature and hours"
+    ],
+    [
+     "Power socket",
+     "12 V, 120 W"
+    ],
+    [
+     "Lights and horn",
+     "Yes"
+    ],
+    [
+     "Noise",
+     "95 dB sound power"
+    ],
+    [
+     "Tracks",
+     "Rubber"
     ]
    ],
    "comes": [],
@@ -1173,12 +1233,28 @@
      "1,150 mm"
     ],
     [
+     "Length",
+     "1,998 mm"
+    ],
+    [
+     "Height",
+     "1,360 mm"
+    ],
+    [
+     "Ground clearance",
+     "150 mm"
+    ],
+    [
      "Engine",
      "Runtong R420 single cylinder, 408cc petrol"
     ],
     [
      "Maximum power",
      "8.5 kW"
+    ],
+    [
+     "Tracks",
+     "Rubber"
     ]
    ],
    "comes": [],
@@ -1193,7 +1269,7 @@
    "in_stock": true,
    "name": "Titan 504 Tractor",
    "price": null,
-   "description": "The price is for the tractor on its own.",
+   "description": "The price is for the tractor on its own. It comes fully assembled, not in a crate, and we can arrange delivery.",
    "photos": [
     {
      "src": "img/tractor.webp",
@@ -1225,8 +1301,16 @@
      "50hp"
     ],
     [
+     "Fuel",
+     "Diesel"
+    ],
+    [
      "Drive",
      "Four-wheel drive"
+    ],
+    [
+     "Gearbox",
+     "Manual"
     ],
     [
      "Fuel pump",
@@ -1235,6 +1319,10 @@
     [
      "Hydraulics",
      "Two auxiliary services, for attachments with two functions"
+    ],
+    [
+     "Rear linkage",
+     "Three-point"
     ],
     [
      "PTO shaft",
@@ -1294,7 +1382,28 @@
      "alt": "Steel pin held in the bucket’s mounting ear by a bolt"
     }
    ],
-   "specs": [],
+   "specs": [
+    [
+     "Steel",
+     "Hardox"
+    ],
+    [
+     "Teeth",
+     "Six, each can be replaced"
+    ],
+    [
+     "Side cutters",
+     "Two on each side, bolted on"
+    ],
+    [
+     "Front edge",
+     "Wear blocks between the teeth"
+    ],
+    [
+     "Pins",
+     "Fitted"
+    ]
+   ],
    "comes": [],
    "finance": false,
    "options": [
@@ -1314,7 +1423,8 @@
      "price": 2750
     }
    ],
-   "options_title": "Three sizes"
+   "options_title": "Three sizes",
+   "specs_note": "These details are from the bucket in our photos. Ask us to confirm them for the size you need."
   },
   {
    "slug": "forklift",
@@ -1323,7 +1433,7 @@
    "in_stock": true,
    "name": "Titan 2.5 Ton Forklift",
    "price": 7500,
-   "description": "A 2.5 ton lift truck with an overhead guard, front lights and a load guard behind the forks. Ask us for the lift height and full specification.",
+   "description": "A 2.5 ton lift truck with an overhead guard, front lights and a load guard behind the forks. It runs on a four-cylinder Xinchai diesel engine. Ask us for the lift height and weight.",
    "photos": [
     {
      "src": "img/forklift-side.webp",
@@ -1341,7 +1451,32 @@
      "alt": "Forklift engine with the cover open"
     }
    ],
-   "specs": [],
+   "specs": [
+    [
+     "Lifts",
+     "Up to 2.5 tons"
+    ],
+    [
+     "Engine",
+     "Xinchai C490BPG, four-cylinder diesel"
+    ],
+    [
+     "Power",
+     "40 kW"
+    ],
+    [
+     "Engine size",
+     "2.67 litres"
+    ],
+    [
+     "Overhead guard",
+     "Yes"
+    ],
+    [
+     "Lights",
+     "Front work lights and indicators"
+    ]
+   ],
    "comes": [],
    "finance": false,
    "options": [],
@@ -1373,12 +1508,32 @@
      "1,000 mm"
     ],
     [
+     "Tipping height",
+     "970 mm"
+    ],
+    [
      "Width",
      "700 mm"
     ],
     [
+     "Loading",
+     "Hydraulic scoop, so it loads itself"
+    ],
+    [
      "Engine",
      "212cc, 7hp petrol, single cylinder"
+    ],
+    [
+     "Engine type",
+     "Four-stroke, overhead valve"
+    ],
+    [
+     "Tracks",
+     "Rubber"
+    ],
+    [
+     "Driving position",
+     "Stand-on"
     ],
     [
      "Warranty",
@@ -1401,7 +1556,7 @@
    "in_stock": true,
    "name": "15 kW Silent Generator",
    "price": 2750,
-   "description": "A 15 kW generator in a closed cabinet. Ask us for the full specification.",
+   "description": "A diesel generator in a closed, sound-lined cabinet, made by Leiteng. It starts with a key and has two 220 V sockets, an emergency stop and a connection for an automatic changeover switch.",
    "photos": [
     {
      "src": "img/generator-wide.webp",
@@ -1409,8 +1564,48 @@
      "thumb": "img/generator.webp"
     }
    ],
-   "specs": [],
-   "comes": [],
+   "specs": [
+    [
+     "Maker",
+     "Leiteng"
+    ],
+    [
+     "Fuel",
+     "Diesel"
+    ],
+    [
+     "Output",
+     "220 V, 50 Hz"
+    ],
+    [
+     "Sockets",
+     "Two, with UK plugs"
+    ],
+    [
+     "Start",
+     "Key"
+    ],
+    [
+     "Voltage control",
+     "Automatic (AVR)"
+    ],
+    [
+     "Emergency stop",
+     "Yes"
+    ],
+    [
+     "Warranty",
+     "12 months"
+    ],
+    [
+     "Approval",
+     "CE certified"
+    ]
+   ],
+   "comes": [
+    "Tool kit",
+    "Wheels"
+   ],
    "finance": false,
    "options": [],
    "options_title": ""

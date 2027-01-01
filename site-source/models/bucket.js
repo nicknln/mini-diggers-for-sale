@@ -114,7 +114,7 @@ const DUSTY = '#b4b0a8', billow = dust(ground, SECONDS, DUSTY, [
   ...Array.from({ length: 34 }, (_, i) => [0.665 + 0.075 * hash(i, 81), PX - 0.1 + 0.9 * (hash(i, 82) - 0.5), 0.75 + 0.2 * hash(i, 83), 0.9 * (hash(i, 84) - 0.5), 0.55 + 0.4 * hash(i, 85), 0.4])]);
 const GRIT = 240, grit = stones(GRIT, ground), bitsOf = Array.from({ length: GRIT }, (_, i) => { const tip = i > 80, s = tip ? 0.625 + 0.1 * hash(i, 21) : 0.36 + 0.16 * hash(i, 21) ** 1.6, [x, y] = place(s, -1.0 + 0.5 * hash(i, 23), -1.12); return { s, x, y, z: (hash(i, 22) - 0.5) * W, vx: -0.3 * hash(i, 24), size: 0.006 + (tip ? 0.017 : 0.01) * hash(i, 25) ** 2 }; });
 const cam = new THREE.PerspectiveCamera(17.6, 4 / 3, 0.1, 100); cam.position.set(-0.05, 4.9, 15.6); cam.lookAt(0.05, 1.6, 0);
-function draw(t) {
+function draw(t, show = true) {
   t = ((t % 1) + 1) % 1;
   const x = curve(t, 1), y = curve(t, 2), angle = rad(curve(t, 3)), dir = Math.atan2(5.3 - y, -2.7 - x);
   bucket.position.set(x, y, 0); bucket.rotation.z = angle; arm.position.set(x, y, 0); arm.rotation.z = dir; arm.scale.y = -1;
@@ -126,8 +126,8 @@ function draw(t) {
   const J = P.clone().add(Q).multiplyScalar(0.5).add(n.multiplyScalar(Math.sqrt(Math.max(0.002, REACH * REACH - half * half)))), w = (p, z) => ground.localToWorld(V(p.x, p.y, z));
   span(links[0], P, J, -0.25); span(links[1], P, J, 0.25); span(links[2], Q, J, 0); pin.position.set(J.x, J.y, 0);
   aim(main, at(arm, 2.7, 0.62), w(J, 0), 1.5);
-  render(cam);
+  if (show) render(cam);
 }
 if (worked) real({ scene, frame: ground, parts: [bucket, arm, ...links, pin], under: false });
-return { draw, view: { cam, ground, scene, render, keep: [bucket, arm, carried, ...links, pin] } };
+return { draw, view: { cam, ground, scene, render, keep: [bucket, arm, carried, ...links, pin], arm, joints: [...links, pin, main.g], settle: () => curve(0, 3) } };
 }

@@ -5,7 +5,7 @@ import * as THREE from 'three';
 const K = 0.6; // how strong it all is, from 0 to 1
 const RUBBER = new Set(['24272a', '202225', '23262a', '24272b', '2c3035']); // tyres, rubber tracks and steel track pads
 
-// frame: the group its measurements are taken from. parts: what to change. under: false for things without wheels or tracks
+// frame: the group its measurements are taken from. parts: what to change. under: false for things without wheels or tracks, null for those that also stay clear of mud
 export function real({ scene, frame, parts = [frame], under = true }) {
   scene.updateMatrixWorld(true);
   const home = frame.matrixWorld.clone().invert(), up = frame.getWorldPosition(new THREE.Vector3()).y, rel = new THREE.Matrix4(), turn = new THREE.Matrix3(), v = new THREE.Vector3(), made = new Map();
@@ -34,7 +34,7 @@ export function real({ scene, frame, parts = [frame], under = true }) {
         ${under ? 'shade *= mix(1.0, 0.55, K * smoothstep(0.75, 0.3, vP.y) * smoothstep(0.42, 0.2, abs(vP.z)) * smoothstep(1.2, 0.9, abs(vP.x)));' : ''}
         ${what === 'rubber' && tread ? `// mud packs onto the raised treads and stays off the flat rubber
         cover = max(K * smoothstep(0.47, 0.6, f3(q * 17.0)) * 0.9, 0.1 * K * fine);` : `// a little yard dust: thin on top, with splashes low down
-        cover = K * (0.16 * smoothstep(0.75, 1.0, N2.y) * smoothstep(0.35, 0.7, broad) + 0.5 * smoothstep(0.62, 0.05, vP.y) * smoothstep(0.62, 0.72, f3(q * 62.0)) + 0.1 * smoothstep(0.6, 0.0, vP.y) * broad);`}
+        cover = K * (0.16 * smoothstep(0.75, 1.0, N2.y) * smoothstep(0.35, 0.7, broad) + ${under === null ? '0.0' : '0.5'} * smoothstep(0.62, 0.05, vP.y) * smoothstep(0.62, 0.72, f3(q * 62.0)) + 0.1 * smoothstep(0.6, 0.0, vP.y) * broad);`}
         vec3 soil = mix(vec3(0.13, 0.095, 0.066), vec3(0.33, 0.255, 0.185), fine);
         ${what === 'paint' ? 'diffuseColor.rgb *= 1.0 + K * 0.16 * (broad - 0.5);' : ''}
         ${what === 'steel' ? '// faint brush marks\n float brush = 0.5 * n3(vec3(q.x * 9.0, (q.y + 0.05 * n3(q * 3.0)) * 170.0, q.z * 9.0)) + 0.5 * f3(q * 3.0); diffuseColor.rgb *= 1.0 + K * 0.16 * (brush - 0.5);' : ''}

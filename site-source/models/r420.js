@@ -144,5 +144,12 @@ for (const s of [-1, 1]) { ext(poly([[-0.58, 0.58], [-0.42, 0.58], [-0.43, 0.68]
 setLoad(0, 0, 0); scene.updateMatrixWorld(true);
 [-1, 1].forEach((s, i) => aim(lift[i], at(root, -0.5, 0.635, s * AZ), at(arms, 0.595, -0.275, s * AZ), 0.5));
 aim(tilt, at(arms, HX, HY), at(bucket, TX, TY), 0.46);
-return turntable({ scene, render, ground, keep: [root] });
+// How it works: the arms lift, and the bucket rolls back to carry and forward to tip. The bucket stays level as it rises
+const moving = (() => {
+  const low = (r, p) => AY + TIP[0] * Math.sin(r) + TIP[1] * Math.cos(r) + Math.min(LIP * Math.sin(p) + floorY * Math.cos(p), 0.1 * Math.sin(p) + floorY * Math.cos(p));
+  const pose = ({ lift: u = 0, tip: k = 0 }) => { let r = rad(52 * u); const p = rad(-52 * k); while (low(r, p) < 0.015 && r < 1) r += 0.01; arms.rotation.z = r; bucket.rotation.z = p - r; root.updateWorldMatrix(true, true);
+    [-1, 1].forEach((s, i) => aim(lift[i], at(root, -0.5, 0.635, s * AZ), at(arms, 0.595, -0.275, s * AZ), 0.5)); aim(tilt, at(arms, HX, HY), at(bucket, TX, TY), 0.46); };
+  return { channels: ['lift', 'tip'], pose, work: [['Rolling the bucket back', { tip: -0.55 }, 1.6], ['Lifting the load', { lift: 1, tip: -0.3 }, 2.8], ['Tipping it out', { tip: 1 }, 1.8], ['Levelling the bucket', { tip: 0 }, 1.6], ['Lowering to the ground', { lift: 0 }, 2.6]] };
+})();
+return turntable({ scene, render, ground, keep: [root], moving });
 }

@@ -252,5 +252,25 @@ function draw(t) {
   render(cam);
 }
 if (worked) real({ scene, frame: root });
-return { draw, view: { cam, ground, scene, render, extra: [flail], keep: [root], follow: root } };
+// The bare three-point linkage, seen when no implement is on it: two lower links, lift rods and arms, and the top link
+const hitch = new THREE.Group(); hitch.visible = false; root.add(hitch);
+const GOLD = mat('#c9b071', 0.34, { metalness: 0.75 }), A = [-1.1, 0.5], B = [-1.16, 1.0], LINK = 0.74, ROD = 0.5, TOP = 0.27, sidesOf = [-1, 1].map((s) => {
+  const low = new THREE.Group(), rod = new THREE.Group(), top = new THREE.Group(); low.position.set(...A, s * 0.25); low.rotation.order = 'YXZ'; low.rotation.y = s * 0.1; top.position.set(...B, s * 0.25); hitch.add(low, rod, top);
+  ext(poly([[0.04, -0.035], [-0.3, -0.045], [-0.5, -0.04], [-LINK, -0.03], [-LINK, 0.03], [-0.5, 0.035], [-0.3, 0.045], [0.04, 0.035]]), 0.028, K, low, 0, 0.005);
+  cyl(0.055, 0.05, K, low, -LINK, 0, 0, 28); cyl(0.036, 0.056, S, low, -LINK, 0, 0, 24); cyl(0.014, 0.06, DARK, low, -LINK, 0, 0, 18); cyl(0.045, 0.06, K, low, 0, 0, 0, 24); cyl(0.02, 0.09, GOLD, low, -0.4, 0, 0, 14);
+  ext(poly([[0.05, -0.05], [0.05, 0.05], [-TOP + 0.02, 0.032], [-TOP - 0.035, 0], [-TOP + 0.02, -0.032]]), 0.035, K, top, 0, 0.006); cyl(0.05, 0.11, K, top, 0, 0, 0, 24); cyl(0.018, 0.09, GOLD, top, -TOP, 0, 0, 14);
+  const up = (r, a, b, m, n = 20) => { const o = cyl(r, b - a, m, rod, 0, (a + b) / 2, 0, n); o.rotation.x = 0; return o; };
+  up(0.013, 0.05, ROD - 0.05, S); up(0.024, 0.12, ROD - 0.12, GOLD); up(0.02, 0.09, 0.12, GOLD, 6); up(0.02, ROD - 0.12, ROD - 0.09, GOLD, 6);
+  for (const y of [0, ROD]) { const d = y ? -1 : 1; for (const k of [-1, 1]) box(0.045, 0.085, 0.01, GOLD, rod, 0, y + d * 0.02, k * 0.028, 0.002); box(0.045, 0.014, 0.066, GOLD, rod, 0, y + d * 0.062, 0, 0.002); }
+  const stay = tube([V(-1.12, 0.47, s * 0.42), V(-1.27, 0.46, s * 0.36), V(-1.4, 0.45, s * 0.3)], 0.016, GOLD, hitch); stay.userData.stay = true;
+  return { s, low, rod, top, stay }; });
+{ const t = new THREE.Group(); t.position.set(-1.27, 0.88, 0); t.rotation.z = -0.2; hitch.add(t); const up = (r, a, b, m, n = 20) => { const o = cyl(r, b - a, m, t, 0, -(a + b) / 2, 0, n); o.rotation.x = 0; }; up(0.014, 0, 0.5, GOLD); up(0.026, 0.1, 0.4, GOLD); cyl(0.032, 0.04, GOLD, t, 0, 0); cyl(0.032, 0.035, GOLD, t, 0, -0.52); cyl(0.014, 0.05, DARK, t, 0, -0.52);
+  for (const s of [-1, 1]) ext(poly([[-1.12, 0.95], [-1.12, 0.52], [-1.3, 0.5], [-1.33, 0.56], [-1.3, 0.93]]), 0.018, K, hitch, s * 0.075, 0.004);
+  const o = cyl(0.024, 0.13, S, hitch, -1.24, 0.6, 0, 20); o.rotation.set(0, 0, Math.PI / 2); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, b = box(0.1, 0.008, 0.01, G, hitch, -1.26, 0.6 + 0.025 * Math.cos(a), 0.025 * Math.sin(a), 0.001); b.rotation.x = a; } } // top link and PTO shaft
+const moving = { channels: ['lift', 'steer'], pose: ({ lift: u = 0, steer: k = 0 }) => {
+  hitch.visible = true; const q = rad(-20 + 42 * u), X = A[0] - 0.4 * Math.cos(q), Y = A[1] + 0.4 * Math.sin(q), dx = X - B[0], dy = Y - B[1], d = Math.hypot(dx, dy), w = (TOP * TOP - ROD * ROD + d * d) / (2 * d), h = Math.sqrt(Math.max(0, TOP * TOP - w * w)), tx = B[0] + dx / d * w + dy / d * h, ty = B[1] + dy / d * w - dx / d * h;
+  sidesOf.forEach(({ s, low, rod, top }) => { low.rotation.z = -q; top.rotation.z = Math.atan2(ty - B[1], tx - B[0]) - Math.PI; rod.position.set(X, Y, s * 0.29); const p = V(X, Y, s * 0.29), t = V(tx, ty, s * 0.25); rod.quaternion.setFromUnitVectors(V(0, 1, 0), t.sub(p).normalize()); });
+  steered.forEach((o) => { o.rotation.y = rad(34 * k); }); steer.rotation.y = rad(300 * k); },
+  work: [['Lifting the rear linkage', { lift: 1 }, 2.4, 148], ['Lowering the rear linkage', { lift: 0 }, 2.4, 148], ['Steering left', { steer: 1 }, 1.8, -48], ['Steering right', { steer: -1 }, 2.6, -48], ['Straightening up', { steer: 0 }, 1.6, -32]] };
+return { draw, view: { cam, ground, scene, render, extra: [flail], keep: [root], follow: root, moving } };
 }

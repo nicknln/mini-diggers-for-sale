@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { turntable } from './turn.js';
+import { digging } from './dig.js';
 
 function excavator(canvas, o) {
 const { scene, render, mat, K, T, S, G, SEAT, LAMP, AMBER, V, add, poly, ext, plan, box, cyl, tube, ram, aim, at, rad, floor, patch } = createStage(canvas);
@@ -229,23 +230,19 @@ for (const s of [-1, 1]) ext(poly([[-0.06, 0.03], [0.0, 0.07], [0.17, 0.05], [0.
 for (const x of [0, 0.165]) { cyl(0.034, 0.26, BK, bucket, x, 0); cyl(0.022, 0.29, S, bucket, x, 0, 0, 20); }
 for (const y of [-0.24, -0.3]) box(0.02, 0.014, W - 0.06, BK, bucket, 0.085 - (y + 0.24) * -0.6, y, 0, 0.004);
 
-// ---- Rams and bucket links, set once for this pose
+// ---- Rams and bucket links. dig.js moves them
 bucket.rotation.z = rad(o.curl ?? 16);
 mover.updateMatrixWorld(true);
-const P = (o, x, y, z = 0) => at(o, x, y, z), dipP = (v) => dip.worldToLocal(v.clone());
-const link = (a, b, fixed, r) => { const o = ram(r); aim(o, a, b, fixed); root.attach(o.g); return o; };
-link(P(upper, ...o.ramFrom), P(boom, ...o.ramTo), 0.6 * P(upper, ...o.ramFrom).distanceTo(P(boom, ...o.ramTo)), 0.055);
-link(P(boom, ...o.crowd), P(dip, -0.255, 0.095), 0.56 * P(boom, ...o.crowd).distanceTo(P(dip, -0.255, 0.095)), 0.05);
-{ // where the two links meet: a fixed distance from the dipper pin and from the bucket ear
-  const a = V(D - 0.2, 0), b = dipP(P(bucket, 0.165, 0)), ra = 0.25, rb = 0.235, d = a.distanceTo(b), u = (ra * ra - rb * rb + d * d) / (2 * d), h = Math.sqrt(Math.max(0, ra * ra - u * u)), n = b.clone().sub(a).normalize(), j = [1, -1].map((s) => V(a.x + n.x * u - s * n.y * h, a.y + n.y * u + s * n.x * h)).sort((p, q) => q.y - p.y)[0];
-  const J = P(dip, j.x, j.y); link(P(dip, 0.135, 0.17), J, 0.44, 0.04);
-  const strut = (p, q, z, m) => { const len = p.distanceTo(q), o = ext(poly([[-0.035, -0.032], [len + 0.035, -0.032], [len + 0.035, 0.032], [-0.035, 0.032]]), 0.03, m, dip, z, 0.008); o.position.set(p.x, p.y, z); o.rotation.z = Math.atan2(q.y - p.y, q.x - p.x); };
-  for (const s of [-1, 1]) { strut(a, j, s * 0.085, LK); strut(b, j, s * 0.06, LK); } cyl(0.032, 0.2, LK, dip, j.x, j.y); cyl(0.02, 0.225, S, dip, j.x, j.y, 0, 20);
-}
+const P = (o, x, y, z = 0) => at(o, x, y, z);
+const link = (a, b, fixed, r) => { const o = ram(r); aim(o, a, b, fixed); root.attach(o.g); return o; }, loose = (r) => { const o = ram(r); root.attach(o.g); return o; };
+const strut = (len, z) => { const o = ext(poly([[-0.035, -0.032], [len + 0.035, -0.032], [len + 0.035, 0.032], [-0.035, 0.032]]), 0.03, LK, dip, z, 0.008); o.position.z = z; return o; };
+const moving = digging({ V, at, aim, upper, boom, dip, bucket, foot: [FX, FY], BL, D, rest: [o.lift, o.dip ?? -131, o.curl ?? 16], low: o.low ?? 27, out: o.out ?? -84,
+  rams: { liftRam: loose(0.055), crowdRam: loose(0.05), tiltRam: loose(0.04), from: o.ramFrom, to: o.ramTo, crowd: o.crowd },
+  links: { a: [-1, 1].map((s) => strut(0.25, s * 0.085)), b: [-1, 1].map((s) => strut(0.235, s * 0.06)), pin: [cyl(0.032, 0.2, LK, dip, 0, 0), cyl(0.02, 0.225, S, dip, 0, 0, 0, 20)] } });
 link(P(mover, 0.52, 0.52), P(mover, 1.17, 0.36), 0.36, 0.045);
 
 floor(-0.004, 0.24); for (const s of [-1, 1]) patch(mover, 0, -0.002, s * TZ, 2.3, 0.6, 0.6, 0.55); patch(mover, 0.1, -0.003, 0, 2.9, 2 * TZ + 0.95, 0.32, 0.3);
-return turntable({ scene, render, ground: root, keep: [mover] });
+return turntable({ scene, render, ground: root, keep: [...root.children], moving, carry: upper });
 }
 
 // ---- The machines
@@ -254,5 +251,5 @@ const FOUR = { x: [-1.12, 0.72], y: 3.02, posts: [[[0.55, 1.0, 0.5], [0.52, 2.0]
 export const createR10Eco = (c) => excavator(c, { ...RIPPA, roof: { ...FOUR, beacon: [-0.9, 2.72, 0.6] } });
 export const createR10Kubota = (c) => excavator(c, { ...RIPPA, headrest: true, roof: { ...FOUR, lights: true, beacon: [-0.9, 2.72, 0.6] } });
 export const createR13 = (c) => excavator(c, { ...RIPPA, headrest: true, steel: true, vents: true, pods: 'tall', podZ: 0.44, tw: 0.33, tz: 0.62, reach: 2.1, roof: { x: [-1.15, 0.66], y: 3.05, w: 0.66, post: 'grey', posts: [[[0.42, 1.1, 0.4], [0.46, 1.4, 0.5], [0.5, 2.0], [0.42, 3.05]]], mesh: [0.52, 1.85, 0.47, 2.95], lights: true, beacon: [-0.95, 3.12, 0.4] } });
-export const createHB18E = (c) => excavator(c, { paint: '#0a9fd0', frame: 'black', bucket: 'black', body: 'huawai18', wide: 0.58, tz: 0.62, tw: 0.32, seat: [-0.5, 1.5], headrest: true, pods: 'pale', podZ: 0.42, swing: true, boom: 'elbow', reach: 2.15, lift: 43, dip: -141, dipper: 1.5, curl: 22, ramFrom: [1.16, 0.95], ramTo: [0.955, 0.235], crowd: [0.88, 0.63], arm: true, roof: { x: [-1.1, 0.72], y: 3.05, posts: [[[0.6, 1.0, 0.53], [0.6, 2.0, 0.53], [0.56, 3.05, 0.53]], [[-0.7, 1.42, 0.48], [-0.98, 1.55, 0.52], [-1.02, 2.0, 0.53], [-0.88, 3.05, 0.53]]], z: 0.53 } });
-export const createHE10B = (c) => excavator(c, { paint: '#f79c00', frame: 'black', bucket: 'black', arrow: 'yellow', body: 'huawai10', tz: 0.5, tw: 0.27, seat: [-0.42, 1.25], boom: 'plain', foot: [0.98, 0.92], reach: 1.85, lift: 24, dip: -112, dipper: 1.12, curl: 20, ramFrom: [0.82, 0.8], ramTo: [0.62, 0.02], crowd: [0.5, 0.36], arm: true, roof: { x: [-1.2, -0.1], y: 2.92, w: 0.56, z: 0.5, posts: [[[-0.72, 0.95, 0.49], [-0.86, 1.3, 0.5], [-1.06, 2.4, 0.5], [-1.12, 2.92, 0.5]], [[-1.03, 2.3, 0.5], [-0.9, 2.26, 0.5], [-0.78, 2.42, 0.5], [-0.62, 2.92, 0.5]]], bars: [[-1.05, 2.4], [-1.0, 1.9]] } });
+export const createHE18B = (c) => excavator(c, { paint: '#0a9fd0', frame: 'black', bucket: 'black', body: 'huawai18', wide: 0.58, tz: 0.62, tw: 0.32, seat: [-0.5, 1.5], headrest: true, pods: 'pale', podZ: 0.42, swing: true, boom: 'elbow', reach: 2.15, lift: 43, dip: -141, dipper: 1.5, curl: 22, ramFrom: [1.2, 0.76], ramTo: [0.955, 0.235], crowd: [0.88, 0.63], arm: true, roof: { x: [-1.1, 0.72], y: 3.05, posts: [[[0.6, 1.0, 0.53], [0.6, 2.0, 0.53], [0.56, 3.05, 0.53]], [[-0.7, 1.42, 0.48], [-0.98, 1.55, 0.52], [-1.02, 2.0, 0.53], [-0.88, 3.05, 0.53]]], z: 0.53 } });
+export const createHE10B = (c) => excavator(c, { paint: '#f79c00', frame: 'black', bucket: 'black', arrow: 'yellow', body: 'huawai10', tz: 0.5, tw: 0.27, seat: [-0.42, 1.25], boom: 'plain', foot: [0.98, 0.92], reach: 1.85, lift: 24, dip: -112, dipper: 1.12, curl: 20, low: 52, out: -72, ramFrom: [1.06, 0.6], ramTo: [0.62, 0.02], crowd: [0.5, 0.36], arm: true, roof: { x: [-1.2, -0.1], y: 2.92, w: 0.56, z: 0.5, posts: [[[-0.72, 0.95, 0.49], [-0.86, 1.3, 0.5], [-1.06, 2.4, 0.5], [-1.12, 2.92, 0.5]], [[-1.03, 2.3, 0.5], [-0.9, 2.26, 0.5], [-0.78, 2.42, 0.5], [-0.62, 2.92, 0.5]]], bars: [[-1.05, 2.4], [-1.0, 1.9]] } });

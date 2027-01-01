@@ -40,7 +40,7 @@ SPINS = {  # each machine's own 3D model: file name, and what it shows
     "huawai-he-10b": ("he10b", "Orange Huawai HE-10B with an open frame, small seat, black roof, front blade and rubber tracks."),
     "rippa-r06-eco": ("r06", "Blue Rippa R06 Eco with an open seat, control levers, raised arm and bucket, front blade and rubber tracks."),
     "rippa-r10-eco": ("r10eco", "Blue and grey Rippa R10 Eco with a four-post roof, seat, bucket, gripping thumb and front blade."),
-    "huawai-hb-18e": ("hb18e", "Turquoise and black Huawai HB-18E with a four-post roof, seat with side controls, black bucket and front blade."),
+    "huawai-he-18b": ("he18b", "Turquoise and black Huawai HE-18B with a four-post roof, seat with side controls, black bucket and front blade."),
     "rippa-r10-kubota": ("r10", "Blue and grey Rippa R10 Kubota with a four-post roof, work lights, seat with headrest, bucket, thumb and front blade."),
     "rippa-r13-pro": ("r13", "Blue and grey Rippa R13 Pro with a front mesh guard, roof, work lights, steel tracks, bucket and thumb."),
     "dozer-r480": ("r480", "Black Huawai Dozer R480 tracked loader with its bucket lowered in front."),
@@ -51,7 +51,24 @@ SPINS = {  # each machine's own 3D model: file name, and what it shows
     "dumper": ("dumper", "Yellow Titan tracked dumper with an open skip, a self-loading shovel in front and a step at the back."),
     "generator": ("generator", "Orange generator on its pallet."),
 }
+DIG = [("boom", "Lower boom", "Raise boom", 2, ""), ("arm", "Reach out", "Pull in", 2, ""), ("bucket", "Open bucket", "Curl bucket", 1.6, ""), ("slew", "Turn body", "Turn back", 2, "")]
+LOAD = [("lift", "Lift arms", "Lower arms", 2.4, ""), ("tip", "Tip bucket", "Level bucket", 1.6, "")]
+MOVES = {  # what each 3D model can do: movement, button to start it, button to undo it, seconds, and which way to turn first
+    "he10b": [("boom", "Raise boom", "Lower boom", 2, ""), *DIG[1:]], "r06": DIG, "r10eco": DIG, "he18b": DIG, "r10": DIG, "r13": DIG, "r480": LOAD, "r420": LOAD,
+    "titan504": [("lift", "Lift linkage", "Lower linkage", 2, "148"), ("steer", "Steer", "Straighten up", 1.6, "-48")],
+    "rockbucket": [],
+    "titan25": [("lift", "Lift forks", "Lower forks", 3, ""), ("tilt", "Tilt back", "Tilt level", 1.3, "")],
+    "dumper": [("lift", "Lift skip", "Lower skip", 2.6, ""), ("tip", "Tip skip", "Level skip", 2, "")],
+    "generator": [("door", "Open panel", "Close panel", 1.8, "-52"), ("on", "Turn key on", "Turn key off", 1.2, "-62")],
+}
 FACES = {"diggers": "huawai-he-10b", "loaders": "dozer-r420", "tractors": "titan-504", "buckets": "hardox-rock-bucket", "other": "forklift"}  # the machine shown for each type in the menus
+RIPPA = "https://static.rippa.com/wp-content/uploads/"
+BROCHURES = {  # the maker's own files, opened from the maker's site: words on the link, kind of file, address
+    "rippa-r06-eco": ("Rippa’s R06 Eco brochure", "PDF, 11 pages", RIPPA + "2026/07/R06-Product-Manual-Kubota.pdf"),
+    "rippa-r10-eco": ("Rippa’s digger comparison sheet", "PDF, 1 page", RIPPA + "2024/09/RIPPA_Shopping-Guide_Excavator_English_V1.2_20261230.pdf"),
+    "rippa-r10-kubota": ("Rippa’s R10 brochure", "PDF, 14 pages", RIPPA + "2026/07/R10-Product-Manual-Kubota.pdf"),
+    "rippa-r13-pro": ("Rippa’s R13 Pro brochure", "PDF, 12 pages", RIPPA + "2025/12/RIPPA_Product-Brochure_excavator_R13_English_V1.1_202601224.pdf"),
+}
 PRICE, DETAIL, SLUG, NAME, SPECS, SNOTE = "price", "detail", "slug", "name", "specs", "specs_note"  # Python 3.9 can't have quotes inside these f-strings
 
 
@@ -407,7 +424,11 @@ class Site:
             return ""
         key, words = SPINS[m["slug"]]
         icon = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
-        return f'''<div class="spin" data-spin="{key}"><div class="turn"><img src="img/{key}-3d.webp" alt="" width="1200" height="900"><canvas role="img" aria-label="3D model. {e(words)}"></canvas></div>
+        play = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>'
+        works = "".join(f'<button type="button" data-move="{i}" data-secs="{s}"{f" data-turn={chr(34)}{t}{chr(34)}" if t else ""}><span>{a}</span><span>{b}</span></button>' for i, a, b, s, t in MOVES[key])
+        works = f'<div class="turn-moves" role="group" aria-label="See it working" hidden><button type="button" data-show><span>{play}Show it working</span><span>Stop</span></button>{works}</div>'
+        return f'''<div class="spin" data-spin="{key}"><div class="turn"><img src="img/{key}-3d.webp" alt="" width="1200" height="900"><canvas role="img" aria-label="3D model. {e(words)}"></canvas><p class="turn-say" role="status"></p></div>
+  {works}
   <div class="turn-bar" role="group" aria-label="3D model controls" hidden><button type="button" data-do="left" aria-label="Turn left">{icon("M9 5L4 10l5 5M4 10h10a6 6 0 0 1 0 12h-2")}</button><button type="button" data-do="right" aria-label="Turn right">{icon("M15 5l5 5-5 5M20 10H10a6 6 0 0 0 0 12h2")}</button><button type="button" data-do="play">Stop turning</button><button type="button" data-do="lights" hidden>Lights on</button><button type="button" data-do="out" aria-label="Zoom out">{icon("M5 12h14")}</button><button type="button" data-do="in" aria-label="Zoom in">{icon("M5 12h14M12 5v14")}</button></div></div>'''
 
     def viewer(self, label, link="", strip=""):
@@ -438,10 +459,12 @@ class Site:
         quick = [(SHORT.get(a, a), SHORT.get(b, b)) for a, b in m["specs"] if b != "Ask us" and len(b) < 24][:3]
         quick = f'<dl class="quick">{"".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in quick)}</dl>' if quick and not sold else ""
         ask_to = "enquire.html" + ("" if sold else "?about=" + quote(m["name"]))
-        dock = f'<div class="dock"><a class="btn yellow" href="{ask_to}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a></div>'
+        dock = f'<div class="dock"><a class="btn yellow" href="{ask_to}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a><a class="btn line" href="{self.tel}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONS["phone"]}</svg>Call us</a></div>'
         pic = f'img/{SPINS[m["slug"]][0]}-3d.webp' if m["slug"] in SPINS else photos[0]["src"] if photos else ""
         paid = prices(m)
         follow = "" if sold else f'<div class="follow" inert><div class="wrap">{f"<img src={chr(34)}{e(pic)}{chr(34)} alt={chr(34)}{chr(34)} width={chr(34)}1200{chr(34)} height={chr(34)}900{chr(34)}>" if pic else ""}<strong>{name}</strong>{f"<span>{FROM if len(paid) > 1 else str()}{pounds(min(paid))} + VAT</span>" if paid else ""}<a class="btn yellow" href="{ask_to}">{e(self.c["item_page"]["button"]) if paid else "Ask for the price"}</a></div></div>'
+        paper = BROCHURES.get(m["slug"]) if not sold else None
+        paper = f'''<p class="paper"><a href="{paper[2]}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg><span>{paper[0]}<span class="vh"> (opens in a new tab)</span></span></a><span>{paper[1]}</span></p>''' if paper else ""
         spin = self.spin(m)
         if spin:  # its own 3D model is the main picture
             shots = shots.replace("</button></div><ul", f'</button></div><p class="note-3d">{e(self.c["item_page"]["note_3d"])}</p><ul', 1)
@@ -454,8 +477,9 @@ class Site:
         more = f'<section class="block more-machines"><div class="wrap"><h2>{"More machines" if not kin or s == "other" else "More " + self.name[s]}</h2>{self.cards(others)}</div></section>' if others else ""
         return self.shell(m["slug"] + ".html", f'{m["name"]} | {self.site}', f'{m["name"]}. {m["description"].split(chr(10))[0]}'.strip(), f'''
 <section class="wrap item" aria-labelledby="item-h">{shots}
-  <div class="buy"><h1 id="item-h">{name}</h1>{self.cost(m).replace('class="cost"', 'class="cost early"') if m["options"] and not sold else ""}{cost}{quick}<p class="lines">{text}</p>{jobs}{extra}
-    <div class="acts"><a class="btn yellow" href="enquire.html{"" if sold else "?about=" + quote(m["name"])}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a></div><p class="how"><a href="delivery.html">Delivery and how to order</a></p></div></section>
+  <div class="buy"><h1 id="item-h">{name}</h1>{self.cost(m).replace('class="cost"', 'class="cost early"') if m["options"] and not sold else ""}{cost}{quick}
+    <div class="acts"><a class="btn yellow" href="enquire.html{"" if sold else "?about=" + quote(m["name"])}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a><a class="btn line" href="{self.tel}">Call {self.phone}</a></div>{paper}
+    <p class="lines">{text}</p>{jobs}{extra}<p class="how"><a href="delivery.html">Delivery and how to order</a></p></div></section>
 {both}{more}{dock}{follow}''', s, ('<script src="js/lightbox.js"></script><script src="js/gallery.js"></script>' if photos else "") + ('<script src="js/spin.js"></script>' if spin else ""), photos[0]["src"] if photos else "", (("Machines", "machines.html"), *([(self.name[s], f"machines.html#{s}")] if len(self.by[s]) > 1 else []), (name, "")))
 
     def enquire(self):

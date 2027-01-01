@@ -183,5 +183,11 @@ function draw(t) {
   render(cam);
 }
 if (worked) real({ scene, frame: root });
-return { draw, view: { cam, ground, scene, render, load, keep: [root], follow: root } };
+// How it works: the forks climb the mast, and the mast leans back to hold the load
+const moving = { channels: ['lift', 'tilt'],
+  pose: ({ lift: u = 0, tilt: k = 0 }) => { const h = height(0) + 1.85 * u; mast.rotation.z = rad(6 * k); inner.position.y = Math.max(0, h - 0.12) / 2; carriage.position.y = h - MY;
+    const topY = 1.62 + inner.position.y, low = carriage.position.y + 0.55; chains.forEach((o) => { o.scale.y = Math.max(0.05, topY - low); o.position.y = (topY + low) / 2; }); root.updateWorldMatrix(true, true);
+    [-1, 1].forEach((s, i) => { aim(lift[i], at(mast, -0.085, -0.1, s * 0.27), at(mast, -0.085, 1.66 + inner.position.y, s * 0.27), 1.55); aim(tilt[i], at(root, 0.32, 0.66, s * 0.3), at(mast, -0.08, 0.42, s * 0.3), 0.26); }); },
+  work: [['Tilting the mast back', { tilt: 1 }, 1.4], ['Lifting the forks', { lift: 1 }, 3.4], ['Levelling the forks', { tilt: 0 }, 1.4], ['Lowering the forks', { lift: 0 }, 3]] };
+return { draw, view: { cam, ground, scene, render, load, keep: [root], follow: root, moving } };
 }
