@@ -12,7 +12,7 @@ export const SECONDS = 9;
 export function createTractor(canvas, worked = false) {
 const { scene, sun, render, mat, muddy, S, G, SEAT, DIRT, LAMP, AMBER, V, add, poly, ext, plan, box, cyl, tube, hash, fbm, at, rad, exhaust, dust } = createStage(canvas);
 sun.position.set(3.5, 7.5, 5); sun.shadow.normalBias = 0.01;
-const P = mat('#078a20', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.14 }), PD = mat('#078a20', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.14, side: THREE.DoubleSide }), K = mat('#1d2125', 0.5), GLOSS = mat('#121518', 0.22, { clearcoat: 0.7, side: THREE.DoubleSide }),
+const P = mat('#0a9c2c', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.14 }), PD = mat('#078a20', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.14, side: THREE.DoubleSide }), K = mat('#1d2125', 0.5), GLOSS = mat('#121518', 0.22, { clearcoat: 0.7, side: THREE.DoubleSide }),
   RUB = mat('#23262a', 0.92), WHITE = mat('#eef1f2', 0.35, { side: THREE.DoubleSide }), IRON = mat('#3a4046', 0.55, { metalness: 0.35 }), RED = mat('#d0131b', 0.32, { clearcoat: 0.6, clearcoatRoughness: 0.2 }), YEL = mat('#f5a800', 0.38), DARK = mat('#0c0e10', 0.9);
 
 const shoot = worked ? outdoors({ render, scene, size: 2.4, mid: [0, 1, 0], skip: () => ground.children.filter((o) => o !== root && o !== flail) }) : render;

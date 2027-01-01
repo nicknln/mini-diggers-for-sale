@@ -7,7 +7,7 @@ import { details, danger, tag, words, grille, fuel, plate, badged } from './labe
 
 function excavator(canvas, o) {
 const stage = createStage(canvas);
-const { renderer, scene, render, mat, K, T, S, G, SEAT, LAMP, AMBER, V, add, poly, ext, plan, box, cyl, tube, ram, aim, at, rad, floor, patch } = stage;
+const { renderer, scene, render, mat, K, T, S, G, SEAT, LAMP, AMBER, V, widen, add, poly, ext, plan, box, cyl, tube, ram, aim, at, rad, floor, patch } = stage;
 const { onSide, print, hose } = details({ mat, add, tube });
 const paint = { clearcoat: 0.4, clearcoatRoughness: 0.1, specularIntensity: 0.4 }, BLACK = mat('#1b1f24', 0.4, { clearcoat: 0.5, clearcoatRoughness: 0.2 }), GREY = mat('#4a5159', 0.46, { metalness: 0.35 });
 const B = mat(o.paint, 0.42, paint), IRON = o.frame === 'black' ? BLACK : GREY, TF = IRON, BK = o.bucket === 'black' ? BLACK : B, LK = BK, SILVER = mat('#b9c0c6', 0.36, { metalness: 0.75 }), WORN = mat('#9aa3aa', 0.42, { metalness: 0.7 }), STEELPAD = mat('#2c3035', 0.45, { metalness: 0.6 }), PALE = mat(o.pods === 'tall' ? '#8d9298' : '#c3c8cc', 0.45),
@@ -29,14 +29,14 @@ const round = (shape, d, m, p, z, b) => { const g = new THREE.ExtrudeGeometry(sh
 const nut = (x, y, z, r, p, axis = 'z') => { const q = cyl(r, 0.035, S, p, x, y, z, 6); if (axis === 'x') q.rotation.set(0, 0, Math.PI / 2); return q; };
 
 // ---- Tracks and frame
-const L = 0.72, R = 0.25, TW = o.tw ?? 0.3, TZ = o.tz ?? 0.52, N = 40, per = 4 * L + 2 * Math.PI * R;
+const L = 0.72, R = 0.25, TW = o.tw ?? 0.3, TZ = o.tz ?? 0.52, N = 34, per = 4 * L + 2 * Math.PI * R;
 const onTrack = (d, r) => { if (d < 2 * L) return [-L + d, r, 0]; if ((d -= 2 * L) < Math.PI * R) { const a = d / R; return [L + r * Math.sin(a), r * Math.cos(a), -a]; } if ((d -= Math.PI * R) < 2 * L) return [L - d, -r, Math.PI]; const a = (d - 2 * L) / R; return [-L - r * Math.sin(a), -r * Math.cos(a), Math.PI - a]; };
 for (const s of [-1, 1]) {
   const t = new THREE.Group(); t.position.set(0, R + 0.045, s * TZ); mover.add(t);
   const band = new THREE.Shape(), hole = new THREE.Path(), r2 = R - 0.045;
   band.absarc(L, 0, R, -Math.PI / 2, Math.PI / 2); band.absarc(-L, 0, R, Math.PI / 2, Math.PI * 1.5); hole.absarc(L, 0, r2, -Math.PI / 2, Math.PI / 2); hole.absarc(-L, 0, r2, Math.PI / 2, Math.PI * 1.5); band.holes.push(hole);
   ext(band, TW, T, t, 0, 0.008);
-  for (let i = 0; i < N; i++) for (const k of [-1, 1]) { const [x, y, q] = onTrack(((i + (k > 0 ? 0.5 : 0)) % N) * per / N, R + 0.016), b = o.steel ? null : box(0.062, 0.042, TW / 2 + 0.012, T, t, x, y, k * TW / 4, 0.008); if (b) b.rotation.z = q; }
+  for (let i = 0; i < N; i++) for (const k of [-1, 1]) { const [x, y, q] = onTrack(((i + (k > 0 ? 0.5 : 0)) % N) * per / N, R + 0.01), b = o.steel ? null : box(0.066, 0.07, TW / 2 + 0.03, T, t, x, y, k * TW / 4, 0.012); if (b) b.rotation.z = q; }
   if (o.steel) for (let i = 0; i < 34; i++) { const [x, y, q] = onTrack(i * per / 34, R + 0.02), b = box(0.108, 0.034, TW + 0.02, STEELPAD, t, x, y, 0, 0.007); b.rotation.z = q; if (o.fine) { const a = onTrack(i * per / 34, R + 0.05), n = box(0.082, 0.034, TW * 0.9, PAD, t, a[0], a[1], 0, 0.011); n.rotation.z = q; const g = onTrack(i * per / 34, R + 0.068), f = box(0.05, 0.005, TW * 0.72, SCUFFED, t, g[0], g[1], 0, 0.002); f.rotation.z = q; for (const k of [-1, 1]) { const c = onTrack(i * per / 34 + 0.05, R - 0.018), e = box(0.085, 0.045, 0.03, STEELPAD, t, c[0], c[1], k * (TW / 2 - 0.012), 0.01); e.rotation.z = onTrack(i * per / 34 + 0.05, R)[2]; const h = cyl(0.014, 0.024, S, t, c[0], c[1], k * (TW / 2 + 0.01), 6); } } else for (const k of [-1, 1]) { const n = box(0.05, 0.02, 0.05, WORN, t, ...onTrack(i * per / 34, R + 0.042).slice(0, 2), k * TW * 0.3, 0.004); n.rotation.z = q; const h = cyl(0.013, 0.02, S, t, ...onTrack(i * per / 34 + 0.05, R - 0.03).slice(0, 2), k * (TW / 2 + 0.004), 6); } }
   if (o.fine) { ext(poly([[-0.5, -0.175], [0.66, -0.175], [0.8, -0.1], [0.86, 0.0], [0.78, 0.13], [0.7, 0.16], [-0.5, 0.16]]), TW - 0.012, TF, t, 0, 0.006); box(0.012, 0.3, 0.004, DARK, t, 0.16, -0.01, s * (TW / 2 - 0.005), 0.001); } else ext(poly([[-0.56, -0.15], [0.6, -0.15], [0.55, 0.13], [-0.56, 0.13]]), TW - 0.05, TF, t);
   if (o.fine) { cyl(0.19, TW - 0.03, K, t, L, 0); cyl(0.185, TW - 0.02, IRON, t, -L, 0); cyl(0.15, 0.03, IRON, t, -L, 0, s * (TW / 2 + 0.002)); for (let i = 0; i < 9; i++) cyl(0.012, 0.012, DARK, t, -L + 0.115 * Math.cos(i * 0.698), 0.115 * Math.sin(i * 0.698), s * (TW / 2 + 0.014), 12); cyl(0.045, 0.012, K, t, -L, 0, s * (TW / 2 + 0.014)); } else for (const x of [-L, L]) { cyl(0.19, TW - 0.05, IRON, t, x, 0); cyl(0.12, 0.03, K, t, x, 0, s * (TW / 2 - 0.02)); cyl(0.05, 0.05, SILVER, t, x, 0, s * (TW / 2 - 0.015)); for (let i = 0; i < 6; i++) cyl(0.013, 0.02, S, t, x + 0.09 * Math.cos(i * 1.0472), 0.09 * Math.sin(i * 1.0472), s * (TW / 2 - 0.002), 6); }
@@ -190,9 +190,9 @@ if (o.swing) {
 // ---- Swing post: steel jaw on the body, post turning in it
 for (const y of [0.72, 0.97]) plan(poly([[0.66, -0.17], [0.86, -0.1], [0.97, -0.08, 0.97, 0], [0.97, 0.08, 0.86, 0.1], [0.66, 0.17]]), 0.05, IRON, upper, y, 0.008);
 box(0.06, 0.26, 0.4, IRON, upper, 0.75, 0.86); cyl(0.05, 0.36, S, upper, 0.88, 0.87, 0, 28).rotation.x = 0; cyl(0.085, 0.18, IRON, upper, 0.88, 0.87, 0, 32).rotation.x = 0;
-for (const s of [-1, 1]) ext(poly([[0.86, 0.79], [1.06, 0.72], [1.17, 0.73, 1.17, 0.83], [1.14, 0.98], [1.1, 1.24], [1.08, 1.32, 1.0, 1.31], [0.94, 1.3, 0.94, 1.22], [0.95, 1.02], [0.86, 0.95]]), 0.035, IRON, upper, s * 0.125, 0.006);
+for (const s of [-1, 1]) ext(poly([[0.86, 0.79], [1.06, 0.72], [1.17, 0.73, 1.17, 0.83], [1.14, 0.98], [1.1, 1.24], [1.08, 1.32, 1.0, 1.31], [0.94, 1.3, 0.94, 1.22], [0.95, 1.02], [0.86, 0.95]]), 0.035, IRON, upper, s * 0.155, 0.006);
 box(0.06, 0.16, 0.24, IRON, upper, 0.92, 0.87);
-for (const [x, y] of [[FX, FY], [1.02, 1.235]]) { cyl(0.05, 0.3, IRON, upper, x, y); cyl(0.034, 0.325, S, upper, x, y, 0, 24); }
+for (const [x, y] of [[FX, FY], [1.02, 1.235]]) { cyl(0.05, 0.36, IRON, upper, x, y); cyl(0.034, 0.385, S, upper, x, y, 0, 24); }
 for (const z of [-0.07, -0.025, 0.02, 0.065]) tube([V(0.72, 0.9, z), V(0.86, 0.93 + z * 0.4, z * 2.6), V(1.0, 0.95, z * 1.1), V(1.06, 1.06, z)], 0.013, T, upper);
 
 }
@@ -235,6 +235,7 @@ if (o.boom === 'plain') { // Huawai 1 ton: a deep plate at the foot, tapering to
   { const l = box(0.05, 0.13, 0.13, K, boom, 0.42, 0.1, -0.19, 0.01); const f = box(0.012, 0.11, 0.11, LAMP, boom, 0.45, 0.1, -0.19, 0.002); }
 }
 
+widen(boom, o.stout ?? 1.45);
 // ---- Dipper
 const dip = new THREE.Group(); dip.position.x = BL; dip.rotation.z = rad(o.dip ?? -131); boom.add(dip);
 const HU = o.fine && o.body !== 'rippa'; // the Huawais have one broad plate at the top of the dipper
@@ -253,6 +254,7 @@ if (o.fine && o.thumb) for (const s of [-1, 1]) { const q = onSide(print(0.13, 0
 if (o.arm && o.body === 'huawai18' && o.fine) for (const s of [-1, 1]) onSide(print(0.095, 0.14, danger, dip), 0.56 * D, 0.015, 0.0668, s).rotation.z = s * Math.PI / 2;
 else if (o.arm) for (const s of [-1, 1]) { onSide(print(0.1, 0.16, (x, w, h) => { x.fillStyle = '#d3222a'; x.fillRect(0, 0, w, h * 0.3); x.fillStyle = '#f6c200'; x.fillRect(0, h * 0.32, w, h * 0.68); x.fillStyle = '#14171a'; x.beginPath(); x.moveTo(w * 0.2, h * 0.7); x.lineTo(w * 0.5, h * 0.4); x.lineTo(w * 0.8, h * 0.7); x.fill(); x.fillRect(w * 0.15, h * 0.8, w * 0.7, h * 0.07); }, dip), 0.5 * D, 0.02, 0.0668, s).rotation.z = s * Math.PI / 2; }
 
+widen(dip, 1.35);
 // ---- Bucket
 const bucket = new THREE.Group(); bucket.position.x = D; dip.add(bucket);
 const W = o.bucketW ?? 0.6, prof = [[0.08, 0.05], [0.12, -0.1], [0.11, -0.36, -0.1, -0.44], [-0.34, -0.5, -0.55, -0.27]];
@@ -281,10 +283,10 @@ return turntable({ near: 1.13, bright: o.body === 'huawai10' ? 1.45 : 1.75, scen
 }
 
 // ---- The machines
-const RIPPA = { fine: true, paint: '#0756b8', body: 'rippa', tz: 0.6, seat: [-0.5, 1.5], swing: true, boom: 'banana', reach: 2.0, lift: 54, dip: -131, dipper: 1.22, thumb: true, ramFrom: [1.02, 1.235], ramTo: [0.7, 0.435], crowd: [0.87, 0.48], pods: 'low' };
+const RIPPA = { fine: true, paint: '#0b6fcb', body: 'rippa', tz: 0.6, seat: [-0.5, 1.5], swing: true, boom: 'banana', reach: 2.0, lift: 69, dip: -149, curl: 102, bucketW: 0.5, dipper: 1.22, thumb: true, ramFrom: [1.02, 1.235], ramTo: [0.7, 0.435], crowd: [0.87, 0.48], pods: 'low' };
 const FOUR = { x: [-1.12, 0.72], y: 3.02, posts: [[[0.55, 1.0, 0.5], [0.52, 2.0], [0.42, 3.02]], [[-0.92, 1.45, 0.42], [-0.98, 1.7, 0.5], [-0.96, 2.4], [-0.86, 3.02]]] };
 export const createR10Eco = (c) => excavator(c, { ...RIPPA, name: 'R10 ECO', roof: { ...FOUR, beacon: [-0.9, 2.72, 0.6] } });
 export const createR10Kubota = (c) => excavator(c, { ...RIPPA, headrest: true, roof: { ...FOUR, lights: true, beacon: [-0.9, 2.72, 0.6] } });
-export const createR13 = (c, scene) => excavator(c, { ...RIPPA, scene, paint: '#0453a4', headrest: true, steel: true, vents: true, pods: 'tall', podZ: 0.44, tw: 0.33, tz: 0.62, reach: 2.1, boom: 'knee', lift: 31, dip: -109, curl: 30, bucketW: 0.42, ramTo: [0.55, 0.59], crowd: [0.77, 0.56], roof: { x: [-1.08, 0.66], y: 3.02, w: 0.66, post: 'grey', posts: [[[0.42, 1.1, 0.4], [0.46, 1.4, 0.5], [0.5, 2.0], [0.42, 3.05]]], mesh: [0.52, 1.85, 0.47, 2.95], lights: true, beacon: [-0.84, 3.1, 0.36] } });
-export const createHE18B = (c) => excavator(c, { fine: true, arrow: 'none', teeth: '#d9771c', paint: '#0a9fd0', frame: 'black', bucket: 'black', body: 'huawai18', wide: 0.58, tz: 0.62, tw: 0.32, seat: [-0.5, 1.5], headrest: true, pods: 'pale', podZ: 0.42, swing: true, boom: 'elbow', reach: 2.15, lift: 43, dip: -141, dipper: 1.5, curl: 22, ramFrom: [1.2, 0.76], ramTo: [0.955, 0.235], crowd: [0.88, 0.63], arm: true, roof: { hump: 0.08, x: [-1.1, 0.72], y: 3.05, posts: [[[0.6, 1.0, 0.53], [0.6, 2.0, 0.53], [0.56, 3.05, 0.53]], [[-0.7, 1.42, 0.48], [-0.98, 1.55, 0.52], [-1.02, 2.0, 0.53], [-0.88, 3.05, 0.53]]], z: 0.53 } });
-export const createHE10B = (c) => excavator(c, { fine: true, paint: '#f79c00', frame: 'black', bucket: 'black', arrow: 'yellow', body: 'huawai10', tz: 0.5, tw: 0.27, seat: [-0.42, 1.25], boom: 'plain', foot: [0.98, 0.92], reach: 1.85, lift: 24, dip: -112, dipper: 1.12, curl: 20, low: 52, out: -72, ramFrom: [1.06, 0.6], ramTo: [0.62, 0.02], crowd: [0.5, 0.36], arm: true, roof: { flat: true, x: [-1.2, -0.1], y: 2.92, w: 0.56, z: 0.5, posts: [[[-0.72, 0.95, 0.49], [-0.86, 1.3, 0.5], [-1.06, 2.4, 0.5], [-1.12, 2.92, 0.5]], [[-1.03, 2.3, 0.5], [-0.9, 2.26, 0.5], [-0.78, 2.42, 0.5], [-0.62, 2.92, 0.5]]], bars: [[-1.05, 2.4], [-1.0, 1.9]] } });
+export const createR13 = (c, scene) => excavator(c, { ...RIPPA, scene, paint: '#0b69c4', headrest: true, steel: true, vents: true, pods: 'tall', podZ: 0.44, tw: 0.33, tz: 0.62, reach: 2.1, boom: 'knee', lift: 50, dip: -130, curl: 102, bucketW: 0.42, ramTo: [0.55, 0.59], crowd: [0.77, 0.56], roof: { x: [-1.08, 0.66], y: 3.02, w: 0.66, post: 'grey', posts: [[[0.42, 1.1, 0.4], [0.46, 1.4, 0.5], [0.5, 2.0], [0.42, 3.05]]], mesh: [0.52, 1.85, 0.47, 2.95], lights: true, beacon: [-0.84, 3.1, 0.36] } });
+export const createHE18B = (c) => excavator(c, { fine: true, arrow: 'none', teeth: '#d9771c', paint: '#0a9fd0', frame: 'black', bucket: 'black', body: 'huawai18', wide: 0.58, tz: 0.62, tw: 0.32, seat: [-0.5, 1.5], headrest: true, pods: 'pale', podZ: 0.42, swing: true, boom: 'elbow', reach: 2.15, lift: 60, dip: -152, dipper: 1.5, curl: 114, ramFrom: [1.2, 0.76], ramTo: [0.955, 0.235], crowd: [0.88, 0.63], arm: true, roof: { hump: 0.08, x: [-1.1, 0.72], y: 3.05, posts: [[[0.6, 1.0, 0.53], [0.6, 2.0, 0.53], [0.56, 3.05, 0.53]], [[-0.7, 1.42, 0.48], [-0.98, 1.55, 0.52], [-1.02, 2.0, 0.53], [-0.88, 3.05, 0.53]]], z: 0.53 } });
+export const createHE10B = (c) => excavator(c, { fine: true, paint: '#f79c00', frame: 'black', bucket: 'black', arrow: 'yellow', body: 'huawai10', tz: 0.5, tw: 0.27, seat: [-0.42, 1.25], boom: 'plain', foot: [0.98, 0.92], reach: 1.85, lift: 46, dip: -128, dipper: 1.12, curl: 104, low: 52, out: -72, ramFrom: [1.06, 0.6], ramTo: [0.62, 0.02], crowd: [0.5, 0.36], arm: true, roof: { flat: true, x: [-1.2, -0.1], y: 2.92, w: 0.56, z: 0.5, posts: [[[-0.72, 0.95, 0.49], [-0.86, 1.3, 0.5], [-1.06, 2.4, 0.5], [-1.12, 2.92, 0.5]], [[-1.03, 2.3, 0.5], [-0.9, 2.26, 0.5], [-0.78, 2.42, 0.5], [-0.62, 2.92, 0.5]]], bars: [[-1.05, 2.4], [-1.0, 1.9]] } });

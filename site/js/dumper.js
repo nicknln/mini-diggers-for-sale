@@ -10,7 +10,7 @@ export const SECONDS = 22;
 export function createDumper(canvas) {
 const { scene, render, mat, K, T, S, G, SEAT, DIRT, V, add, poly, ext, box, cyl, tube, ram, aim, at, rad, ease, hash, fbm, crumbs, put, heapOf, floor, patch, exhaust, dust, prints, jolt } = createStage(canvas);
 const YARD = canvas.dataset.scene === 'yard', lugs = [], hubs = []; // YARD: at work on the home page
-const Y = mat('#f7a900', 0.36, { clearcoat: 0.4, clearcoatRoughness: 0.15 }), YD = mat('#f7a900', 0.4, { clearcoat: 0.3, side: THREE.DoubleSide }), BK = mat('#0d0f12', 0.36, { clearcoat: 0.6, clearcoatRoughness: 0.2 }), TF = BK, IRON = BK, SILVER = mat('#b9c0c6', 0.36, { metalness: 0.75 }), PAPER = mat('#eef0f1', 0.5, { clean: true }), DARK = mat('#0b0d0f', 0.9, { clean: true });
+const Y = mat('#ffb60a', 0.36, { clearcoat: 0.4, clearcoatRoughness: 0.15 }), YD = mat('#ffb60a', 0.4, { clearcoat: 0.3, side: THREE.DoubleSide }), BK = mat('#0d0f12', 0.36, { clearcoat: 0.6, clearcoatRoughness: 0.2 }), TF = BK, IRON = BK, SILVER = mat('#b9c0c6', 0.36, { metalness: 0.75 }), PAPER = mat('#eef0f1', 0.5, { clean: true }), DARK = mat('#0b0d0f', 0.9, { clean: true });
 const shoot = outdoors({ render, scene, size: 2.6, mid: [0.6, 1, 0] });
 const root = new THREE.Group(); scene.add(root);
 const mover = new THREE.Group(); mover.scale.setScalar(0.6); root.add(mover);
@@ -110,7 +110,7 @@ const pipes = [-0.05, -0.02, 0.05].map((z) => { const o = tube([V(0, 0, 0), V(0,
 function hoses(back, y) { for (const { o, z } of pipes) { const a = V(-0.38, 0.47 - Math.abs(z) * 0.3, z), b = V(0.2, 0.5 + y, z * 1.4), c = new THREE.CatmullRomCurve3([a, V(-0.3 + 0.06 * y, 0.455 + 0.1 * y, z), V(-0.02 + 0.1 * y, 0.455 + 0.22 * y, z * 1.2), V(0.12, 0.48 + 0.72 * y, z * 1.4), b]); o.geometry.dispose(); o.geometry = new THREE.TubeGeometry(c, 30, 0.011, 8); } }
 moving.pose({}); // put the rams and hoses in place before the machine is measured
 if (YARD) return working();
-return turntable({ scene, render, ground: root, keep: [...root.children], moving, bright: 1.45 });
+return turntable({ scene, render, ground: root, keep: [...root.children], moving, bright: 1.75 });
 
 // ---- At work: it brings a skip of soil in, lifts it, tips it on the heap and goes back for more
 function working() {

@@ -11,8 +11,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)'); // one jump instea
 const VIEW = { x: 0.82, y: 1.24, reach: 2.18 }; // what the camera looks at, and how far the machine sticks out from there
 
 export function createR06(canvas) {
-const { renderer, scene, render, mat, K, T, S, G, SEAT, LAMP, V, add, poly, ext, plan, box, cyl, tube, ram, aim, at, rad, floor, patch } = createStage(canvas);
-const B = mat('#0a66c8', 0.42, { clearcoat: 0.4, clearcoatRoughness: 0.1, specularIntensity: 0.4 }), IRON = mat('#4a5159', 0.46, { metalness: 0.35 }), SILVER = mat('#b9c0c6', 0.36, { metalness: 0.75 }), WORN = mat('#9aa3aa', 0.42, { metalness: 0.7 }),
+const { renderer, scene, render, mat, K, T, S, G, SEAT, LAMP, V, widen, add, poly, ext, plan, box, cyl, tube, ram, aim, at, rad, floor, patch } = createStage(canvas);
+const B = mat('#0c84d8', 0.42, { clearcoat: 0.4, clearcoatRoughness: 0.1, specularIntensity: 0.4 }), IRON = mat('#4a5159', 0.46, { metalness: 0.35 }), SILVER = mat('#b9c0c6', 0.36, { metalness: 0.75 }), WORN = mat('#9aa3aa', 0.42, { metalness: 0.7 }),
   RED = mat('#d3222a', 0.4, { clean: true }), STICK = mat('#f6c200', 0.45, { clean: true }), PAPER = mat('#eef0f1', 0.5, { clean: true });
 const { onSide, print, hose } = details({ mat, add, tube }); SEAT.color.set('#1a1d21'); SEAT.roughness = 0.4; SEAT.map = null;
 const root = new THREE.Group(); scene.add(root);
@@ -26,14 +26,14 @@ const round = (shape, d, m, p, z, b) => { const g = new THREE.ExtrudeGeometry(sh
   g.setAttribute('normal', new THREE.BufferAttribute(n, 3)); return add(g, m, p, 0, 0, z); };
 
 // ---- Tracks and frame
-const L = 0.72, R = 0.25, TW = 0.3, TZ = 0.52, N = 40, per = 4 * L + 2 * Math.PI * R;
+const L = 0.72, R = 0.25, TW = 0.3, TZ = 0.52, N = 34, per = 4 * L + 2 * Math.PI * R;
 const onTrack = (d, r) => { if (d < 2 * L) return [-L + d, r, 0]; if ((d -= 2 * L) < Math.PI * R) { const a = d / R; return [L + r * Math.sin(a), r * Math.cos(a), -a]; } if ((d -= Math.PI * R) < 2 * L) return [L - d, -r, Math.PI]; const a = (d - 2 * L) / R; return [-L - r * Math.sin(a), -r * Math.cos(a), Math.PI - a]; };
 for (const s of [-1, 1]) {
   const t = new THREE.Group(); t.position.set(0, R + 0.045, s * TZ); mover.add(t);
   const band = new THREE.Shape(), hole = new THREE.Path(), r2 = R - 0.045;
   band.absarc(L, 0, R, -Math.PI / 2, Math.PI / 2); band.absarc(-L, 0, R, Math.PI / 2, Math.PI * 1.5); hole.absarc(L, 0, r2, -Math.PI / 2, Math.PI / 2); hole.absarc(-L, 0, r2, Math.PI / 2, Math.PI * 1.5); band.holes.push(hole);
   ext(band, TW, T, t, 0, 0.008);
-  for (let i = 0; i < N; i++) for (const k of [-1, 1]) { const [x, y, q] = onTrack(((i + (k > 0 ? 0.5 : 0)) % N) * per / N, R + 0.016), o = box(0.062, 0.042, TW / 2 + 0.012, T, t, x, y, k * TW / 4, 0.008); o.rotation.z = q; }
+  for (let i = 0; i < N; i++) for (const k of [-1, 1]) { const [x, y, q] = onTrack(((i + (k > 0 ? 0.5 : 0)) % N) * per / N, R + 0.01), o = box(0.066, 0.07, TW / 2 + 0.03, T, t, x, y, k * TW / 4, 0.012); o.rotation.z = q; }
   ext(poly([[-0.56, -0.15], [0.6, -0.15], [0.55, 0.13], [-0.56, 0.13]]), TW - 0.05, IRON, t);
   for (const x of [-L, L]) { cyl(0.19, TW - 0.05, IRON, t, x, 0); cyl(0.12, 0.03, K, t, x, 0, s * (TW / 2 - 0.02)); cyl(0.05, 0.05, SILVER, t, x, 0, s * (TW / 2 - 0.015)); for (let i = 0; i < 6; i++) cyl(0.013, 0.02, S, t, x + 0.09 * Math.cos(i * 1.0472), 0.09 * Math.sin(i * 1.0472), s * (TW / 2 - 0.002), 6); }
   for (const x of [-0.4, 0, 0.4]) cyl(0.065, TW - 0.03, G, t, x, -0.15);
@@ -79,7 +79,7 @@ const GRILLE = mat('#ffffff', 0.6, { map: comb });
 for (const s of [-1, 1]) {
   ext(poly([[-0.9, 1.17], [-0.62, 1.2], [-0.66, 1.28], [-0.64, 1.34], [-0.84, 1.37], [-0.9, 1.3]]), 0.014, GRILLE, upper, s * 0.6, 0.004);
   ext(poly([[-0.9, 1.1], [-0.65, 1.12], [-0.6, 1.04], [-0.52, 0.98], [-0.74, 0.93], [-0.87, 0.96]]), 0.014, GRILLE, upper, s * 0.6, 0.004);
-  cyl(0.135, 0.02, K, upper, -0.48, 1.14, s * 0.602, 48); cyl(0.118, 0.026, SEAT, upper, -0.48, 1.14, s * 0.602, 48); onSide(print(0.17, 0.05, words('RIPPA', '#f2f4f5', 0.95), upper), -0.48, 1.14, 0.6158, s); { const q = add(new THREE.TorusGeometry(0.1, 0.004, 8, 48), SILVER, upper, -0.48, 1.14, s * 0.615); }
+  cyl(0.19, 0.02, K, upper, -0.5, 1.14, s * 0.602, 64); cyl(0.17, 0.026, SEAT, upper, -0.5, 1.14, s * 0.602, 64); onSide(print(0.25, 0.075, words('RIPPA', '#f2f4f5', 0.98), upper), -0.5, 1.14, 0.6158, s); { const q = add(new THREE.TorusGeometry(0.15, 0.005, 8, 64), SILVER, upper, -0.5, 1.14, s * 0.615); }
   // warning labels and cover latch
   onSide(print(0.07, 0.15, (x, w, h) => { x.fillStyle = '#f2f3f3'; x.fillRect(0, 0, w, h); x.fillStyle = '#23272b'; for (let i = 0; i < 7; i++) x.fillRect(w * 0.14, h * (0.06 + i * 0.08), w * (i % 3 ? 0.7 : 0.45), h * 0.025); x.save(); x.translate(0, h * 0.66); danger(x, w, h * 0.34); x.restore(); }, upper), -0.2, 1.22, 0.6008, s);
   box(0.05, 0.07, 0.03, B, upper, -0.88, 0.86, s * 0.585, 0.01);
@@ -131,14 +131,14 @@ for (const s of [-1, 1]) {
 for (const y of [0.72, 0.97]) plan(poly([[0.66, -0.17], [0.86, -0.1], [0.97, -0.08, 0.97, 0], [0.97, 0.08, 0.86, 0.1], [0.66, 0.17]]), 0.05, IRON, upper, y, 0.008);
 box(0.06, 0.26, 0.4, IRON, upper, 0.75, 0.86); cyl(0.05, 0.36, S, upper, 0.88, 0.87, 0, 28).rotation.x = 0; cyl(0.085, 0.18, IRON, upper, 0.88, 0.87, 0, 32).rotation.x = 0;
 const FX = 1.1, FY = 0.8;
-for (const s of [-1, 1]) ext(poly([[0.86, 0.79], [1.06, 0.72], [1.17, 0.73, 1.17, 0.83], [1.14, 0.98], [1.1, 1.24], [1.08, 1.32, 1.0, 1.31], [0.94, 1.3, 0.94, 1.22], [0.95, 1.02], [0.86, 0.95]]), 0.035, IRON, upper, s * 0.125, 0.006);
+for (const s of [-1, 1]) ext(poly([[0.86, 0.79], [1.06, 0.72], [1.17, 0.73, 1.17, 0.83], [1.14, 0.98], [1.1, 1.24], [1.08, 1.32, 1.0, 1.31], [0.94, 1.3, 0.94, 1.22], [0.95, 1.02], [0.86, 0.95]]), 0.035, IRON, upper, s * 0.155, 0.006);
 box(0.06, 0.16, 0.24, IRON, upper, 0.92, 0.87);
-for (const [x, y] of [[FX, FY], [1.02, 1.235]]) { cyl(0.05, 0.3, IRON, upper, x, y); cyl(0.034, 0.325, S, upper, x, y, 0, 24); }
+for (const [x, y] of [[FX, FY], [1.02, 1.235]]) { cyl(0.05, 0.36, IRON, upper, x, y); cyl(0.034, 0.385, S, upper, x, y, 0, 24); }
 for (const z of [-0.07, -0.025, 0.02, 0.065]) tube([V(0.72, 0.9, z), V(0.86, 0.93 + z * 0.4, z * 2.6), V(1.0, 0.95, z * 1.1), V(1.06, 1.06, z)], 0.013, T, upper);
 
 // ---- Boom
 const BL = 1.78, D = 1.02;
-const boom = new THREE.Group(); boom.position.set(FX, FY, 0); boom.rotation.z = rad(57); upper.add(boom);
+const boom = new THREE.Group(); boom.position.set(FX, FY, 0); boom.rotation.z = rad(70); upper.add(boom);
 ext(poly([[-0.05, -0.05], [0.04, -0.065], [0.4, -0.02, 0.8, 0.15], [1.25, 0.18], [BL + 0.02, -0.065], [BL + 0.07, 0], [BL + 0.02, 0.065], [1.3, 0.34], [0.95, 0.4], [0.72, 0.39], [0.35, 0.22, -0.05, 0.055]]), 0.17, B, boom, 0, 0.012);
 for (const s of [-1, 1]) ext(poly([[0.66, 0.34], [1.02, 0.36], [1.0, 0.44], [0.9, 0.52, 0.82, 0.52], [0.68, 0.5], [0.62, 0.44, 0.66, 0.34]]), 0.028, B, boom, s * 0.072, 0.006);
 for (const [x, y, w, r] of [[0, 0, 0.2, 0.06], [BL, 0, 0.24, 0.055], [0.87, 0.465, 0.2, 0.034], [0.7, 0.425, 0.2, 0.034]]) { cyl(r, w, x ? B : B, boom, x, y); cyl(r * 0.62, w + 0.025, S, boom, x, y, 0, 24); }
@@ -148,31 +148,33 @@ for (const s of [-1, 1]) hose([V(0.55, 0.3, s * 0.05), V(0.78, 0.43, s * 0.1), V
 for (const [x, y, q] of [[1.4, 0.3, -0.36]]) box(0.03, 0.045, 0.23, G, boom, x, y, 0, 0.005).rotation.z = q;
 box(0.07, 0.06, 0.09, K, boom, 1.0, 0.115, 0, 0.01); { const o = box(0.012, 0.045, 0.07, LAMP, boom, 1.04, 0.11, 0, 0.003); } // LED work light
 
+widen(boom, 1.5);
 // ---- Dipper
-const dip = new THREE.Group(); dip.position.x = BL; dip.rotation.z = rad(-131); boom.add(dip);
+const dip = new THREE.Group(); dip.position.x = BL; dip.rotation.z = rad(-148); boom.add(dip);
 ext(poly([[-0.3, 0.05], [-0.08, -0.075], [0.04, -0.075], [D, -0.05], [D + 0.05, 0], [D, 0.05], [0.14, 0.13], [-0.27, 0.14]]), 0.13, B, dip, 0, 0.012);
 for (const s of [-1, 1]) ext(poly([[0.05, 0.1], [0.22, 0.09], [0.18, 0.21], [0.09, 0.21]]), 0.022, B, dip, s * 0.055, 0.005);
 for (const [x, y, w] of [[-0.255, 0.095, 0.18], [0.135, 0.17, 0.18], [D - 0.2, 0, 0.19], [D, 0, 0.2]]) { cyl(0.034, w, B, dip, x, y); cyl(0.022, w + 0.025, S, dip, x, y, 0, 20); }
 for (const s of [-1, 1]) hose([V(-0.14, 0.0, s * 0.1), V(-0.2, 0.12, s * 0.1), V(-0.14, 0.24, s * 0.095), V(0.0, 0.28, s * 0.075), V(0.16, 0.235, s * 0.05), V(0.24, 0.2, s * 0.035)], 0.012, dip);
 
+widen(dip, 1.4);
 // ---- Bucket
 const bucket = new THREE.Group(); bucket.position.x = D; dip.add(bucket);
-const W = 0.6, prof = [[0.08, 0.05], [0.12, -0.1], [0.11, -0.36, -0.1, -0.44], [-0.34, -0.5, -0.55, -0.27]];
+const W = 0.53, prof = [[0.08, 0.05], [0.12, -0.1], [0.11, -0.36, -0.1, -0.44], [-0.34, -0.5, -0.55, -0.27]];
 ext(poly([...prof, [-0.525, -0.245], [-0.34, -0.45, -0.11, -0.4], [0.07, -0.32, 0.08, -0.1], [0.045, 0.05]]), W, B, bucket, 0, 0.005);
 for (const s of [-1, 1]) { ext(poly([...prof, [-0.25, -0.11, 0.02, 0.0]]), 0.028, B, bucket, s * (W / 2 - 0.014), 0.005); const o = box(0.13, 0.09, 0.018, B, bucket, -0.47, -0.27, s * (W / 2 + 0.006), 0.005); o.rotation.z = 0.5; }
 box(0.09, 0.035, W + 0.01, WORN, bucket, -0.55, -0.255, 0).rotation.z = 2.4;
-for (const z of [-0.235, -0.08, 0.08, 0.235]) { const o = ext(poly([[-0.05, -0.03], [0.13, -0.007], [0.13, 0.007], [-0.05, 0.03]]), 0.062, B, bucket, z, 0.005); o.position.set(-0.56, -0.245, z); o.rotation.z = 2.35; }
+for (const z of [-0.2, -0.068, 0.068, 0.2]) { const o = ext(poly([[-0.05, -0.03], [0.13, -0.007], [0.13, 0.007], [-0.05, 0.03]]), 0.062, B, bucket, z, 0.005); o.position.set(-0.56, -0.245, z); o.rotation.z = 2.35; }
 for (const s of [-1, 1]) ext(poly([[-0.06, 0.03], [0.0, 0.07], [0.17, 0.05], [0.22, -0.02], [0.12, -0.14], [0.03, -0.08]]), 0.028, B, bucket, s * 0.115, 0.005);
 for (const x of [0, 0.165]) { cyl(0.034, 0.26, B, bucket, x, 0); cyl(0.022, 0.29, S, bucket, x, 0, 0, 20); }
 for (const y of [-0.24, -0.3]) box(0.02, 0.014, W - 0.06, B, bucket, 0.085 - (y + 0.24) * -0.6, y, 0, 0.004);
 
 // ---- Rams and bucket links. dig.js moves them
-bucket.rotation.z = rad(16);
+bucket.rotation.z = rad(102);
 mover.updateMatrixWorld(true);
 const P = (o, x, y, z = 0) => at(o, x, y, z);
 const link = (a, b, fixed, r) => { const o = ram(r); aim(o, a, b, fixed); root.attach(o.g); return o; }, loose = (r) => { const o = ram(r); root.attach(o.g); return o; };
 const strut = (len, z) => { const o = ext(poly([[-0.035, -0.032], [len + 0.035, -0.032], [len + 0.035, 0.032], [-0.035, 0.032]]), 0.03, B, dip, z, 0.008); o.position.z = z; return o; };
-const moving = digging({ V, at, aim, upper, boom, dip, bucket, foot: [FX, FY], BL, D, rest: [57, -131, 16], low: 27, out: -84,
+const moving = digging({ V, at, aim, upper, boom, dip, bucket, foot: [FX, FY], BL, D, rest: [70, -148, 102], low: 27, out: -84,
   rams: { liftRam: loose(0.055), crowdRam: loose(0.047), tiltRam: loose(0.04), from: [1.02, 1.235], to: [0.7, 0.425], crowd: [0.87, 0.465] },
   links: { a: [-1, 1].map((s) => strut(0.25, s * 0.085)), b: [-1, 1].map((s) => strut(0.235, s * 0.06)), pin: [cyl(0.032, 0.2, B, dip, 0, 0), cyl(0.02, 0.225, S, dip, 0, 0, 0, 20)] } });
 link(P(mover, 0.52, 0.52), P(mover, 1.17, 0.36), 0.36, 0.045);

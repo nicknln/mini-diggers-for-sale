@@ -37,7 +37,9 @@ const num = (s) => parseFloat(String(s).replace(/,/g, '')), metres = (s) => s ? 
 const size = (q) => { const m = q.match(/(\d+(?:\.\d+)?) ?(mm|cm|metres?|meters?|m|inch(?:es)?|in|ft|foot|feet)\b(?: ?(\d+) ?(?:inch(?:es)?|in)?\b)?/); if (!m) return; const u = m[2], n = +m[1]; return u === 'mm' ? n / 1000 : u === 'cm' ? n / 100 : /^in/.test(u) ? n * 0.0254 : /^f/.test(u) ? n * 0.3048 + (+m[3] || 0) * 0.0254 : n; };
 const show = (n) => n < 1 ? Math.round(n * 1000) + ' mm' : +n.toFixed(2) + ' m';
 
-const rows = (list, line) => `<ul>${list.map((m) => `<li>${link(m)}<span>${line(m)}</span></li>`).join('')}</ul>`, ticks = (l) => `<ul class="tick">${l.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`, page = (to, t) => `<p><a href="${ROOT}${to}.html">${t}</a></p>`;
+const photo = (m) => `<img src="${ROOT}${m.pic}" alt="" width="480" height="360">`;
+// Machines as cards: picture, name, price, then anything else worth saying
+const rows = (list, line) => `<ul class="picks">${list.map((m) => { const p = short(m), more = line(m).replace(`, ${p}`, ''); return `<li><a href="${ROOT}${m.slug}.html">${photo(m)}<span><b>${esc(m.name)}</b><span class="price">${p}</span>${more === p || more === price(m) ? '' : `<span>${more}</span>`}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>`; }).join('')}</ul>`, ticks = (l) => `<ul class="tick">${l.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`, page = (to, t) => `<p><a href="${ROOT}${to}.html">${t}</a></p>`;
 const names = (l) => new Intl.ListFormat('en-GB').format(l.map((m) => link(m)));
 let last = by(location.pathname.split('/').pop().replace('.html', '')) ?? null, asked = [], waiting = '';
 
@@ -104,24 +106,62 @@ const start = () => last ? last.section === 'diggers' ? ['How deep does it dig?'
 export const whatsapp = (question, m = last) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hi, I have a question from your website${m ? ` about the ${m.name}` : ''}: ${question}`.replace(/: $/, '.'))}`;
 
 // ---- The panel
-const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, BUBBLE = icon('<path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 9.2h8M8 12.2h5"/>');
+const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, BUBBLE = icon('<path d="M4 5h16v11H11l-4 4v-4H4z"/><path d="M8 9.2h8M8 12.2h5"/>'), WA = icon('<path d="M3.3 20.7l1.4-4.300A8.7 8.7 0 1 1 8 19.400z"/><path d="M9.3 7.800c-1.3.8-.9 3 1 5s4.2 2.7 5.2 1.500l.3-1.3-1.9-1-1 .9c-.9-.3-1.8-1.2-2.1-2.100l.9-1-.9-1.900z"/>'), NEW = '<span class="hide"> (opens in a new tab)</span>';
+const SHAPES = { fit: icon('<path d="M4 4v16M20 4v16M7.5 12h9M10 9.5 7.5 12l2.5 2.500M14 9.500l2.5 2.5-2.5 2.5"/>'), price: icon('<path d="M16.5 7.500a4 4 0 0 0-7.5 2c0 3.5 1 5-1.5 9.500H17M7 13h7"/>'), van: icon('<path d="M3 6.500h11v10H3zM14 10h4l3 3v3.500h-7z"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'), wa: WA };
 document.body.insertAdjacentHTML('beforeend', `<button class="chat-open" type="button" aria-expanded="false" aria-controls="chat">${BUBBLE}<span>Ask a question</span></button>
-<section class="chat" id="chat" role="dialog" aria-labelledby="chat-h" hidden><header><div><h2 id="chat-h">Ask a question</h2><p>Automatic answers from this website</p></div><button class="shut" type="button" aria-label="Close">${icon('<path d="M6 6l12 12M18 6L6 18"/>')}</button></header>
-<div class="log" role="log" tabindex="0" aria-label="Questions and answers"></div><form><label class="hide" for="chat-q">Your question</label><input id="chat-q" autocomplete="off" maxlength="300" placeholder="Type your question"><button class="btn">Ask</button></form><p class="person"><a target="_blank" rel="noopener">Ask a person on WhatsApp<span class="hide"> (opens in a new tab)</span></a></p></section>`);
-const open = document.querySelector('.chat-open'), box = document.querySelector('.chat'), log = box.querySelector('.log'), form = box.querySelector('form'), input = form.querySelector('input'), person = box.querySelector('.person a');
+<section class="chat" id="chat" role="dialog" aria-labelledby="chat-h" hidden><header><div><h2 id="chat-h">Ask a question</h2><p>Automatic answers from this website</p></div><button class="shut again" type="button" aria-label="Start again" hidden>${icon('<path d="M5 12a7 7 0 1 1 2.2 5.100M5 18v-4.200h4.2"/>')}</button><button class="shut end" type="button" aria-label="Close">${icon('<path d="M6 6l12 12M18 6L6 18"/>')}</button></header>
+<div class="log" role="log" tabindex="0" aria-label="Questions and answers"></div><form><label class="hide" for="chat-q">Your question</label><input id="chat-q" autocomplete="off" maxlength="300" placeholder="Type your question"><button class="btn">Ask</button><a class="btn wa-go" target="_blank" rel="noopener" aria-label="Ask a person on WhatsApp (opens in a new tab)">${WA}<i aria-hidden="true">Ask a person</i></a></form><p class="note">${WA}<span>Ask a person, ${esc(FACTS.hours.replace(/\.$/, ''))}</span></p></section>`);
+const open = document.querySelector('.chat-open'), box = document.querySelector('.chat'), log = box.querySelector('.log'), form = box.querySelector('form'), input = form.querySelector('input'), person = box.querySelector('.wa-go'), again = box.querySelector('.again');
+const here = last, MEMORY = 'chat'; let said = [], began = here?.slug ?? null, finding = null, quiet = false;
 const say = (cls, html) => { const o = document.createElement('div'); o.className = cls; o.innerHTML = html; log.append(o); return o; };
-const tips = (list) => { if (!list?.length) return; say('tips', list.map((t) => `<button type="button">${esc(t)}</button>`).join('')); };
+const tips = (list, title) => { if (list?.length) say('tips', (title ? `<p>${title}</p>` : '') + list.map((t) => `<button type="button">${esc(t)}</button>`).join('')); };
 const down = (o) => { log.scrollTop = Math.min(log.scrollHeight, o.offsetTop - log.offsetTop - 16); };
-function ask(text) {
-  text = text.trim(); if (!text) return; log.querySelectorAll('.tips').forEach((t) => t.remove());
-  const mine = say('you', esc(text)), exact = waiting && ALL.find((m) => m.name === text), question = exact ? `${waiting} ${text}` : text; waiting = '';
-  const a = answer(question); if (a.about) last = a.about; asked.push(question);
-  say('it', a.html + (a.person ? `<p>${a.person}</p><a class="btn yellow" href="${whatsapp(question)}" target="_blank" rel="noopener">Ask on WhatsApp<span class="hide"> (opens in a new tab)</span></a><p class="or">Or call <a href="tel:${FACTS.phone.replace(/ /g, '')}">${FACTS.phone}</a>, ${FACTS.hours.replace(/\.$/, '')}.</p>` : ''));
-  tips(a.tips); person.href = whatsapp(question); down(mine);
+
+// Offered after each answer, leaving out what has been asked
+const FIND = 'Find a digger that fits', NEXT = [[FIND, /\bfind a digger\b/, (m) => !m], ['How much is it?', /\b(how much|price|cost)\b/, (m) => m], ['How deep does it dig?', /\b(deep|depth|specs?)\b/, (m) => m?.section === 'diggers'], ['What comes with it?', /\b(comes?|included?)\b/, (m) => m?.comes], ['Do you deliver?', /\bdeliver/, () => 1], ['Is there a warranty?', /\bwarranty|guarantee\b/, () => 1], ['Can I see one first?', /\b(see (one|it)|view)/, () => 1], ['Is finance available?', /\bfinance\b/, () => 1]];
+const next = () => NEXT.filter(([, r, fits]) => fits(last) && !said.some((t) => r.test(t.toLowerCase()))).slice(0, 3).map(([t]) => t);
+
+// Three taps to a machine: the gap, then the depth
+const GAPS = ['800 mm', '900 mm', '1 m', 'Wider than that'], DEPTHS = ['1.2 m', '1.8 m', '2 m', 'Not sure'];
+function find(text) {
+  if (/\bfind a digger|help me (choose|pick)|which (one|digger|machine) (should|do) i\b/i.test(text)) { finding = {}; return { html: '<p>How wide is the narrowest gap it has to go through, like a gate?</p>', tips: GAPS }; }
+  if (!finding) return;
+  const s = size(tidy(text));
+  if (!finding.gap) { if (!s && text !== GAPS[3]) { finding = null; return; } finding.gap = s ?? 99; return { html: '<p>How deep do you need to dig?</p>', tips: DEPTHS }; }
+  if (!s && text !== DEPTHS[3]) { finding = null; return; }
+  const { gap } = finding, deep = s ?? 0, wide = (m) => metres(m.spec.Width), dig = (m) => metres(m.spec['Digs to']); finding = null; last = here;
+  const one = (n) => n.length === 1, line = (m) => `${m.spec.Width} wide, digs to ${m.spec['Digs to']}`, fits = diggers.filter((m) => wide(m) < gap), both = fits.filter((m) => dig(m) >= deep).sort((a, b) => least(a) - least(b)), asked = [gap < 99 && `${one(both) ? 'fits' : 'fit'} a ${show(gap)} gap`, deep && `${one(both) ? 'digs' : 'dig'} to ${show(deep)}`].filter(Boolean).join(' and ') || 'to choose from', measure = gap < 99 ? '<p>Measure the narrowest point, including posts and hinges, and leave room each side.</p>' : '';
+  if (both.length) return { html: `<p>${both.length === 1 ? 'One digger' : `${both.length} diggers`} ${asked}:</p>` + rows(both, line) + measure };
+  if (!fits.length) return { html: `<p>None of our new mini excavators is narrower than ${show(gap)}.</p>`, person: 'Ask us what else we can get.' };
+  return { html: `<p>None does both. The deepest one that fits ${show(gap)} is:</p>` + rows([fits.sort((a, b) => dig(b) - dig(a))[0]], line) + measure, person: 'Ask us if you need to go deeper.' };
 }
-const set = (on) => { box.hidden = !on; open.hidden = on; open.setAttribute('aria-expanded', on); if (on) { if (!log.children.length) { say('it', `<p>Ask about ${last ? `the ${esc(last.name)}` : 'our machines'}, prices, delivery or warranty. If I can’t answer, you can ask us on WhatsApp.</p>`); tips(start()); } input.focus(); } else open.focus(); };
+
+const save = () => { try { sessionStorage.setItem(MEMORY, JSON.stringify({ said, began })); } catch { /* private browsing: nothing is kept */ } };
+function ask(text) {
+  text = text.trim(); if (!text) return; log.querySelectorAll('.tips, .hi').forEach((t) => t.remove());
+  const mine = say('you', esc(text)), exact = waiting && ALL.find((m) => m.name === text), question = exact ? `${waiting} ${text}` : text; waiting = '';
+  const a = find(text) ?? answer(question); if (a.about) last = a.about; asked.push(question); said.push(text);
+  const pic = a.about && a.about !== here && !a.html.includes('class="picks"') ? rows([a.about], short) : '';
+  say('it', a.html + pic + (a.person ? `<p>${a.person}</p><a class="btn yellow" href="${whatsapp(question)}" target="_blank" rel="noopener">${WA}Ask on WhatsApp${NEW}</a><p class="or">Or call <a href="tel:${FACTS.phone.replace(/ /g, '')}">${FACTS.phone}</a>, ${FACTS.hours.replace(/\.$/, '')}.</p>` : ''));
+  tips(a.tips?.length ? a.tips : !finding && !waiting ? next() : []); again.hidden = false; aim(); down(mine); if (!quiet) save();
+}
+// WhatsApp opens with whatever is in the box, or the last question
+const aim = () => { person.href = whatsapp(input.value.trim() || asked.at(-1) || ''); };
+const hello = () => {
+  if (here) { say('hi', `<div class="about">${photo(here)}<p><b>${esc(here.name)}</b><span>${short(here)}</span></p></div><h3>What would you like to know?</h3>`); return tips(here.section === 'diggers' ? ['Will it fit a 900 mm gate?', 'How deep does it dig?', 'What comes with it?', 'Is there a warranty?', 'Do you deliver?'] : ['Is there a warranty?', 'Is finance available?', 'Do you deliver?', 'Can I see one first?']); }
+  const tile = (shape, title, text, q) => `<button type="button" data-q="${q}">${SHAPES[shape]}<b>${title}</b><span>${text}</span></button>`;
+  say('hi', `<h3>What can we help with?</h3><div class="ways-in">${tile('fit', 'Find a digger', 'By gate width and depth', FIND)}${tile('price', 'Prices', 'Every new mini excavator', 'How much are your diggers?')}${tile('van', 'Delivery', 'Or collect it yourself', 'Do you deliver?')}<a href="${whatsapp('')}" target="_blank" rel="noopener">${WA}<b>Ask a person</b><span>On WhatsApp</span>${NEW}</a></div>`);
+  tips(['Is finance available?', 'Is there a warranty?', 'Can I see one first?'], 'Or ask');
+};
+const set = (yes) => { box.hidden = !yes; open.hidden = yes; open.setAttribute('aria-expanded', yes); if (yes && !log.children.length) hello(); if (yes) { input.focus(); if (said.length) log.scrollTop = log.scrollHeight; } else open.focus(); name(); };
+const name = () => { open.querySelector('span').textContent = said.length ? 'Back to your chat' : 'Ask a question'; };
 // On phones, machine pages already have a bar at the bottom, so the button goes in it and covers nothing
 const dock = document.querySelector('.dock'), small = matchMedia('(max-width: 48rem)'), place = () => (dock && small.matches ? dock : document.body).append(open); place(); small.addEventListener('change', place);
-person.href = whatsapp(''); open.addEventListener('click', () => set(true)); box.querySelector('.shut').addEventListener('click', () => set(false));
+aim(); open.addEventListener('click', () => set(true)); box.querySelector('.end').addEventListener('click', () => set(false)); input.addEventListener('input', aim);
+again.addEventListener('click', () => { log.replaceChildren(); said = []; asked = []; last = here; began = here?.slug ?? null; finding = null; waiting = ''; again.hidden = true; hello(); aim(); save(); input.focus(); });
 box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); set(false); } });
-form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); input.value = ''; }); log.addEventListener('click', (e) => { const b = e.target.closest('.tips button'); if (b) { ask(b.textContent); input.focus(); } });
+form.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value; input.value = ''; ask(t); }); log.addEventListener('click', (e) => { const b = e.target.closest('.tips button, .ways-in button'); if (b) { ask(b.dataset.q ?? b.textContent); input.focus(); } });
+// Carry the conversation on from the last page. Kept in this tab only, and gone when it closes
+try { const was = JSON.parse(sessionStorage.getItem(MEMORY)); if (was?.said?.length) { quiet = true; began = was.began; last = began ? by(began) ?? null : null; was.said.forEach(ask); quiet = false; if (here) last = here; name(); aim(); } } catch { quiet = false; }
+// On the home page, shrink to an icon while it would cover the 3D buttons
+{ const tabs = document.querySelector('.hero .tabs'); if (tabs) { document.body.classList.add('chat-room'); const look = () => { if (small.matches) return open.classList.remove('little'); const t = tabs.getBoundingClientRect(); open.classList.toggle('little', t.bottom > innerHeight - 84 && t.top < innerHeight - 12); }; look(); addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); } }

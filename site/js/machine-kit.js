@@ -130,6 +130,8 @@ const crumbs = (count, parent) => { const g = new THREE.IcosahedronGeometry(1, 1
   const o = new THREE.InstancedMesh(g, CRUMB, count); for (let i = 0; i < count; i++) o.setColorAt(i, tints[Math.floor(hash(i, 7) * tints.length)]); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; parent.add(o); return o; };
 const put = (o, i, x, y, z, size, spin = 0) => { dummy.position.set(x, y, z); dummy.rotation.set(i + spin, i * 2 + spin, i * 3); dummy.scale.set(size, size * (0.65 + 0.35 * hash(i, 3)), size * (0.75 + 0.4 * hash(i, 5))); dummy.updateMatrix(); o.setMatrixAt(i, dummy.matrix); };
 
+// Makes a finished part wider from side to side, keeping its profile. rest: parts inside it to leave alone
+const widen = (group, k, rest = []) => { const go = (o, m) => { for (const c of [...o.children]) { if (rest.includes(c)) continue; c.updateMatrix(); const q = m.clone().multiply(c.matrix); if (c.isMesh) { const wide = c.geometry.type !== 'TubeGeometry'; c.geometry = c.geometry.clone().applyMatrix4(q); if (wide) c.geometry.scale(1, 1, k); else { c.geometry.computeBoundingBox(); const z = (c.geometry.boundingBox.min.z + c.geometry.boundingBox.max.z) / 2; c.geometry.translate(0, 0, z * (k - 1)); } } go(c, q); if (c.isMesh || c.isGroup) { c.position.set(0, 0, 0); c.quaternion.identity(); c.scale.set(1, 1, 1); } } }; go(group, new THREE.Matrix4()); };
 const rad = THREE.MathUtils.degToRad, at = (o, x, y, z = 0) => o.localToWorld(V(x, y, z));
 const ease = (t, a, b) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * u * (u * (6 * u - 15) + 10); };
 
@@ -205,5 +207,5 @@ const render = (cam) => {
 };
 
 render.renderer = renderer;
-return { renderer, scene, sun, render, mat, Y, K, T, S, G, SEAT, DIRT, LAMP, AMBER, GLASS, muddy, V, add, poly, ext, plan, box, cyl, tube, hash, noise, fbm, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, beacon, prints, jolt };
+return { widen, renderer, scene, sun, render, mat, Y, K, T, S, G, SEAT, DIRT, LAMP, AMBER, GLASS, muddy, V, add, poly, ext, plan, box, cyl, tube, hash, noise, fbm, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, beacon, prints, jolt };
 }

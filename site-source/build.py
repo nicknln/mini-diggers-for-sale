@@ -7,7 +7,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "site"
-from pages import Site  # noqa: E402
+from pages import SPINS, Site  # noqa: E402
 
 data = json.loads((HERE / "content.json").read_text())
 details = data["details"]
@@ -21,8 +21,15 @@ for script in (*HERE.glob("web/*.js"), *HERE.glob("models/*.js")):
 # The chat only answers from these, and leaves out anything sold
 KEEP = ("slug", "name", "section", "price", "in_stock", "specs", "comes", "runs", "finance", "options")
 words = data["content"]
+def picture(m):
+    """The small 3D picture if there is one, then the full one, then the first photo."""
+    key = SPINS.get(m["slug"], ("",))[0]
+    found = [p for p in (f"img/{key}-3d-s.webp", f"img/{key}-3d.webp") if (OUT / p).exists()] + [x["src"] for x in m.get("photos") or []]
+    return found[0] if found else ""
+
+
 facts = {
-    "machines": [{k: m[k] for k in KEEP if m.get(k) is not None} for m in data["machines"] if not m.get("sold")],
+    "machines": [{**{k: m[k] for k in KEEP if m.get(k) is not None}, "pic": picture(m)} for m in data["machines"] if not m.get("sold")],
     "types": {k: {"name": t["name"], "note": t.get("note", "")} for k, t in words["types"].items()},
     "phone": details["phone"], "email": details["email"], "hours": details["hours"], "used": words["types"]["used"]["line"],
     "deliver": words["delivery_page"]["deliver"][1], "collect": words["delivery_page"]["collect"][1],

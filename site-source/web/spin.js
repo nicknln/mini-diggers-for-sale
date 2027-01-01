@@ -6,7 +6,7 @@ const MODELS = {
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('[data-spin]').forEach((box) => {
   const canvas = box.querySelector('canvas'), stage = box.querySelector('.turn'), bar = box.querySelector('.turn-bar'), play = bar.querySelector('[data-do=play]'), plus = bar.querySelector('[data-do=in]'), minus = bar.querySelector('[data-do=out]');
-  const start = -32, now = { turn: start, tilt: 14, zoom: 1 }, goal = { ...now };
+  const start = -46, now = { turn: start, tilt: 9, zoom: 1 }, goal = { ...now };
   const lamps = box.querySelector('[data-do=lights]'); let dark = false;
   // the machine at work: one button runs through every movement, the others make one movement each
   const row = box.querySelector('.turn-moves'), go = row?.querySelector('[data-show]'), say = box.querySelector('.turn-say'), at = { back: 0 }, runs = new Map(); let showing = 0, resume = false, fresh = false;

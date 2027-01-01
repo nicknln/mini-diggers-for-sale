@@ -16,14 +16,6 @@
   },
   "nav": [
    {
-    "label": "Delivery",
-    "to": "delivery"
-   },
-   {
-    "label": "Questions",
-    "to": "questions"
-   },
-   {
     "label": "About",
     "to": "about"
    },
@@ -32,6 +24,42 @@
     "to": "contact"
    }
   ],
+  "buying": {
+   "title": "Buying from us",
+   "links": [
+    {
+     "label": "Get a quote",
+     "to": "quote",
+     "line": "Tell us the machine and where you are"
+    },
+    {
+     "label": "Arrange a viewing",
+     "to": "viewing",
+     "line": "Pick a day and a machine to look at"
+    },
+    {
+     "label": "Delivery or collection",
+     "to": "delivery",
+     "line": "How your machine gets to you"
+    },
+    {
+     "label": "Compare machines",
+     "to": "compare",
+     "line": "Sizes, weights and prices side by side"
+    },
+    {
+     "label": "Questions",
+     "to": "questions",
+     "line": "Answers about buying from us"
+    },
+    {
+     "label": "Ask us to call you",
+     "to": "callback",
+     "line": "Leave your number and a good time"
+    }
+   ]
+  },
+  "badge": "Authorised UK supplier for Rippa",
   "button": {
    "label": "Get a quote",
    "to": "quote"
@@ -208,8 +236,6 @@
    "note_3d": "3D model for guidance only. The real machine may look different, so please check the photos."
   },
   "footer": {
-   "title": "Come and see one before you buy",
-   "text": "Get in touch to arrange a viewing.",
    "button": {
     "label": "Arrange a viewing",
     "to": "viewing"

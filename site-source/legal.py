@@ -16,7 +16,7 @@ PRIVACY = [
 ("How long we keep it", """<ul><li>Questions and quotes: for as long as we need them to help you, or until you ask us to delete them</li><li>Orders and invoices: for as long as tax law says we must, which is usually six years</li><li>Warranty records: until the warranty and any claim have ended</li></ul>"""),
 ("Cookies", """<p>This website doesn’t set any cookies, and it doesn’t use advertising or visitor tracking.</p>
 <p>If you check delivery to your postcode, your browser remembers it until you close the tab, so you don’t have to type it again.</p>
-<p>“Ask a question” works inside your browser, so we don’t see or keep what you type there. If you choose to ask us on WhatsApp, your question is typed into a message for you, and we only get it if you press send. WhatsApp has its own privacy rules.</p>
+<p>“Ask a question” works inside your browser, so we don’t see what you type there. Your questions stay in that browser tab so you can go back to them on the next page, and they’re cleared when you close it. If you choose to ask us on WhatsApp, your question is typed into a message for you, and we only get it if you press send. WhatsApp has its own privacy rules.</p>
 <p>Some links go to other websites, such as Rippa’s brochures. They have their own privacy rules.</p>"""),
 ("Your rights", """<p>You can ask us to:</p><ul><li>give you a copy of your details, or pass them to someone else</li><li>correct them</li><li>delete them, or stop using them</li></ul>
 <p>It’s free, and we’ll reply within one month. There are times when we have to keep something, such as an invoice, and we’ll tell you why.</p>"""),
